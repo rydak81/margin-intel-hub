@@ -15,6 +15,8 @@ import { article as a10 } from '@/lib/analysis/articles/ecommerce-ai-provider-ro
 
 import { article as a11 } from '@/lib/analysis/articles/product-image-ai-commercial-use-review'
 
+import { article as a12 } from '@/lib/analysis/articles/computer-agent-benchmark-task-mix'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -29,4 +31,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a9,
   a10,
   a11,
+  a12,
 ]
