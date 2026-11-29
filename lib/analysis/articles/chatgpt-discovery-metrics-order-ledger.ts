@@ -7,10 +7,10 @@ export const article = {
   "headline": "ChatGPT discovery metrics need a separate order ledger",
   "dek": "New business insights create a useful observation point. They do not, by themselves, connect an AI mention to a profitable order. Here is a measurement plan for that gap.",
   "publishedOn": "2026-11-11",
-  "updatedOn": "2026-11-26",
+  "updatedOn": "2026-11-29",
   "author": "MarketplaceBeta Research",
   "reviewMode": "automated",
-  "readTime": "6 min",
+  "readTime": "8 min",
   "tags": [
     "AI agents",
     "ecommerce strategy",
@@ -183,6 +183,45 @@ export const article = {
       ]
     },
     {
+      "id": "checkout-actor-bounds",
+      "title": "How many checkouts could an agent have completed?",
+      "paragraphs": [
+        "A shopper can follow a recommendation and place the order herself. An agent can also place an order through the same storefront a person uses. The referrer tells you how the visit arrived. To count agent completions, you need evidence of who submitted the order.",
+        "[Forter’s network guide](https://ai.forter.com/ai-shopping-agents), updated November 28 and read November 29, reports that 73% of the orders it identified as agent-placed ran through store pages during August 31–November 28, 2026. The denominator is detected agent orders on Forter’s merchant network. The guide gives no absolute order counts, and detection began on different dates for different agents. Applying that percentage to your store’s page checkouts would reverse the question it answers.",
+        "In our [runnable SQLite example](/research/checkout-actor-bounds-2026-11-29.sql), eight fictional paid orders all belong to one store and one reporting period. Three have an AI referral. Checkout evidence identifies two agents and three people, leaving three unresolved. Only one confirmed agent order also has a referral. Adding three referrals to two agent orders would double-count it. Four distinct orders have either signal."
+      ],
+      "table": {
+        "caption": "Fictional cohort, tested November 29, 2026. Each row uses the same eight paid orders.",
+        "headings": [
+          "Question",
+          "Calculation",
+          "Answer"
+        ],
+        "rows": [
+          [
+            "Confirmed agent completions",
+            "2 of 8",
+            "25%"
+          ],
+          [
+            "Largest possible agent share if every unresolved actor was an agent",
+            "(2 + 3) of 8",
+            "62.5%"
+          ],
+          [
+            "Agent share among orders with a known actor",
+            "2 of 5",
+            "40% of classified orders only"
+          ]
+        ]
+      },
+      "bullets": [
+        "Freeze a paid-order export at a stated cutoff. Set a store, time zone and policy for test orders, cancellations and duplicates. Keep one row per eligible order. Record referral evidence separately from actor evidence. A protocol receipt can count when it identifies the executing actor and matches the order. A missing receipt or referrer leaves the actor unresolved unless other evidence identifies it.",
+        "Divide confirmed agent orders by all eligible orders for the lower bound. Add all unresolved orders to the numerator for the upper bound. These are logical limits conditional on correct classifications. They do not estimate how many unresolved checkouts actually involved an agent.",
+        "Pick the decision threshold before the review. If a hypothetical team needs agent use above 30% to prioritize a checkout project, this fixture admits answers on either side. Resolving the actor on an unknown order narrows the interval. Collecting more referral labels alone does not. Even a fully resolved share would measure usage, with profitability and incremental sales still separate questions."
+      ]
+    },
+    {
       "id": "methods",
       "title": "Evidence, scope and limitations",
       "paragraphs": [
@@ -232,6 +271,16 @@ export const article = {
       "label": "Campaign spend reconciliation exercise",
       "href": "/research/campaign-spend-reconciliation-2026-11-26.sql",
       "context": "Original synthetic SQLite fixture, November 26, 2026. Reuse with attribution to MarketplaceBeta Research and preserve the hypothetical scope."
+    },
+    {
+      "label": "Forter Intelligence shopping agent network guide",
+      "href": "https://ai.forter.com/ai-shopping-agents",
+      "context": "Updated November 28, 2026. Read November 29. Network composition among detected agent orders. Absolute order counts unavailable."
+    },
+    {
+      "label": "Checkout actor bounds worksheet",
+      "href": "/research/checkout-actor-bounds-2026-11-29.sql",
+      "context": "Original synthetic SQLite exercise, tested November 29, 2026. Cite MarketplaceBeta Research and this guide when reusing the exercise."
     }
   ]
 } satisfies AnalysisArticle
