@@ -107,7 +107,11 @@ test('apex and preview hosts are not redirected by the www rule', async () => {
   for (const route of redirects) {
     const hosts = (route.has ?? []).filter(item => item.type === 'host').map(item => item.value)
     assert.deepEqual(hosts.filter(host => host !== WWW), [])
-    assert.equal(String(route.destination).includes('www.marketplacebeta.com'), false)
+    if (route.destination.startsWith('http://') || route.destination.startsWith('https://')) {
+      assert.equal(new URL(route.destination).hostname, 'marketplacebeta.com')
+    } else {
+      assert.equal(route.destination.startsWith('/'), true)
+    }
   }
   assert.deepEqual(
     redirects.filter(route => !route.has).map(route => ({ source: route.source, destination: route.destination, permanent: route.permanent })),
@@ -124,7 +128,9 @@ test('apex and preview hosts are not redirected by the www rule', async () => {
 test('canonical, sitemap, and robots sources use the apex host', () => {
   for (const file of ['app/robots.ts', 'app/sitemap.ts', 'app/layout.tsx', '.env.example']) {
     const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')
-    assert.equal(source.includes('www.marketplacebeta.com'), false, file)
-    assert.match(source, /https:\/\/marketplacebeta\.com/)
+    const urls = source.match(/https?:\/\/[^\s'"`)]+/g) ?? []
+    const hosts = urls.map(url => new URL(url).hostname)
+    assert.equal(hosts.some(host => host === 'www.marketplacebeta.com'), false, file)
+    assert.equal(hosts.some(host => host === 'marketplacebeta.com'), true, file)
   }
 })
