@@ -149,6 +149,25 @@ export function etsyAnalysisBriefSource(
   return marketplaceAnalysisBriefSource(article, 'etsy', isEtsyAnalysis(article))
 }
 
+/**
+ * Brief signup key for the decision-block CTA on an analysis page.
+ * Strips `kw_` from a keyword campaign (same rule as the eBay and Etsy helpers).
+ * Otherwise a per-article key from the slug, so a shared source such as
+ * `campaign_ai_research_methods` stays distinct from the header and sidebar
+ * and from the other articles that use it.
+ */
+export function analysisDecisionBriefSource(
+  article: Pick<AnalysisArticle, 'slug' | 'newsletterSource'>,
+): `campaign_${string}` {
+  const fromKeyword = article.newsletterSource.replace(/^campaign_kw_/, 'campaign_')
+  if (fromKeyword !== article.newsletterSource && allowlistedCampaign(fromKeyword)) {
+    return fromKeyword as `campaign_${string}`
+  }
+  const generated = briefCtaSource('analysis', article.slug)
+  if (generated !== article.newsletterSource && allowlistedCampaign(generated)) return generated
+  return briefCtaSource('analysis', article.slug, 'read')
+}
+
 export interface AnalysisReadingLink {
   href: string
   label: string
