@@ -24,7 +24,7 @@ export const article = {
   ],
   "takeaway": "Before the January return wave, open two settings. On Amazon, Automated unfulfillable settings: Amazon says that without a removal preference, unsellable units \"will be disposed of at Amazon's earliest discretion based on capacity, including immediately after returns evaluation.\" Amazon's removal and disposal fees are the same per unit, so choosing Return costs nothing extra in Amazon fees. On Walmart, Seller Center's Walmart Fulfilled Returns page: the default is restock sellable returns and dispose of unsellable ones, and on our reading of Walmart's WFS fee table, sending a unit back costs $0.40 a pound more than disposal. Then calendar the claim windows: Amazon customer-return claims open 60 days after the refund and close at 120.",
   "forecastIds": [],
-  "newsletterSource": "campaign_kw_holiday_returns_2026",
+  "newsletterSource": "campaign_kw_unsellable_returns_2026",
   "sections": [
     {
       "id": "answer",
