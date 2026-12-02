@@ -22,7 +22,7 @@ export const article = {
   "forecastIds": [
     "F8"
   ],
-  "newsletterSource": "campaign_kw_de_minimis",
+  "newsletterSource": "campaign_kw_section_301_2027",
   "sections": [
     {
       "id": "answer",
