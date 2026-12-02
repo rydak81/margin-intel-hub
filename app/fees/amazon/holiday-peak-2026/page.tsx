@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react"
 import { PremiumSiteHeader } from "@/components/premium-site-header"
 import { PremiumSiteFooter } from "@/components/premium-site-footer"
 import { BriefCta } from "@/components/brief-cta"
+import { InlineNewsletterSignup } from "@/components/inline-newsletter-signup"
 import { ORGANIZATION_REF } from "@/lib/site-jsonld"
 import { JsonLd } from "@/components/json-ld"
 import { ShareButtons } from "@/components/share-buttons"
@@ -219,6 +220,12 @@ export default function AmazonHolidayPeak2026Page() {
               </tbody>
             </table>
           </div>
+
+          <InlineNewsletterSignup
+            resource={`fee-gate:${AMAZON_PEAK_PATH.slice(1)}`}
+            heading="Know when the surcharge ends, or the fees move again"
+            body="The Daily Marketplace Brief flags fee and policy changes across Amazon, Walmart, TikTok Shop, eBay and Etsy, with the source document. Free."
+          />
 
           <h3 className="mt-8 text-lg font-bold text-slate-900 dark:text-white">Other price bands, small and large standard</h3>
           <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">

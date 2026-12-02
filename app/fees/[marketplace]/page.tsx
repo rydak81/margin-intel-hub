@@ -13,6 +13,7 @@ import { TIKTOK_FEE_CHANGE_PATH } from "@/lib/tiktok-fee-change-2026"
 import { feeFaq, feeFaqJsonLd, feeShortAnswer, type FaqItem } from "@/lib/fee-short-answer"
 import { ORGANIZATION_REF } from "@/lib/site-jsonld"
 import { FeeRelatedLinks } from "@/components/related-links"
+import { InlineNewsletterSignup } from "@/components/inline-newsletter-signup"
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marketplacebeta.com"
 
@@ -217,6 +218,11 @@ export default async function MarketplaceFeesPage({ params }: PageProps) {
             </tbody>
           </table>
         </div>
+
+        <InlineNewsletterSignup
+          resource={`fee-gate:fees/${marketplace.slug}`}
+          heading={`Know when ${marketplace.shortName} fees move`}
+        />
 
         {marketplace.slug === "amazon" && (
           <p className="mt-6 text-sm">
