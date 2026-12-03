@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback, useRef, Fragment, useMemo } from "react"
+import { useState, useEffect, useCallback, useRef, Fragment, useMemo, type ReactNode } from "react"
 import { IntelligenceSpotlight } from "@/components/intelligence-spotlight"
 import { GuideCards } from "@/components/guide-cards"
 import { BriefCta } from "@/components/brief-cta"
@@ -162,12 +162,15 @@ interface HomePageClientProps {
   initialArticles: NewsArticle[]
   initialBreakingNews: BreakingNews[]
   latestAnalysis: HomepageAnalysisCard[]
+  /** Server-rendered fee and analysis links. Kept out of client state so the hrefs are in the first HTML. */
+  feeReferences: ReactNode
 }
 
 export default function HomePageClient({
   initialArticles,
   initialBreakingNews,
   latestAnalysis,
+  feeReferences,
 }: HomePageClientProps) {
   const { resolvedTheme, setTheme } = useTheme()
   const { currentUser, loading: accountLoading, metadata } = useAuthAccount()
@@ -495,6 +498,8 @@ export default function HomePageClient({
       </section>
 
       <HomepageLatestAnalysis articles={latestAnalysis} />
+
+      {feeReferences}
 
       <section className="border-b border-border bg-background" aria-labelledby="keeps-score-title">
         <div className="mx-auto site-width px-4 py-10 sm:px-6">
