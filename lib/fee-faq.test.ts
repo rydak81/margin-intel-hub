@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
 // "Seller questions" on /fees/[marketplace]: computed from the fee tables, mirrored
 // exactly in a single FAQPage JSON-LD block, 3-5 items, no banned terms.
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
+import { feeGateResource } from '@/components/inline-newsletter-signup'
+import { AMAZON_PEAK_PATH } from '@/lib/amazon-holiday-peak-2026'
 import { MARKETPLACES, computeFeeBreakdown, formatVerifiedDate } from '@/lib/marketplace-fees'
 import { FEE_BY_PRICE_PATH, OFFSITE_ADS, money, referenceCategory } from '@/lib/fee-by-price'
 import { FAQ_SALE_PRICE, feeFaq, feeFaqJsonLd } from '@/lib/fee-short-answer'
@@ -102,6 +106,61 @@ describe('Seller questions on every marketplace fee page', () => {
 
   it('contains no data-tool names, "CPI", odds or probabilities', () => {
     for (const m of MARKETPLACES) expect(JSON.stringify(feeFaq(m)), m.slug).not.toMatch(BANNED)
+  })
+})
+
+describe('inline Daily Brief signup on fee hubs', () => {
+  const read = (file: string) => readFileSync(join(process.cwd(), file), 'utf8')
+
+  it('keeps the category-page fee-gate key on the existing unlock form', () => {
+    expect(feeGateResource('fees/tiktok-shop/apparel-accessories')).toBe('fee-gate:fees/tiktok-shop/apparel-accessories')
+    expect(read('components/fee-calculator.tsx')).toContain('source: `fees/${marketplace.slug}/${category.slug}`')
+    expect(read('components/fee-unlock-gate.tsx')).toContain('trackResourceEvent("newsletter_signup", `fee-gate:${context.source}`)')
+    expect(read('app/fees/[marketplace]/[category]/page.tsx')).not.toContain('InlineNewsletterSignup')
+  })
+
+  it('places one fee-gate form after the category table and leaves the table visible', async () => {
+    for (const m of MARKETPLACES) {
+      const resource = feeGateResource(`fees/${m.slug}`)
+      const { markup } = await renderPage(m.slug)
+      const tableAt = markup.indexOf('<table')
+      const formAt = markup.indexOf(`<form data-fee-gate="${resource}"`)
+      const faqAt = markup.indexOf('Seller questions')
+      expect(resource, m.slug).toBe(`fee-gate:fees/${m.slug}`)
+      expect(tableAt, m.slug).toBeGreaterThan(-1)
+      expect(formAt, m.slug).toBeGreaterThan(tableAt)
+      expect(faqAt, m.slug).toBeGreaterThan(formAt)
+      expect(markup.match(/data-fee-gate="/g), m.slug).toHaveLength(1)
+      expect(markup, m.slug).not.toContain('blur-[3px]')
+      expect(markup, m.slug).not.toContain('Unlock the breakdown')
+      const doc = new DOMParser().parseFromString(markup, 'text/html')
+      const form = doc.querySelector(`form[data-fee-gate="${resource}"]`)
+      expect(form?.querySelector('table'), m.slug).toBeNull()
+      expect(form?.textContent, m.slug).toContain('Get the free Brief')
+      expect(form?.textContent, m.slug).not.toMatch(BANNED)
+      expect(doc.querySelector('table')?.textContent, m.slug).toContain(m.categories[0].label)
+    }
+  })
+
+  it('places one fee-gate form after the first holiday peak rate table', async () => {
+    const resource = feeGateResource(AMAZON_PEAK_PATH)
+    expect(resource).toBe('fee-gate:fees/amazon/holiday-peak-2026')
+    const { default: Page } = await import('@/app/fees/amazon/holiday-peak-2026/page')
+    const markup = renderToStaticMarkup(Page() as ReactElement)
+    const firstTable = markup.indexOf('Amazon FBA fulfillment fee per unit, $10 to $50 price band')
+    const formAt = markup.indexOf(`<form data-fee-gate="${resource}"`)
+    const otherBands = markup.indexOf('Other price bands, small and large standard')
+    expect(firstTable).toBeGreaterThan(-1)
+    expect(formAt).toBeGreaterThan(firstTable)
+    expect(otherBands).toBeGreaterThan(formAt)
+    expect(markup.match(/data-fee-gate="/g)).toHaveLength(1)
+    expect(markup).toContain('Peak 2026 fulfillment fee per unit, before the surcharge')
+    expect(markup).not.toContain('blur-[3px]')
+    expect(markup).not.toContain('Unlock the breakdown')
+    const doc = new DOMParser().parseFromString(markup, 'text/html')
+    const form = doc.querySelector(`form[data-fee-gate="${resource}"]`)
+    expect(form?.closest('section')?.textContent).not.toMatch(BANNED)
+    expect(form?.querySelector('table')).toBeNull()
   })
 })
 
