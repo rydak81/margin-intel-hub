@@ -37,6 +37,9 @@ function article(overrides: Partial<AnalysisArticle> = {}, body: string[] = ['No
 }
 
 const read = (file: string) => readFileSync(join(process.cwd(), file), 'utf8')
+/** Same characters renderToStaticMarkup escapes, in one pass. */
+const MARKUP: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#x27;' }
+const encodeMarkup = (value: string) => value.replace(/[&<>"']/g, char => MARKUP[char])
 
 describe('feeHubLatestAnalysis', () => {
   it('returns at most 5 published articles, newest first, each covering that marketplace', () => {
@@ -168,10 +171,9 @@ describe('FeeHubLatestAnalysis', () => {
       }
       expect(block, marketplace.slug).toContain(`Latest analysis for ${marketplace.shortName} sellers`)
       expect(html.match(/id="latest-analysis"/g), marketplace.slug).toHaveLength(1)
-      const visible = block.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
       for (const item of picked) {
         expect(block, item.slug).toContain(`href="/intelligence/analysis/${item.slug}"`)
-        expect(visible, item.slug).toContain(item.headline)
+        expect(block, item.slug).toContain(`>${encodeMarkup(item.headline)}</a>`)
       }
       expect(block, marketplace.slug).not.toMatch(FORBIDDEN)
       expect(block, marketplace.slug).not.toContain('/fees/')
