@@ -25,6 +25,8 @@ import { article as a15 } from '@/lib/analysis/articles/cyber-monday-ai-referral
 
 import { article as a16 } from '@/lib/analysis/articles/shopping-agent-missing-requirement-test'
 
+import { article as a17 } from '@/lib/analysis/articles/local-ai-catalog-job-speedup-budget'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -44,4 +46,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a14,
   a15,
   a16,
+  a17,
 ]
