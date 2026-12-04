@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { PremiumSiteHeader } from "@/components/premium-site-header"
 import { PremiumSiteFooter } from "@/components/premium-site-footer"
+import { FeeHubLatestAnalysis } from "@/components/fee-hub-latest-analysis"
 import { BriefCta } from "@/components/brief-cta"
 import { BRIEF_CTA_KEYS } from "@/lib/brief-cta"
 import { MARKETPLACES, feeCategoryHref, orderFeeLabel, formatVerifiedDate, getMarketplace } from "@/lib/marketplace-fees"
@@ -261,6 +262,8 @@ export default async function MarketplaceFeesPage({ params }: PageProps) {
             ))}
           </div>
         </section>
+
+        <FeeHubLatestAnalysis marketplace={marketplace} />
 
         <FeeRelatedLinks marketplace={marketplace} />
 

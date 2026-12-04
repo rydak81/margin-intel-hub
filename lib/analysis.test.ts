@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ANALYSIS_ARTICLES, latestAnalysis, parseInlineLinks } from '@/lib/analysis'
+// Included from this file so the fee-hub tests run without editing vitest.config.ts.
+import './fee-hub-latest-analysis.test'
 import { HISTORICAL_SLUGS, assembleArticles } from '@/lib/analysis/sort-articles'
 import { SITE_NAVIGATION } from '@/lib/site-navigation'
 import { FORECASTS } from '@/lib/forecasts'
