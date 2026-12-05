@@ -7,10 +7,10 @@ export const article = {
   "headline": "Your AI agent’s final answer is only half the acceptance test",
   "dek": "A correct-looking summary can coexist with an incorrect inventory or catalog state. A practical evaluation worksheet separates output quality, business-state accuracy and the full cost of accepted work.",
   "publishedOn": "2026-11-07",
-  "updatedOn": "2026-11-24",
+  "updatedOn": "2026-12-05",
   "author": "MarketplaceBeta Research",
   "reviewMode": "automated",
-  "readTime": "7 min",
+  "readTime": "9 min",
   "tags": [
     "AI agents",
     "ecommerce operations",
@@ -21,6 +21,51 @@ export const article = {
   "forecastIds": [],
   "newsletterSource": "campaign_ai_agent_evaluation",
   "sections": [
+    {
+      "id": "two-track-audit",
+      "title": "December 5 field exercise: which half of the job was left undone?",
+      "paragraphs": [
+        "Suppose a catalog agent must correct the pack count on a listing and tell the fulfillment lead which open orders need inspection. A seller who checks only the message could accept the job while the listing still advertises the wrong quantity. Checking just the listing could leave the warehouse shipping from an obsolete pick sheet. The decision to release the job depends on what happened to both obligations in the same attempt.",
+        "The December 2 [ORGWorld preprint, Table 3](https://arxiv.org/html/2612.04464v1) offers a way to practice that audit. The authors ran each of 18 models once in each of 56 simulated workdays. Each day included an assistance track and a coordination track. For Claude Fable 5.2 at high effort, 54 days passed coordination and 41 passed assistance. Only 39 passed both. That leaves 15 days on which coordination passed alone, two on which assistance passed alone and none on which both failed.",
+        "That split changes which runs to inspect first. Of the 17 incomplete Fable workdays, 15 warrant inspection of the assistance track alone. For Gemini 4 Carbon at medium effort, six workdays failed both tracks. An audit that requires exactly one failure label per run would hide those joint failures. The table identifies where to look. Diagnosing a cause would require the underlying attempt and its evidence.",
+        "We selected the first two rows of Table 3 to illustrate different failure patterns. Our [SQLite worksheet](/research/agent-two-track-audit-2026-12-05.sql) recovers the unique integer counts consistent with the three published rates rounded to one decimal place and the common denominator of 56. All 56 runs per row are accounted for. The analysis uses published aggregates, with no merchant records or exclusions within the two selected rows. The results describe this simulation and model configuration. Cite the authors for the experiment and MarketplaceBeta Research, December 5, 2026, for the reconstruction and worksheet."
+      ],
+      "table": {
+        "caption": "Simulated workdays by outcome, one run per environment for each model. Each row sums to 56.",
+        "headings": [
+          "Model and effort",
+          "Both passed",
+          "Assistance only",
+          "Coordination only",
+          "Neither passed"
+        ],
+        "rows": [
+          [
+            "Claude Fable 5.2, high",
+            "39",
+            "2",
+            "15",
+            "0"
+          ],
+          [
+            "Gemini 4 Carbon, medium",
+            "31",
+            "7",
+            "12",
+            "6"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "paired-merchant-pilot",
+      "title": "Bring two receipts to the catalog pilot",
+      "paragraphs": [
+        "In the hypothetical pack-count job, record the child SKU, expected quantity and orders affected before the trial. Give each attempt one ID. Set a deadline. After it passes, reread the child listing from the system of record and check the warehouse queue for a handoff that names the right orders. A message saying “fixed” supplies neither receipt.",
+        "Keep pass, fail and unknown available for each obligation. An inspected queue with the required handoff missing is a failure. A queue you could not inspect is unknown. Keep both in the total number of attempts and report unknowns separately. Release a job only when both receipts pass. If one receipt is missing, check which action actually succeeded before retrying it.",
+        "The second query in the worksheet runs this rule against five fictional attempts. Replace those rows with sanitized observations from a single workflow. Count outcomes on matched attempt IDs. Multiplying separate success rates assumes independence and discards the pairing that tells you which jobs still need attention."
+      ]
+    },
     {
       "id": "child-variant-pilot",
       "title": "November 24 field exercise: when a family photo disagrees with a child listing",
@@ -229,6 +274,16 @@ export const article = {
     }
   ],
   "sources": [
+    {
+      "label": "ORGWorld v1, Table 3",
+      "href": "https://arxiv.org/html/2612.04464v1",
+      "context": "December 2, 2026 preprint, read December 5. Concurrent assistance and coordination in simulated workdays."
+    },
+    {
+      "label": "December 5 two-track audit worksheet",
+      "href": "/research/agent-two-track-audit-2026-12-05.sql",
+      "context": "SQLite reconstruction from published rates and five fictional merchant attempts."
+    },
     {"label":"METR Q4 capability update","href":"https://metr.org/blog/2026-11-20-q4-2026-capability-update/","context":"November 20, 2026. Research-task feedback and judgment. Read November 24."},
     {
       "label": "IBM Research: same model, different harness",
