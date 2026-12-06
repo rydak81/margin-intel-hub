@@ -13,6 +13,20 @@ import { article as a9 } from '@/lib/analysis/articles/ai-research-headline-orig
 
 import { article as a10 } from '@/lib/analysis/articles/ecommerce-ai-provider-route-audit'
 
+import { article as a11 } from '@/lib/analysis/articles/product-image-ai-commercial-use-review'
+
+import { article as a12 } from '@/lib/analysis/articles/computer-agent-benchmark-task-mix'
+
+import { article as a13 } from '@/lib/analysis/articles/catalog-ai-shortlist-coverage'
+
+import { article as a14 } from '@/lib/analysis/articles/product-photo-crop-paired-errors'
+
+import { article as a15 } from '@/lib/analysis/articles/cyber-monday-ai-referral-revenue-per-purchasing-visit'
+
+import { article as a16 } from '@/lib/analysis/articles/shopping-agent-missing-requirement-test'
+
+import { article as a17 } from '@/lib/analysis/articles/local-ai-catalog-job-speedup-budget'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -26,4 +40,11 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a8,
   a9,
   a10,
+  a11,
+  a12,
+  a13,
+  a14,
+  a15,
+  a16,
+  a17,
 ]
