@@ -33,9 +33,9 @@ export const SOURCES: Source[] = [
   {
     id: 'tt-category-table',
     publisher: 'TikTok Shop (Seller University, US)',
-    title: 'TikTok Shop Referral Fees in 2024 by Category',
+    title: 'TikTok Shop Referral Fees by Category',
     url: 'https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en',
-    says: 'Page dated 10/08/2026. Lists 6% for almost every US category, 5% for five fine-jewelry sub-categories and the Pre-Owned categories, and 3% on the portion of a Collectibles or Pre-Owned sale above $10,000. States the formula: Referral Fee Rate × (Customer Payment + Platform Discount − Tax), with customer-paid shipping inside the base.',
+    says: 'Page updated 12/01/2026, re-read December 7, 2026. Lists 6% for almost every US category, 5% for five fine-jewelry sub-categories and the Pre-Owned categories, and a flat 6% for the four Collectibles+ rows (Cultural Items, Entertainment, Sports Collectibles, and Trading Cards & Accessories). The table no longer lists a 3% tier on the portion of a sale over $10,000. States the formula: Referral Fee Rate × (Customer Payment + Platform Discount − Tax), with customer-paid shipping inside the base.',
     official: true,
   },
   {
@@ -167,7 +167,7 @@ export function faqs(): { question: string; answer: string }[] {
   return [
     {
       question: 'Did TikTok Shop raise its referral fee to 8% in 2026?',
-      answer: `Not according to TikTok's own documents. TikTok's US "Referral Fees by Category" table, dated October 8, 2026, still lists 6% for most categories (5% for some jewelry and Pre-Owned). Several trade blogs, including Delzonic and FBA Tactics, report that most non-food categories moved to 8% on August 4, 2026, but none cites a TikTok notice, and we found none as of ${formatDate(CHECKED_ON)}. Your settlement statement is the only reliable check for your own shop.`,
+      answer: `Not according to TikTok's own documents. TikTok's US "Referral Fees by Category" table, updated December 1, 2026, still lists 6% for most categories (5% for some jewelry and Pre-Owned, and a flat 6% for Collectibles). Several trade blogs, including Delzonic and FBA Tactics, report that most non-food categories moved to 8% on August 4, 2026, but none cites a TikTok notice, and we found none as of ${formatDate(CHECKED_ON)}. Your settlement statement is the only reliable check for your own shop.`,
     },
     {
       question: 'How much more is 8% than 6% on a $20 TikTok Shop sale?',

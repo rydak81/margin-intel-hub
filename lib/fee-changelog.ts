@@ -148,6 +148,16 @@ export const FEE_CHANGELOG: FeeChangelogEntry[] = [
       { marketplace: 'ebay', category: 'Trading Cards & Comics (Basic Store or higher)', before: 'Not modelled', after: '12.35% on the first $2,500, then 2.35%, for a Basic, Premium, Anchor, or Enterprise Store. Comic books pay the same rate' },
     ],
   },
+  {
+    date: '2026-12-07',
+    title: 'TikTok Shop Collectibles referral fee corrected to a flat 6%',
+    summary: 'Re-read TikTok Shop Academy "TikTok Shop Referral Fees by Category" (updated 12/01/2026, knowledge_id 5988482086864682) on December 7, 2026. The four Collectibles+ rows — Cultural Items, Entertainment, Sports Collectibles, and Trading Cards & Accessories — are each listed at a flat 6%, with no $10,000/3% tier. The calculator, hub summary, short answer, and TikTok Shop seller-fees answer now use that flat 6%. The 2.9% high-value promotion, which ends December 31, 2026, is not modelled. Pre-Owned is unchanged in this entry.',
+    sources: ['https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en'],
+    changes: [
+      { marketplace: 'tiktok-shop', category: 'Collectibles', before: '6% on the first $10,000, then 3% on any portion over $10,000', after: 'Flat 6% (Collectibles+ Cultural Items, Entertainment, Sports Collectibles, and Trading Cards & Accessories), per the December 1, 2026 category table' },
+      { marketplace: 'tiktok-shop', category: 'Calculator notes and hub summary', before: 'Published US table dated 10/08/2026, including 3% over $10,000 on Collectibles and Pre-Owned', after: 'Published US table dated 12/01/2026: 6% for most categories, 5% for five fine-jewelry sub-categories and Pre-Owned, and a flat 6% for Collectibles, with no $10,000/3% tier' },
+    ],
+  },
 ]
 
 export function feeChangelogNewestFirst(): FeeChangelogEntry[] {

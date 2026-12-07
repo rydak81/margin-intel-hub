@@ -222,13 +222,14 @@ test('Walmart contract categories added 2026-11-20 match the official tables, in
   assert.equal(walmart.categories.find(c => c.slug === 'printer-cartridges'), undefined)
 })
 
-test('TikTok published schedule: Pre-Owned 5%, Collectibles 6%, 3% over $10,000, no 8% hedge', () => {
+test('TikTok published schedule: Pre-Owned 5%, Collectibles flat 6%, no 8% hedge', () => {
   const tiktok = getMarketplace('tiktok-shop')!
-  assert.equal(tiktok.lastVerified, '2026-11-20')
+  assert.equal(tiktok.lastVerified, '2026-12-07')
   assert.equal(tiktok.categories.length, 14)
   assert.doesNotMatch(tiktok.summary, /moved to 8%|8% on Aug 4/)
   assert.match(tiktok.summary, /Pre-Owned/)
-  assert.match(tiktok.summary, /10\/08\/2026/)
+  assert.match(tiktok.summary, /12\/01\/2026/)
+  assert.doesNotMatch(tiktok.summary, /10,000/)
 
   const preOwned = tiktok.categories.find(c => c.slug === 'pre-owned')!
   assert.equal(preOwned.referralPct, 5)
@@ -239,16 +240,22 @@ test('TikTok published schedule: Pre-Owned 5%, Collectibles 6%, 3% over $10,000,
 
   const collectibles = tiktok.categories.find(c => c.slug === 'collectibles')!
   assert.equal(collectibles.referralPct, 6)
-  assert.equal(collectibles.tierMode, 'marginal')
-  assert.deepEqual(collectibles.tiers, [{ upTo: 10000, pct: 6 }, { upTo: null, pct: 3 }])
+  assert.equal(collectibles.tierMode, undefined)
+  assert.equal(collectibles.tiers, undefined)
   assert.equal(referralFee(10000, collectibles).amount, 600)
-  assert.equal(referralFee(12000, collectibles).amount, 660)
+  assert.equal(referralFee(12000, collectibles).amount, 720)
+  assert.match(collectibles.note!, /Collectibles\+ Cultural Items/)
+  assert.match(collectibles.note!, /Collectibles\+ Entertainment/)
+  assert.match(collectibles.note!, /Collectibles\+ Sports Collectibles/)
+  assert.match(collectibles.note!, /Collectibles\+ Trading Cards & Accessories/)
+  assert.match(collectibles.note!, /12\/01\/2026/)
+  assert.match(collectibles.note!, /5988482086864682/)
 
   const tiered = tiktok.categories.filter(c => c.tiers?.some(t => t.upTo === 10000)).map(c => c.slug).sort()
-  assert.deepEqual(tiered, ['collectibles', 'pre-owned'])
+  assert.deepEqual(tiered, ['pre-owned'])
   for (const c of tiktok.categories) {
     assert.doesNotMatch(c.note ?? '', /moved to 8%/)
-    if (c.slug !== 'pre-owned' && c.slug !== 'collectibles') assert.equal(c.tiers, undefined, c.slug)
+    if (c.slug !== 'pre-owned') assert.equal(c.tiers, undefined, c.slug)
   }
   const jewelry = tiktok.categories.find(c => c.slug === 'jewelry-accessories')!
   assert.match(jewelry.note!, /Diamond, Gold, Jade, Platinum\/Carat Gold/)

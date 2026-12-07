@@ -17,6 +17,8 @@ export const CHECKED_ON = '2026-11-19'
 export const CHECKED_ON_2026_11_20 = '2026-11-20'
 /** Sitemap date for the trading-card answer. The rates are the fee table and the November 20, 2026 analysis. */
 export const CHECKED_ON_2026_11_25 = '2026-11-25'
+/** Date the TikTok Shop US referral fee table was re-read for the seller-fees answer. */
+export const CHECKED_ON_2026_12_07 = '2026-12-07'
 /** Seller Central rate card transcription date. The logged-out help page did not return the table on CHECKED_ON. */
 export const FBA_TIER_READ_ON = '2026-10-21'
 
@@ -38,6 +40,7 @@ export const TIKTOK_SELLER_HOME_URL = 'https://seller.tiktok.com/'
  * Slugs that returned HTTP 200 on marketplacebeta.com.
  * The first six were checked on CHECKED_ON and again on CHECKED_ON_2026_11_20.
  * The Walmart and TikTok Shop slugs were checked on CHECKED_ON_2026_11_20.
+ * The TikTok Shop referral fee table was re-read on CHECKED_ON_2026_12_07.
  * The Amazon 2027 FBA slug returned 200 on marketplacebeta.com on 2026-11-20 at 9:40 PM ET.
  * The trading-card slug returned 200 on marketplacebeta.com on 2026-11-25.
  */
@@ -245,18 +248,13 @@ const wfsAgedMonth = cents(wfsCubicShown * WFS_STORAGE_AGED)
 export const TIKTOK_MOST_PCT = 6
 export const TIKTOK_JEWELRY_FIVE_PCT = 5
 export const TIKTOK_PREOWNED_PCT = 5
-export const TIKTOK_OVER_10K_PCT = 3
-export const TIKTOK_OVER_10K = 10000
 
 export function tiktokFeeBase(customerPayment: number, platformDiscount: number, tax: number) {
   return cents(customerPayment + platformDiscount - tax)
 }
 
-export function tiktokReferralAmount(base: number, ratePct: number, marginalOver10k = false) {
-  if (!marginalOver10k || base <= TIKTOK_OVER_10K) return cents(base * (ratePct / 100))
-  const head = TIKTOK_OVER_10K * (ratePct / 100)
-  const tail = (base - TIKTOK_OVER_10K) * (TIKTOK_OVER_10K_PCT / 100)
-  return cents(head + tail)
+export function tiktokReferralAmount(base: number, ratePct: number) {
+  return cents(base * (ratePct / 100))
 }
 
 const tiktokHomeBase = tiktokFeeBase(46, 0, 0)
@@ -264,9 +262,8 @@ const tiktokHomeFee = tiktokReferralAmount(tiktokHomeBase, tiktokHome.referralPc
 const tiktokJewelryBase = tiktokFeeBase(200, 0, 0)
 const tiktokJewelryFee = tiktokReferralAmount(tiktokJewelryBase, TIKTOK_JEWELRY_FIVE_PCT)
 const tiktokCollectiblesBase = tiktokFeeBase(12000, 0, 0)
-const tiktokCollectiblesHead = tiktokReferralAmount(TIKTOK_OVER_10K, TIKTOK_MOST_PCT)
-const tiktokCollectiblesTail = cents((tiktokCollectiblesBase - TIKTOK_OVER_10K) * (TIKTOK_OVER_10K_PCT / 100))
-const tiktokCollectiblesFee = tiktokReferralAmount(tiktokCollectiblesBase, TIKTOK_MOST_PCT, true)
+const tiktokCollectiblesFee = tiktokReferralAmount(tiktokCollectiblesBase, TIKTOK_MOST_PCT)
+const tiktokPreownedOnCollectiblesBase = tiktokReferralAmount(tiktokCollectiblesBase, TIKTOK_PREOWNED_PCT)
 
 /** Order with no gift wrap and no sales tax. The processing help page names shipping and sales tax in that base. */
 export function etsyTake(item: number, shipping: number) {
@@ -691,18 +688,18 @@ export const ANSWER_PAGES: AnswerPage[] = [
   {
     slug: 'tiktok-shop-seller-fees',
     question: 'What are TikTok Shop seller fees?',
-    description: "TikTok Shop's US referral fee is 6% for most categories, 5% for five jewelry sub-categories and Pre-Owned, and 3% on the portion of some sales over $10,000.",
-    directAnswer: "TikTok Shop's US referral fee is 6% for most categories on its seller fee table. Five jewelry sub-categories are 5%. Pre-Owned categories are 5%. Collectibles and Pre-Owned charge 3% on the portion of the sale over $10,000. The fee is the rate times customer payment plus any platform discount, minus tax, and the base includes customer-paid shipping.",
+    description: "TikTok Shop's US referral fee is 6% for most categories, 5% for five jewelry sub-categories and Pre-Owned, and a flat 6% for Collectibles.",
+    directAnswer: "TikTok Shop's US referral fee is 6% for most categories on its seller fee table. Five jewelry sub-categories are 5%. Pre-Owned categories are 5%. Collectibles rows (Cultural Items, Entertainment, Sports Collectibles, and Trading Cards & Accessories) are a flat 6%. The fee is the rate times customer payment plus any platform discount, minus tax, and the base includes customer-paid shipping.",
     marketplace: 'tiktok-shop',
     jobs: ['fees'],
     sources: [
-      { name: "TikTok Shop's US referral fee table", url: TIKTOK_REFERRAL_URL, checkedOn: CHECKED_ON_2026_11_20 },
+      { name: "TikTok Shop's US referral fee table", url: TIKTOK_REFERRAL_URL, checkedOn: CHECKED_ON_2026_12_07 },
       { name: 'TikTok Shop US seller homepage', url: TIKTOK_SELLER_HOME_URL, checkedOn: CHECKED_ON_2026_11_20 },
     ],
     examples: [
       {
         heading: 'A $46 customer payment in Home Supplies',
-        caption: 'Hypothetical order in a Home Supplies sub-category. Every Home Supplies row on the fee table is 6%. The table\'s formula is referral fee rate times (customer payment + platform discount − tax). The page says the base includes the shipping fee the customer paid. This $46 customer payment already includes that shipping. Platform discount and tax are $0. The table says it was updated October 8, 2026.',
+        caption: 'Hypothetical order in a Home Supplies sub-category. Every Home Supplies row on the fee table is 6%. The table\'s formula is referral fee rate times (customer payment + platform discount − tax). The page says the base includes the shipping fee the customer paid. This $46 customer payment already includes that shipping. Platform discount and tax are $0. The table says it was updated December 1, 2026.',
         lines: [
           line('Customer payment', usd(46), 'Includes the shipping the customer paid.'),
           line('Platform discount', usd(0), 'Added in the formula, so a platform-funded discount does not shrink the base.'),
@@ -714,25 +711,23 @@ export const ANSWER_PAGES: AnswerPage[] = [
       },
       {
         heading: 'Where the table is not 6%',
-        caption: 'Hypothetical orders. The table lowers five jewelry sub-categories from 6% to 5%: Diamond, Gold, Jade, Platinum, Carat Gold, and Ruby, Sapphire & Emerald, each under Jewelry Accessories & Derivatives. Every Pre-Owned row is 5%. Collectibles rows are 6%, and both Collectibles and Pre-Owned say any portion of the sale over $10,000 is 3%.',
+        caption: 'Hypothetical orders. The table lowers five jewelry sub-categories from 6% to 5%: Diamond, Gold, Jade, Platinum, Carat Gold, and Ruby, Sapphire & Emerald, each under Jewelry Accessories & Derivatives. Every Pre-Owned row is 5%. Collectibles rows are a flat 6%: Collectibles+ Cultural Items; Collectibles+ Entertainment; Collectibles+ Sports Collectibles; and Collectibles+ Trading Cards & Accessories. The December 1, 2026 table does not list a 3% tier over $10,000.',
         lines: [
           line('Diamond sub-category, $200 base', usd(tiktokJewelryFee), `5% of ${usd(tiktokJewelryBase)}. Customer payment $200, no platform discount, no tax.`),
-          line('Collectibles, first $10,000 of a $12,000 base', usd(tiktokCollectiblesHead), '6% of $10,000.'),
-          line('Collectibles, the $2,000 over $10,000', usd(tiktokCollectiblesTail), '3% of $2,000.'),
-          line('Collectibles referral fee', usd(tiktokCollectiblesFee), `${usd(tiktokCollectiblesHead)} + ${usd(tiktokCollectiblesTail)}.`),
-          line('Pre-Owned on the same $12,000 base', usd(tiktokReferralAmount(tiktokCollectiblesBase, TIKTOK_PREOWNED_PCT, true)), `5% of $10,000 is ${usd(tiktokReferralAmount(TIKTOK_OVER_10K, TIKTOK_PREOWNED_PCT))}, plus the same ${usd(tiktokCollectiblesTail)} on the portion over $10,000.`),
+          line('Collectibles, $12,000 base', usd(tiktokCollectiblesFee), `6% of ${usd(tiktokCollectiblesBase)}. Collectibles+ rows on the fee table.`),
+          line('Pre-Owned on the same $12,000 base', usd(tiktokPreownedOnCollectiblesBase), `5% of ${usd(tiktokCollectiblesBase)}. Every Pre-Owned row on the fee table.`),
         ],
       },
     ],
     checks: [
-      'On one settlement, divide the referral fee by (customer payment + platform discount − tax). For a Home Supplies order under $10,000, the table\'s rate is 6%.',
+      'On one settlement, divide the referral fee by (customer payment + platform discount − tax). For a Home Supplies order, the table\'s rate is 6%.',
       'Confirm the shipping the customer paid is inside the customer-payment part of that base.',
       'Jewelry Accessories & Derivatives: Diamond, Gold, Jade, Platinum, Carat Gold, and Ruby, Sapphire & Emerald are 5%. Other jewelry rows on the table are 6%.',
-      'Pre-Owned rows are 5%. Collectibles and Pre-Owned charge 3% only on the portion over $10,000. The portion up to $10,000 stays at the row\'s rate.',
+      'Pre-Owned rows are a flat 5%. Collectibles rows (Cultural Items, Entertainment, Sports Collectibles, and Trading Cards & Accessories) are a flat 6%.',
       'The seller homepage states no setup fee. A Seller LIVE Auction order can be on a separate reduction policy. Use the category table for an order that is not on that policy.',
     ],
     feeLinks: [
-      { href: '/fees/tiktok-shop', label: 'TikTok Shop referral fees by category', note: 'Home Supplies is 6% in this table, which matches the sub-categories in the example. The official table also lists 5% jewelry sub-categories, 5% Pre-Owned, and 3% on the portion over $10,000.' },
+      { href: '/fees/tiktok-shop', label: 'TikTok Shop referral fees by category', note: 'Home Supplies is 6% in this table, which matches the sub-categories in the example. The official table also lists 5% jewelry sub-categories, 5% Pre-Owned, and a flat 6% for Collectibles.' },
       { href: '/fees/tiktok-shop/home-supplies', label: 'TikTok Shop Home Supplies referral fee', note: 'The 6% category used in the $46 example.' },
     ],
     analysisSlugs: ['tiktok-shop-referral-fee-6-or-8-percent'],
@@ -945,8 +940,8 @@ export const WFS_EXAMPLES = {
 export const TIKTOK_EXAMPLES = {
   home: { base: tiktokHomeBase, fee: tiktokHomeFee, rate: tiktokHome.referralPct },
   jewelry: { base: tiktokJewelryBase, fee: tiktokJewelryFee },
-  collectibles: { base: tiktokCollectiblesBase, head: tiktokCollectiblesHead, tail: tiktokCollectiblesTail, fee: tiktokCollectiblesFee },
-  preownedOnCollectiblesBase: tiktokReferralAmount(tiktokCollectiblesBase, TIKTOK_PREOWNED_PCT, true),
+  collectibles: { base: tiktokCollectiblesBase, fee: tiktokCollectiblesFee },
+  preownedOnCollectiblesBase: tiktokPreownedOnCollectiblesBase,
 }
 export const ETSY_SALE_EXAMPLES = { plain: etsySale }
 export const TRADING_CARD_EXAMPLES = { at20: cardAt20, at100: cardAt100, at10000: cardAt10000, at10070: cardAt10070 }
