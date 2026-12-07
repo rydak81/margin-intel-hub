@@ -418,6 +418,7 @@ describe('fee category pages show the same Related block', () => {
   })
 
   it('links the trading card answer from the two card calculators only', async () => {
+    expect(EBAY_TRADING_CARD_ANSWER.href).toBe('/answers/ebay-trading-card-fees')
     expect(feeCategoryAnswerLink('ebay', 'trading-cards')).toEqual(EBAY_TRADING_CARD_ANSWER)
     expect(feeCategoryAnswerLink('ebay', 'trading-cards-store')).toEqual(EBAY_TRADING_CARD_ANSWER)
     expect(feeCategoryAnswerLink('ebay', 'most-categories')).toBeNull()
