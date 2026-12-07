@@ -7,10 +7,10 @@ export const article = {
   "headline": "How much does task mix have to change before an AI agent ranking flips?",
   "dek": "In one computer-use benchmark, moving a small share of the score to cross-platform work reverses the order of two agents. The underlying task results stay fixed.",
   "publishedOn": "2026-11-28",
-  "updatedOn": "2026-11-28",
+  "updatedOn": "2026-12-07",
   "author": "MarketplaceBeta Research",
   "reviewMode": "automated",
-  "readTime": "4 min",
+  "readTime": "6 min",
   "tags": [
     "AI agents",
     "model evaluation",
@@ -72,6 +72,45 @@ export const article = {
       ]
     },
     {
+      "id": "regrade",
+      "title": "Did the agent change, or did the grader change?",
+      "paragraphs": [
+        "Suppose a catalog team replaces its listing assistant and tightens its release rule in the same week. The old dashboard accepted five of six listings. The new one accepts three. Rolling back the assistant looks reasonable until someone asks how many old listings would pass today’s rule.",
+        "This question came from MarketplaceBeta’s December 7 research brief, cut off at 12:15 UTC. [Vals AI’s Vibe Code Bench v1.1.1](https://www.vals.ai/benchmarks/vibe-code-v1-1-1) describes a November 23 update that tested the applications its models had already built. The revised test required every substep to pass, up from 90%. Vals also changed its browser-testing agent, reviewed test steps and added a second judge for failed checks. The same applications received lower scores. The published comparison bundles several grading changes, so it cannot tell a seller how much of the drop came from the threshold alone.",
+        "Our [SQLite exercise](/research/agent-rubric-crossover-2026-12-07.sql) isolates that threshold. It uses six fictional child listings with ten binary checks each. Each listing has two saved outputs, one from the original workflow and one from its revision. Every output has a complete review. The table counts accepted listings under each rule. The source paper’s applications and scores do not enter this fixture.",
+        "Read down the right column to decide whether to roll back under today’s rule. The revision passes three listings against the original’s two. Read across the original row to see the effect of tightening the rule on unchanged outputs. Three formerly accepted listings now fail. Comparing five with three across the diagonal conceals both effects. In the fixture, the preferred workflow actually reverses when the team changes what counts as acceptable."
+      ],
+      "table": {
+        "caption": "Fictional catalog review. Each cell counts accepted listings out of the same six.",
+        "headings": [
+          "Saved output",
+          "At least 9 of 10 checks",
+          "All 10 checks"
+        ],
+        "rows": [
+          [
+            "Original workflow",
+            "5 / 6",
+            "2 / 6"
+          ],
+          [
+            "Revised workflow",
+            "3 / 6",
+            "3 / 6"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "run-the-crossover",
+      "title": "Keep enough evidence to rescore last week’s listings",
+      "paragraphs": [
+        "Before the next pilot, save the exact output for each child SKU along with the dated source listing, the ten check results and the grader version. Decide in advance which errors block release. An incorrect pack count can ship the wrong quantity even if nine copy checks pass. For a live pilot, make that a required check under both rules. The equal-weight thresholds in the exercise exist to make the arithmetic inspectable.",
+        "Use the same SKU cases for all four cells. A missing review stays in the assigned denominator and gets a separate missing count. If the new rubric asks for evidence the old review never captured, reopen the archived output and source. Where those are unavailable, mark the comparison incomplete. Inspect the cases that switched decisions before changing the model or the release rule.",
+        "These constructed scores show how to diagnose a change. They provide no estimate of merchant accuracy or profit. Cite MarketplaceBeta Research, December 7, 2026, when reusing the fixture, and keep the hypothetical label. Cite Vals AI separately for its regrading procedure."
+      ]
+    },
+    {
       "id": "method",
       "title": "Method, scope and reuse",
       "paragraphs": [
@@ -82,6 +121,16 @@ export const article = {
     }
   ],
   "sources": [
+    {
+      "label": "Vals AI grader release notes",
+      "href": "https://www.vals.ai/benchmarks/vibe-code-v1-1-1",
+      "context": "Version 1.1.1 dated November 23, consulted December 7, 2026."
+    },
+    {
+      "label": "MarketplaceBeta paired grading worksheet",
+      "href": "/research/agent-rubric-crossover-2026-12-07.sql",
+      "context": "December 7, 2026. Six fictional paired listings scored under two release rules."
+    },
     {
       "label": "OS-Omni v1, Table 1 and section 4.2",
       "href": "https://arxiv.org/html/2611.34232v1",
