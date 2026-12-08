@@ -4,8 +4,9 @@
  * Fee pages use the newest fee-changelog row that actually changed that category.
  * Pages with their own published/updated dates keep those. Other pages use the
  * last git commit date of their content file when that date was recorded at
- * build time (lib/content-lastmod.json). A shallow clone that cannot see the
- * commit keeps the fallback date. Nothing here uses the build clock.
+ * build time (lib/content-lastmod.json). A shallow clone keeps the committed
+ * date when the only visible commit is the history boundary. Nothing here
+ * uses the build clock.
  */
 import { FEE_CHANGELOG, type FeeChangelogEntry } from '@/lib/fee-changelog'
 import { getCategory, getMarketplace, MARKETPLACES } from '@/lib/marketplace-fees'
