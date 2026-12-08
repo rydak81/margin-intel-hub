@@ -121,13 +121,15 @@ describe('upcoming fee calendar dates', () => {
 
 describe('/fees/upcoming page', () => {
   it('keeps the title and description inside the existing limits and sets the canonical', async () => {
-    const { metadata } = await import('@/app/fees/upcoming/page')
+    const { metadata, revalidate } = await import('@/app/fees/upcoming/page')
     expect(UPCOMING_FEES_TITLE.length).toBeLessThanOrEqual(60)
     expect(UPCOMING_FEES_DESCRIPTION.length).toBeLessThan(155)
+    expect(UPCOMING_FEES_DESCRIPTION.length).toBeLessThanOrEqual(160)
     expect(metadata.title).toBe(`${UPCOMING_FEES_TITLE} | MarketplaceBeta`)
     expect(String(metadata.title).length).toBeLessThanOrEqual(60)
     expect(metadata.description).toBe(UPCOMING_FEES_DESCRIPTION)
     expect(metadata.alternates?.canonical).toBe(`${SITE}${UPCOMING_FEES_PATH}`)
+    expect(revalidate).toBe(86400)
   })
 
   it('renders the dated lines, ItemList JSON-LD, the as-of date, and the Brief source', async () => {
@@ -168,6 +170,15 @@ describe('/fees/upcoming page', () => {
       [...upcoming, ...recent].map(entry => `${SITE}${entry.sourcePath}`),
     )
     expect(blocks.some(block => block['@type'] === 'BreadcrumbList')).toBe(true)
+  })
+
+  it('renders fee-table links for Amazon, Walmart, eBay, Etsy and TikTok Shop', async () => {
+    const { default: Page } = await import('@/app/fees/upcoming/page')
+    const html = renderToStaticMarkup(Page() as ReactElement)
+    expect(html).toContain('Fee tables by marketplace')
+    for (const href of ['/fees/amazon', '/fees/walmart', '/fees/ebay', '/fees/etsy', '/fees/tiktok-shop']) {
+      expect(html, href).toContain(`href="${href}"`)
+    }
   })
 
   it('is in the sitemap and llms.txt, and linked from the fee hub and the change log', async () => {

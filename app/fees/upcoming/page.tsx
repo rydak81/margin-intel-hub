@@ -20,6 +20,10 @@ import {
 
 const canonical = `${SITE_URL}${UPCOMING_FEES_PATH}`
 
+// The upcoming and recently-took-effect split uses the generation date.
+// Regenerate daily so a line moves after its effective date without a deploy.
+export const revalidate = 86400
+
 export const metadata: Metadata = {
   title: `${UPCOMING_FEES_TITLE} | MarketplaceBeta`,
   description: UPCOMING_FEES_DESCRIPTION,
@@ -95,15 +99,15 @@ export default function UpcomingFeesPage() {
           <p className="text-xs font-bold uppercase tracking-[.22em] text-blue-700 dark:text-blue-300">Fee calendar</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight">Upcoming marketplace fee and shipping changes</h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">
-            Marketplace fee and shipping changes with a published effective date on or after December 1, 2026, including Amazon fee changes for January 2027 and the USPS price change on January 17, 2027. Each line is quoted or closely paraphrased from a MarketplaceBeta page and links to that page. Past edits to our fee tables stay on the <Link href="/fees/changelog" className="text-primary underline underline-offset-4">fee change log</Link>.
+            Marketplace fee and shipping changes with a published effective date on or after December 1, 2026, including Amazon fee changes for January 2027. Each line is quoted or closely paraphrased from a MarketplaceBeta page and links to that page. Past edits to our fee tables stay on the <Link href="/fees/changelog" className="text-primary underline underline-offset-4">fee change log</Link>.
           </p>
-          <p className="mt-3 text-sm text-muted-foreground">As of <time dateTime={UPCOMING_FEES_AS_OF}>{fmt(UPCOMING_FEES_AS_OF)}</time>. A line whose date is already past on the day this page was built is listed under Recently took effect.</p>
+          <p className="mt-3 text-sm text-muted-foreground">As of <time dateTime={UPCOMING_FEES_AS_OF}>{fmt(UPCOMING_FEES_AS_OF)}</time>. A line whose date is already past on the day this page was generated is listed under Recently took effect.</p>
         </section>
 
         <section id="upcoming" aria-labelledby="upcoming-heading" className="mt-10">
           <h2 id="upcoming-heading" className="text-2xl font-bold">Upcoming</h2>
           <p className="mt-2 text-sm text-muted-foreground">Soonest first. Dates on or after <time dateTime={builtOn}>{fmt(builtOn)}</time>.</p>
-          {upcoming.length > 0 ? <ChangeList entries={upcoming} /> : <p className="mt-4 text-muted-foreground">No listed change is still ahead of the build date.</p>}
+          {upcoming.length > 0 ? <ChangeList entries={upcoming} /> : <p className="mt-4 text-muted-foreground">No listed change is still ahead of the generation date.</p>}
         </section>
 
         {recent.length > 0 && (
@@ -113,6 +117,17 @@ export default function UpcomingFeesPage() {
             <ChangeList entries={recent} />
           </section>
         )}
+
+        <section id="fee-tables" aria-labelledby="fee-tables-heading" className="mt-12">
+          <h2 id="fee-tables-heading" className="text-2xl font-bold">Fee tables by marketplace</h2>
+          <ul className="mt-4 space-y-3">
+            <li><Link href="/fees/amazon" className="font-medium text-primary underline underline-offset-4">Amazon</Link></li>
+            <li><Link href="/fees/walmart" className="font-medium text-primary underline underline-offset-4">Walmart</Link></li>
+            <li><Link href="/fees/ebay" className="font-medium text-primary underline underline-offset-4">eBay</Link></li>
+            <li><Link href="/fees/etsy" className="font-medium text-primary underline underline-offset-4">Etsy</Link></li>
+            <li><Link href="/fees/tiktok-shop" className="font-medium text-primary underline underline-offset-4">TikTok Shop</Link></li>
+          </ul>
+        </section>
 
         <section id="related" aria-labelledby="related-heading" className="mt-12">
           <h2 id="related-heading" className="text-2xl font-bold">Related</h2>

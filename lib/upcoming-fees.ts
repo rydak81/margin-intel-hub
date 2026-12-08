@@ -24,7 +24,7 @@ import { getAnalysis } from '@/lib/analysis'
 
 export const UPCOMING_FEES_PATH = '/fees/upcoming'
 export const UPCOMING_FEES_TITLE = 'Upcoming Marketplace Fee Changes for 2027'
-export const UPCOMING_FEES_DESCRIPTION = 'Marketplace fee and shipping changes from December 2026: Amazon January 2027 FBA fees, UPS and FedEx rates, and the USPS January 17 price change.'
+export const UPCOMING_FEES_DESCRIPTION = 'Marketplace fee and shipping changes from December 2026: Amazon January 2027 FBA fees, UPS and FedEx rates.'
 /** When these lines were taken from pages already on main. */
 export const UPCOMING_FEES_AS_OF = '2026-12-08'
 /** Inclusive first effective date this calendar records. */
@@ -144,7 +144,7 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     id: 'ups-paper-documents-2027-01-04',
     effectiveDate: '2027-01-04',
     party: 'UPS',
-    change: 'Paper Air Shipping Documents are $5 per package, and paper 3 Day Select and Ground Shipping Documents are $10 per package, from January 4, 2027.',
+    change: 'From January 4, 2027, shipments tendered with paper Air Shipping Documents are surcharged $5 per package, and shipments tendered with paper 3 Day Select and Ground Shipping Documents are surcharged $10 per package.',
     sourcePath: UPS_FEDEX,
     excerpts: [
       'Jan 4, 2027',
@@ -253,14 +253,12 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     id: 'usps-temporary-prices-end-2027-01-17',
     effectiveDate: '2027-01-17',
     party: 'USPS',
-    change: 'The temporary increase set at 8.0% on average and the holiday pricing set at 6.0% on average both end at 12:00 a.m. Central on January 17, 2027. Prices will be rolled back to approved levels unless the Governors take further action to adjust prices.',
+    change: 'The temporary increase set at 8.0% on average and the holiday pricing set at 6.0% on average both end at 12:00 a.m. Central on January 17, 2027.',
     sourcePath: USPS,
     excerpts: [
       'Both end at 12:00 a.m. Central on January 17, 2027.',
       'which USPS\'s Governors set at 8.0% on average',
       'which the Governors set at 6.0% on average',
-      'will be rolled back to approved levels',
-      'unless the Governors take further action to adjust prices.',
     ],
   },
   {
@@ -343,7 +341,7 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
   },
 ]
 
-/** UTC calendar date, YYYY-MM-DD. The page uses this at build time. */
+/** UTC calendar date, YYYY-MM-DD. The upcoming page reads this when it is generated, then revalidates daily. */
 export function isoDateUTC(now: Date = new Date()): string {
   return now.toISOString().slice(0, 10)
 }
