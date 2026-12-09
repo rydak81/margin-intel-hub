@@ -14,6 +14,11 @@ export const article = {
     takeaway: 'Residential peak surcharges begin October 25 (UPS) and October 26 (FedEx) and step up again November 22–23. Re-price free-shipping thresholds and low-ticket SKUs against the surcharged cost now, not after the first invoice.',
     forecastIds: ['F2', 'F5'],
     newsletterSource: 'campaign_q4_parcel_surcharges',
+    newerCoverage: [
+      '/intelligence/analysis/ups-fedex-2027-rate-increase-small-sellers',
+      '/intelligence/analysis/usps-january-2027-price-change-fuel-surcharge',
+      '/fees/amazon/holiday-peak-2026',
+    ],
     sections: [
       {
         id: 'what-changed',

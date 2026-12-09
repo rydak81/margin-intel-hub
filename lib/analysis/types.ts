@@ -34,6 +34,11 @@ export interface AnalysisArticle {
   forecastIds: string[]
   /** Allowlisted newsletter attribution key (see lib/newsletter-source.ts). */
   newsletterSource: `campaign_${string}`
+  /**
+   * Other already-published pages that should replace this piece for a current reader.
+   * Each entry is an analysis slug or a site path such as `/fees/amazon/holiday-peak-2026`.
+   */
+  newerCoverage?: string[]
   sections: AnalysisSection[]
   sources: { label: string; href: string; context: string }[]
 }
