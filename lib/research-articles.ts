@@ -29,6 +29,8 @@ import { article as a17 } from '@/lib/analysis/articles/local-ai-catalog-job-spe
 
 import { article as a18 } from '@/lib/analysis/articles/ai-product-photo-hidden-detail-test'
 
+import { article as a19 } from '@/lib/analysis/articles/ai-referral-pilot-ordering-visit-audit'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -50,4 +52,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a16,
   a17,
   a18,
+  a19,
 ]
