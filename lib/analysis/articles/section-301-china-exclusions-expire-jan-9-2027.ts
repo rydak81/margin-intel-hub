@@ -3,8 +3,8 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 export const article = {
   "slug": "section-301-china-exclusions-expire-jan-9-2027",
   "seoTitle": "Section 301 China Exclusions End Jan 9",
-  "metaDescription": "USTR's 178 China Section 301 exclusions end at 11:59 p.m. ET Jan 9, 2027. Which goods lose relief, the 25% or 7.5% duty, and what to do in December.",
-  "headline": "China Section 301 exclusions run out at 11:59 p.m. ET on January 9: check your HTS codes before you book January freight",
+  "metaDescription": "USTR's 178 China Section 301 exclusions end before 11:59 p.m. ET Jan 9, 2027. Which goods lose relief, the 25% or 7.5% duty, and what to do in December.",
+  "headline": "China Section 301 exclusions end before 11:59 p.m. ET on January 9: check your HTS codes before you book January freight",
   "dek": "USTR's November 10 notice extended all 178 remaining product exclusions from the China Section 301 tariffs, but only for goods entered before 11:59 p.m. ET on January 9, 2027. The list includes some marketplace goods, such as certain tempered-glass screen protectors, electric fireplaces and babies' sleep sacks. If yours is on it, and USTR doesn't extend the exclusions again, the 25% or 7.5% duty comes back on entries after the cutoff. Jan 9 is a Saturday, and December is when you can still move the entry date.",
   "publishedOn": "2026-12-10",
   "updatedOn": "2026-12-10",
