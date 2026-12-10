@@ -328,3 +328,65 @@ describe('answer pages', () => {
     expect(out).not.toContain('$1,054.15')
   })
 })
+
+describe('answer page structured data', () => {
+  const decode = (value: string) => value
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&gt;/g, '>')
+    .replace(/&lt;/g, '<')
+    .replace(/&amp;/g, '&')
+
+  const ldBlocks = (markup: string) => [...markup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => {
+    const parsed = JSON.parse(match[1].replace(/\\u003c/g, '<'))
+    return Array.isArray(parsed) ? parsed : [parsed]
+  })
+
+  it('renders FAQPage and a Home > Answers > page breadcrumb whose answer text is the visible answer', async () => {
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    const page = ANSWER_PAGES.find(item => item.slug === 'ebay-per-order-fee')!
+    const out = html(await Page(params(page.slug)))
+    const blocks = ldBlocks(out)
+    const faq = blocks.find((block: { '@type': string }) => block['@type'] === 'FAQPage')
+    const crumb = blocks.find((block: { '@type': string }) => block['@type'] === 'BreadcrumbList')
+    const url = `https://marketplacebeta.com/answers/${page.slug}`
+    const visible = decode(out.match(/<p id="answer"[^>]*>([\s\S]*?)<\/p>/)![1])
+
+    expect(faq.mainEntity).toHaveLength(1)
+    expect(faq.mainEntity[0].name).toBe(page.question)
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe(page.directAnswer)
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe(visible)
+    expect(crumb.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://marketplacebeta.com' },
+      { '@type': 'ListItem', position: 2, name: 'Answers', item: 'https://marketplacebeta.com/answers' },
+      { '@type': 'ListItem', position: 3, name: page.question, item: url },
+    ])
+    expect(out).toContain('href="/"')
+    expect(out).toContain('>Answers</a>')
+    for (const script of out.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      expect(script[1]).not.toMatch(/</)
+    }
+    expect(JSON.stringify(blocks)).not.toMatch(FORBIDDEN)
+  })
+
+  it('emits the same FAQ and breadcrumb fields for every published answer', async () => {
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    for (const page of ANSWER_PAGES) {
+      const out = html(await Page(params(page.slug)))
+      const blocks = ldBlocks(out)
+      const faq = blocks.find((block: { '@type': string }) => block['@type'] === 'FAQPage')
+      const crumb = blocks.find((block: { '@type': string }) => block['@type'] === 'BreadcrumbList')
+      const url = `https://marketplacebeta.com/answers/${page.slug}`
+      const visible = decode(out.match(/<p id="answer"[^>]*>([\s\S]*?)<\/p>/)![1])
+      expect(faq.mainEntity[0].name, page.slug).toBe(page.question)
+      expect(faq.mainEntity[0].acceptedAnswer.text, page.slug).toBe(visible)
+      expect(crumb.itemListElement, page.slug).toEqual([
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://marketplacebeta.com' },
+        { '@type': 'ListItem', position: 2, name: 'Answers', item: 'https://marketplacebeta.com/answers' },
+        { '@type': 'ListItem', position: 3, name: page.question, item: url },
+      ])
+      expect(url.startsWith('https://marketplacebeta.com/'), page.slug).toBe(true)
+      expect(url, page.slug).not.toContain('://www.')
+    }
+  })
+})

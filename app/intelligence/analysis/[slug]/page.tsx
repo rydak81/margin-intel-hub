@@ -13,10 +13,9 @@ import { HolidayHubBackLink } from '@/components/holiday-hub-link'
 import { isHolidayAnalysis } from '@/lib/holiday-hub'
 import { ANALYSIS_ARTICLES, getAnalysis } from '@/lib/analysis'
 import { FORECASTS } from '@/lib/forecasts'
-import { ORGANIZATION_REF } from '@/lib/site-jsonld'
+import { analysisArticleJsonLd } from '@/lib/content-jsonld'
 import { analysisFaqJsonLd, parseFaqSection } from '@/lib/analysis-faq'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://marketplacebeta.com'
 type Props = { params: Promise<{ slug: string }> }
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 
@@ -44,16 +43,7 @@ export default async function AnalysisPage({ params }: Props) {
   if (!a) notFound()
   const cta = `/newsletter?source=${a.newsletterSource}#subscribe`
   const forecasts = FORECASTS.filter(f => a.forecastIds.includes(f.id))
-  const url = `${siteUrl}/intelligence/analysis/${slug}`
-  const schema: Record<string, unknown>[] = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: a.headline, description: a.metaDescription, datePublished: a.publishedOn, dateModified: a.updatedOn, keywords: a.tags.join(', '), mainEntityOfPage: url, author: { '@type': 'Organization', name: 'MarketplaceBeta', url: `${siteUrl}/about` }, publisher: ORGANIZATION_REF },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: 'Intelligence', item: `${siteUrl}/intelligence` },
-      { '@type': 'ListItem', position: 3, name: 'Analysis', item: `${siteUrl}/intelligence/analysis` },
-      { '@type': 'ListItem', position: 4, name: a.seoTitle, item: url },
-    ] },
-  ]
+  const schema = analysisArticleJsonLd(a)
   const faqSchema = analysisFaqJsonLd(a)
   if (faqSchema) schema.push(faqSchema)
   return <div className="min-h-screen bg-background">
