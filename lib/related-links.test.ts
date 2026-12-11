@@ -385,12 +385,17 @@ describe('holiday analysis related reading', () => {
 })
 
 describe('TikTok Shop coverage', () => {
-  it('the TikTok Shop fee page links the 6% vs 8% analysis piece', () => {
-    const slug = 'tiktok-shop-referral-fee-6-or-8-percent'
-    expect(relatedAnalysisForMarketplace('tiktok-shop').map(a => a.slug)).toContain(slug)
+  it('the TikTok Shop fee page links its newest TikTok Shop analysis pieces', () => {
+    // Same rule as relatedAnalysisForMarketplace: latestAnalysis() is newest
+    // first by publishedOn, ties keep file order; then coverage filter; then limit.
+    const expected = latestAnalysis()
+      .filter(a => analysisMarketplaces(a).some(m => m.slug === 'tiktok-shop'))
+      .slice(0, RELATED_ANALYSIS_LIMIT)
+    expect(expected.length).toBeGreaterThan(0)
+    expect(relatedAnalysisForMarketplace('tiktok-shop')).toEqual(expected)
     const html = renderToStaticMarkup(createElement(FeeRelatedLinks, { marketplace: mp('tiktok-shop') }))
-    expect(html).toContain(`href="/intelligence/analysis/${slug}"`)
-    expect(slugs(ANALYSIS_ARTICLES.find(a => a.slug === slug)!)).toEqual(['tiktok-shop'])
+    expect([...html.matchAll(/href="(\/intelligence\/analysis\/[^"]+)"/g)].map(m => m[1]))
+      .toEqual(expected.map(a => `/intelligence/analysis/${a.slug}`))
   })
 })
 
