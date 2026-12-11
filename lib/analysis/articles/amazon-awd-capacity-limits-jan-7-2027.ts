@@ -3,9 +3,9 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 export const article = {
   "slug": "amazon-awd-capacity-limits-jan-7-2027",
   "seoTitle": "Amazon AWD Capacity Limits Start Jan 7",
-  "metaDescription": "From Jan 7, 2027, Amazon blocks new AWD shipments that would exceed your capacity. Dates, a worked example and what to check before Dec 17.",
+  "metaDescription": "From Jan 7, 2027, Amazon won't let you create an AWD shipment that exceeds your total capacity. Dates, a worked example, what to check before Dec 17.",
   "headline": "Amazon starts enforcing AWD capacity limits on January 7: check your two allocations before you book January inbound",
-  "dek": "Since November 9, Amazon has split each seller's AWD capacity into a palletizable pool and a standard pool, measured in cubic feet. From January 7, 2027, it stops you creating an AWD shipment that would take you over your allocation for that pool. Open shipments count against you, the two pools don't share headroom, and the one fix you can still buy, a storage reservation, needs three weeks' notice and is billed on the full reserved volume from February 1.",
+  "dek": "Since November 9, Amazon has split each seller's AWD capacity into a palletizable pool and a standard pool, measured in cubic feet. From January 7, 2027, it stops you creating an AWD shipment that exceeds your total capacity for that pool. Open shipments count against you, the two pools don't share headroom, and the one fix you can still buy, a storage reservation, needs three weeks' notice and is billed on the full reserved volume from February 1.",
   "publishedOn": "2026-12-11",
   "updatedOn": "2026-12-11",
   "author": "MarketplaceBeta Intelligence",
@@ -39,7 +39,7 @@ export const article = {
       "title": "What changed, and the dates that matter",
       "paragraphs": [
         "Amazon's page says that starting November 9, 2026, AWD base capacity \"will be allocated in two categories: palletizable facilities and standard facilities,\" measured in cubic feet and covering \"on-hand inventory and open shipments to AWD.\" The base allocation is \"calculated from your historical AWD usage,\" reviewed quarterly and shown six weeks in advance in Capacity Manager. Sellers new to AWD, or inactive for six months, get a default allocation that's refreshed after 13 weeks of AWD history.",
-        "Two Amazon pages word the enforcement rule slightly differently, so we quote both. The FAQ says that from January 7 \"you won't be able to create new shipments for a facility type (Palletizable or Standard) if your usage there is above 100%.\" The Capacity enforcement section is stricter: it counts the shipment you're creating, so a shipment that pushes you over is blocked even if you're under 100% before it. We plan on the stricter section.",
+        "Two Amazon pages word the enforcement rule slightly differently, so we quote both. The FAQ says that from January 7 \"you won't be able to create new shipments for a facility type (Palletizable or Standard) if your usage there is above 100%.\" The Capacity enforcement section says: \"If the shipment exceeds your total capacity, you won't be able to create the shipment.\" Our reading is that this counts the shipment you're creating, so a shipment that pushes you over is blocked even if you're under 100% before it. We plan on the stricter section.",
         "The dates below are from Amazon's capacity page and its [storage reservation fees page](https://sellercentral.amazon.com/help/hub/reference/external/GHGQ5Z53Y5HKQKX9?locale=en-US), both re-read December 11, 2026, except where the row says otherwise."
       ],
       "table": {
@@ -137,7 +137,10 @@ export const article = {
             "Yes; from Feb 1 billed on all 1,000 cu ft"
           ]
         ]
-      }
+      },
+      "bullets": [
+        "Under the stricter reading, the \"No, 100 over\" result holds even though utilization before the new shipment is only 1,400/1,500 (93%), because adding the 200 cu ft shipment takes the total to 1,600."
+      ]
     },
     {
       "id": "what-to-do",
@@ -169,9 +172,10 @@ export const article = {
     {
       "id": "faq",
       "title": "FAQ",
-      "paragraphs": [
+      "paragraphs": [],
+      "bullets": [
         "When does Amazon start enforcing AWD capacity limits? January 7, 2027. Amazon's [capacity management page](https://sellercentral.amazon.com/help/hub/reference/external/GUMBM5RYMJLCW4LE?locale=en-US) says it will \"enforce maximum capacity starting January 7, 2027.\" Until then you can create shipments even above 100% utilization.",
-        "What happens if I'm over my AWD capacity after January 7? You can't create a new AWD shipment that would exceed your total capacity for that pool. Amazon's options are to wait for inventory to deplete, cancel open shipments you don't intend to send, or request a storage reservation.",
+        "What happens if I'm over my AWD capacity after January 7? You can't create a new AWD shipment that exceeds your total capacity for that pool. Amazon's options are to wait for inventory to deplete, cancel open shipments you don't intend to send, or request a storage reservation.",
         "Do open AWD shipments count toward my capacity? Yes. Amazon defines utilization as on-hand inventory plus open shipments, per pool.",
         "Can palletizable capacity cover a standard shipment? No. Amazon says shipments to palletizable and standard facilities are evaluated separately against their own allocations.",
         "How much does an AWD storage reservation cost? From February 1, 2027, the base AWD storage rate plus 5%, charged monthly on the reserved volume, not on what you use, per Amazon's [reservation fees page](https://sellercentral.amazon.com/help/hub/reference/external/GHGQ5Z53Y5HKQKX9?locale=en-US). The minimum is 1,000 cubic feet for four weeks. Through January 2027 you pay only for the space you use.",
