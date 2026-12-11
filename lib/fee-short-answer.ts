@@ -22,7 +22,7 @@ export function feeShortAnswer(m: Marketplace): string {
   // TikTok Shop: keep the published 6% as the headline. Pre-Owned makes the numeric
   // floor 5%, so the generic "lowest to highest" sentence would bury the majority rate.
   if (m.slug === 'tiktok-shop') {
-    return `${asOf}, TikTok Shop's published US commission is 6% for most categories, 5% for five fine-jewelry sub-categories and for Pre-Owned, and 3% on the portion of a Collectibles or Pre-Owned sale over $10,000.`
+    return `${asOf}, TikTok Shop's published US commission is 6% for most categories, 5% for five fine-jewelry sub-categories and for Pre-Owned, and a flat 6% for Collectibles.`
   }
 
   const base = lowest === highest

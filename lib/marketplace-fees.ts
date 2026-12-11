@@ -258,16 +258,17 @@ const WALMART_CATEGORIES: FeeCategory[] = [
 
 // ── TikTok Shop ───────────────────────────────────────────────────────────────
 
-// Re-read 2026-11-20 against TikTok Shop Academy "Referral Fees by Category" (page dated 10/08/2026).
-// The live table still lists 6% for almost every category, 5% for five fine-jewelry sub-categories
-// and every Pre-Owned row, and 3% on the portion of a Collectibles or Pre-Owned sale over $10,000.
+// Re-read 2026-12-07 against TikTok Shop Academy "TikTok Shop Referral Fees by Category"
+// (updated 12/01/2026, knowledge_id 5988482086864682). The live table lists 6% for almost every
+// category, 5% for five fine-jewelry sub-categories and every Pre-Owned row, and a flat 6% for
+// the four Collectibles+ rows, with no $10,000/3% tier. Collectibles is updated here; the
+// Pre-Owned model is left unchanged in this file.
 const TIKTOK_CATEGORIES: FeeCategory[] = [
   { slug: "apparel-accessories", label: "Apparel & Accessories", referralPct: 6 },
   { slug: "beauty-personal-care", label: "Beauty & Personal Care", referralPct: 6 },
   {
     slug: "collectibles", label: "Collectibles", referralPct: 6,
-    note: "6% on the first $10,000, then 3% on any portion of the sale over $10,000. Applies to Cultural Items, Entertainment, Sports Collectibles, and Trading Cards & Accessories.",
-    tierMode: "marginal", tiers: [{ upTo: 10000, pct: 6 }, { upTo: null, pct: 3 }],
+    note: "TikTok's category table lists every Collectibles+ row at 6%: Collectibles+ Cultural Items; Collectibles+ Entertainment; Collectibles+ Sports Collectibles; and Collectibles+ Trading Cards & Accessories. TikTok Shop Academy \"TikTok Shop Referral Fees by Category,\" updated 12/01/2026, knowledge_id 5988482086864682.",
   },
   { slug: "consumer-electronics", label: "Consumer Electronics", referralPct: 6 },
   { slug: "food-beverage", label: "Food & Beverage", referralPct: 6 },
@@ -373,9 +374,9 @@ export const MARKETPLACES: Marketplace[] = [
     feeName: "commission",
     fulfillmentName: "Fulfilled by TikTok",
     sourceUrl: "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en",
-    lastVerified: "2026-11-20",
+    lastVerified: "2026-12-07",
     summary:
-      "TikTok Shop charges a commission on each order, with payment processing bundled into it rather than billed as a separate line. Rates have moved several times since the US launch as introductory pricing wound down, so this is the schedule most worth re-checking before you model margin on it. TikTok's published US table, dated 10/08/2026, lists 6% for most categories, 5% for five fine-jewelry sub-categories and for Pre-Owned, and 3% on the portion of a Collectibles or Pre-Owned sale over $10,000. The published table versus trade reports is covered at /fees/tiktok-shop/fee-change-2026.",
+      "TikTok Shop charges a commission on each order, with payment processing bundled into it rather than billed as a separate line. Rates have moved several times since the US launch as introductory pricing wound down, so this is the schedule most worth re-checking before you model margin on it. TikTok's published US table, dated 12/01/2026, lists 6% for most categories, 5% for five fine-jewelry sub-categories and for Pre-Owned, and a flat 6% for Collectibles (Collectibles+ Cultural Items, Entertainment, Sports Collectibles, and Trading Cards & Accessories). The published table versus trade reports is covered at /fees/tiktok-shop/fee-change-2026.",
     categories: TIKTOK_CATEGORIES,
   },
   {

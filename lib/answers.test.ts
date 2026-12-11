@@ -29,7 +29,6 @@ import {
   TIKTOK_EXAMPLES,
   TIKTOK_JEWELRY_FIVE_PCT,
   TIKTOK_MOST_PCT,
-  TIKTOK_OVER_10K_PCT,
   TIKTOK_PREOWNED_PCT,
   WALMART_SALE_EXAMPLES,
   WFS_EXAMPLES,
@@ -152,11 +151,10 @@ describe('answer pages', () => {
     expect(getCategory('tiktok-shop', 'jewelry-accessories')!.referralPct).toBe(6)
     expect(TIKTOK_JEWELRY_FIVE_PCT).toBe(5)
     expect(TIKTOK_PREOWNED_PCT).toBe(5)
-    expect(TIKTOK_OVER_10K_PCT).toBe(3)
     expect(TIKTOK_EXAMPLES.home).toMatchObject({ base: 46, fee: 2.76, rate: 6 })
     expect(TIKTOK_EXAMPLES.jewelry).toEqual({ base: 200, fee: 10 })
-    expect(TIKTOK_EXAMPLES.collectibles).toEqual({ base: 12000, head: 600, tail: 60, fee: 660 })
-    expect(TIKTOK_EXAMPLES.preownedOnCollectiblesBase).toBe(560)
+    expect(TIKTOK_EXAMPLES.collectibles).toEqual({ base: 12000, fee: 720 })
+    expect(TIKTOK_EXAMPLES.preownedOnCollectiblesBase).toBe(600)
     const tiktok = ANSWER_PAGES.find(page => page.slug === 'tiktok-shop-seller-fees')!
     const tiktokCopy = [tiktok.directAnswer, tiktok.description, ...tiktok.examples.flatMap(example => [example.caption, ...example.lines.flatMap(row => [row.label, row.value, row.detail])])].join(' ')
     expect(tiktokCopy).not.toMatch(/\b8%/)
@@ -289,18 +287,19 @@ describe('answer pages', () => {
     for (const slug of [
       'how-much-does-walmart-take-from-a-sale',
       'walmart-wfs-fees',
-      'tiktok-shop-seller-fees',
       'how-much-does-etsy-take-from-a-sale',
     ]) {
       expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === slug)!)).toBe('2026-11-20')
       expect(lastmod(answerPath(slug))).toBe('2026-11-20')
     }
+    expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'tiktok-shop-seller-fees')!)).toBe('2026-12-07')
+    expect(lastmod('/answers/tiktok-shop-seller-fees')).toBe('2026-12-07')
     expect(lastmod('/answers/etsy-offsite-ads-fee')).toBe('2026-11-19')
     expect(lastmod('/answers/how-much-does-amazon-take-from-a-sale')).toBe('2026-11-19')
     expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'ebay_trading_cards')!)).toBe('2026-11-25')
     expect(lastmod('/answers/ebay_trading_cards')).toBe('2026-11-25')
-    expect(answersIndexUpdatedOn()).toBe('2026-11-25')
-    expect(lastmod('/answers')).toBe('2026-11-25')
+    expect(answersIndexUpdatedOn()).toBe('2026-12-07')
+    expect(lastmod('/answers')).toBe('2026-12-07')
   })
 
   it('links the trading card fee pages, the eBay fee table, and the published analysis', async () => {

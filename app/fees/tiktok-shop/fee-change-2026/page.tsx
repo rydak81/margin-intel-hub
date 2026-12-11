@@ -36,7 +36,7 @@ const canonical = `${SITE_URL}${TIKTOK_FEE_CHANGE_PATH}`
 // The answer sits in the title: searchers asking "did it go up to 8%?" want
 // the status before they click.
 const title = "TikTok Shop 8% Fee Increase (2026): What's Confirmed, What Isn't"
-const description = `TikTok's own US fee table (dated Oct 8, 2026) still says ${PUBLISHED_RATE_PCT}%. Trade blogs report ${REPORTED_RATE_PCT}% from Aug 4, 2026. See the dollar difference on real orders and how to check your rate on your settlement statement.`
+const description = `TikTok's own US fee table (updated Dec 1, 2026) still says ${PUBLISHED_RATE_PCT}%. Trade blogs report ${REPORTED_RATE_PCT}% from Aug 4, 2026. See the dollar difference on real orders and how to check your rate on your settlement statement.`
 
 export const metadata: Metadata = {
   title,
@@ -117,8 +117,8 @@ export default function TikTokFeeChange2026Page() {
 
         {/* Answer first. */}
         <p className="mt-4 text-lg leading-relaxed text-slate-700 dark:text-slate-200">
-          <strong className="text-slate-900 dark:text-white">Not officially.</strong> TikTok&apos;s US referral fee table, dated
-          October 8, 2026, still lists <strong className="text-slate-900 dark:text-white">{PUBLISHED_RATE_PCT}%</strong> for most
+          <strong className="text-slate-900 dark:text-white">Not officially.</strong> TikTok&apos;s US referral fee table, updated
+          December 1, 2026, still lists <strong className="text-slate-900 dark:text-white">{PUBLISHED_RATE_PCT}%</strong> for most
           categories. Several trade blogs report that most non-food categories moved to{" "}
           <strong className="text-slate-900 dark:text-white">{REPORTED_RATE_PCT}%</strong> on August 4, 2026, but none of them
           cites a TikTok notice, and we couldn&apos;t find one. The one place that settles it for your shop is the referral fee
@@ -150,10 +150,10 @@ export default function TikTokFeeChange2026Page() {
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">What TikTok publishes</h2>
           <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-slate-600 dark:text-slate-300">
             <li>
-              <strong>{PUBLISHED_RATE_PCT}% for almost every US category</strong>, per TikTok&apos;s &ldquo;Referral Fees by
-              Category&rdquo; table (page dated 10/08/2026). Five fine-jewelry sub-categories (Diamond, Gold, Jade, Platinum &amp;
-              Carat Gold, and Ruby, Sapphire &amp; Emerald) and the Pre-Owned categories are 5%. On Collectibles and Pre-Owned
-              sales, the portion above $10,000 is charged 3%. <Cite id="tt-category-table" />
+              <strong>{PUBLISHED_RATE_PCT}% for almost every US category</strong>, per TikTok&apos;s &ldquo;TikTok Shop Referral Fees by
+              Category&rdquo; table (updated 12/01/2026). Five fine-jewelry sub-categories (Diamond, Gold, Jade, Platinum &amp;
+              Carat Gold, and Ruby, Sapphire &amp; Emerald) and the Pre-Owned categories are 5%. The four Collectibles+ rows
+              (Cultural Items, Entertainment, Sports Collectibles, and Trading Cards &amp; Accessories) are a flat 6%. <Cite id="tt-category-table" />
             </li>
             <li>
               <strong>The formula:</strong> Referral Fee Rate × (Customer Payment + Platform Discount − Tax). TikTok notes that
@@ -186,8 +186,8 @@ export default function TikTokFeeChange2026Page() {
             ))}
           </ul>
           <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">
-            <strong>Our read as of {checked}:</strong> TikTok has published no 8% rate that we can find. Its category table is
-            dated October 8, 2026, two months after the reported change, and it still shows {PUBLISHED_RATE_PCT}%. The
+            <strong>Our read as of {checked}:</strong> TikTok has published no 8% rate that we can find. Its category table,
+            updated December 1, 2026 and re-read December 7, 2026, still shows {PUBLISHED_RATE_PCT}%. The
             reports don&apos;t agree on the date either. That doesn&apos;t prove nobody is being charged 8%, since individual
             accounts, promotions and category moves can differ from the public table. So we use {PUBLISHED_RATE_PCT}% in our{" "}
             <Link href="/fees/tiktok-shop" className="text-primary underline underline-offset-2">TikTok Shop fee tables</Link> and
