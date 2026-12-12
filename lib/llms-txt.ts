@@ -7,6 +7,7 @@ import { ANALYSIS_ARTICLES } from '@/lib/analysis'
 import { OPERATOR_GUIDES } from '@/lib/operator-guides'
 import { MARKETPLACES, formatVerifiedDate } from '@/lib/marketplace-fees'
 import { FEE_CHANGELOG } from '@/lib/fee-changelog'
+import { UPCOMING_FEES_PATH } from '@/lib/upcoming-fees'
 import { SITE_URL } from '@/lib/site-jsonld'
 import { FEE_BY_PRICE_PATH } from '@/lib/fee-by-price'
 
@@ -24,6 +25,7 @@ export function buildLlmsTxt(): string {
     ...MARKETPLACES.map((m) => `- [${m.name} fees](${SITE_URL}/fees/${m.slug}): ${m.categories.length} categories, checked ${formatVerifiedDate(m.lastVerified)}.`),
     `- [Marketplace fees by item price](${SITE_URL}${FEE_BY_PRICE_PATH}): Hypothetical total fees and net after fees at $10, $25, $50 and $100 for all five marketplaces, computed from the fee tables.`,
     `- [Fee change log](${SITE_URL}/fees/changelog): Dated old and new rates for every change to the fee tables.`,
+    `- [Upcoming fee and shipping changes](${SITE_URL}${UPCOMING_FEES_PATH}): Dated Amazon, UPS, FedEx and USPS changes on or after December 1, 2026, each linked to the page it comes from.`,
     `- [Amazon holiday peak fees 2026](${SITE_URL}/fees/amazon/holiday-peak-2026): Peak-season fulfillment fees and the surcharge, with worked examples.`,
     `- [TikTok Shop fee change 2026](${SITE_URL}/fees/tiktok-shop/fee-change-2026): The published 6% rate versus the reported 8%, and what is confirmed.`,
     '',
