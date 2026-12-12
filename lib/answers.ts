@@ -780,7 +780,7 @@ export const ANSWER_PAGES: AnswerPage[] = [
     analysisSlugs: ['etsy-offsite-ads-fees-2026', 'etsy-vs-ebay-fees-2026-20-50-100'],
   },
   {
-    slug: 'ebay_trading_cards',
+    slug: 'ebay-trading-card-fees',
     question: "What are eBay's trading card fees?",
     description: 'With no Store or a Starter Store, trading cards are 13.25% up to $7,500, then 2.35%. A Basic Store or higher is 12.35% up to $2,500, then 2.35%.',
     directAnswer: 'With no Store or a Starter Store, eBay charges 13.25% of the total up to $7,500 per item on trading cards, then 2.35%. A Basic Store or higher charges 12.35% up to $2,500 per item, then 2.35%. Orders of $10.00 or less add $0.30, and orders over $10.00 add $0.40. The total includes shipping and sales tax.',
