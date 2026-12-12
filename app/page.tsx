@@ -1,6 +1,8 @@
 import HomePageClient from "@/components/home-page-client"
+import { HomepageFeeReferences } from "@/components/homepage-fee-references"
 import { loadHomepageData } from "@/lib/homepage-data"
 import { homepageLatestAnalysis } from "@/lib/homepage-latest"
+import { homepageReferences } from "@/lib/homepage-references"
 import { JsonLd } from "@/components/json-ld"
 
 const SITE_URL = "https://marketplacebeta.com"
@@ -37,6 +39,7 @@ export default async function HomePage() {
         initialArticles={initialArticles}
         initialBreakingNews={initialBreakingNews}
         latestAnalysis={homepageLatestAnalysis()}
+        feeReferences={<HomepageFeeReferences references={homepageReferences()} />}
       />
     </>
   )
