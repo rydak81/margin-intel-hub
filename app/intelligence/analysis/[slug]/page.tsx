@@ -4,11 +4,12 @@ import { notFound } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { PremiumSiteHeader } from '@/components/premium-site-header'
 import { PremiumSiteFooter } from '@/components/premium-site-footer'
-import { SponsorBriefLink } from '@/components/brief-cta'
+import { BriefCta, SponsorBriefLink } from '@/components/brief-cta'
 import { BriefSignupLink } from '@/components/brief-signup-link'
 import { JsonLd } from '@/components/json-ld'
 import { AnalysisInline } from '@/components/analysis-inline'
 import { AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisWorkflowLink } from '@/components/related-links'
+import { analysisDecisionBriefSource, ebayAnalysisBriefSource, etsyAnalysisBriefSource } from '@/lib/related-links'
 import { HolidayHubBackLink } from '@/components/holiday-hub-link'
 import { isHolidayAnalysis } from '@/lib/holiday-hub'
 import { ANALYSIS_ARTICLES, getAnalysis } from '@/lib/analysis'
@@ -42,6 +43,7 @@ export default async function AnalysisPage({ params }: Props) {
   const a = getAnalysis(slug)
   if (!a) notFound()
   const cta = `/newsletter?source=${a.newsletterSource}#subscribe`
+  const decisionBrief = ebayAnalysisBriefSource(a) === null && etsyAnalysisBriefSource(a) === null ? analysisDecisionBriefSource(a) : null
   const forecasts = FORECASTS.filter(f => a.forecastIds.includes(f.id))
   const schema = analysisArticleJsonLd(a)
   const faqSchema = analysisFaqJsonLd(a)
@@ -61,6 +63,7 @@ export default async function AnalysisPage({ params }: Props) {
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="guide-copy rounded-2xl border border-border bg-card p-6 sm:p-10 editorial-elevated">
           <div className="mb-10 rounded-xl border-l-4 border-blue-600 bg-blue-50 p-5 dark:bg-blue-950/40"><p className="font-bold">The decision</p><p className="mt-2">{a.takeaway}</p></div>
+          {decisionBrief && <BriefCta source={decisionBrief} heading="Get the next one in your inbox" body="The free Daily Marketplace Brief: fee changes, forecast grades and operator analysis like this." className="mb-10" />}
           <AnalysisEbayReading article={a} />
           <AnalysisEtsyReading article={a} />
           <AnalysisHolidayReading article={a} />

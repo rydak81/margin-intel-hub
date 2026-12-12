@@ -165,6 +165,29 @@ describe('brief_cta_click', () => {
     expect(signup.getAttribute('href')).toBe('/newsletter?source=campaign_etsy_ddp#subscribe')
   })
 
+  it('a non-eBay/Etsy analysis decision Brief signup counts its own key', async () => {
+    const cases = [
+      ['tiktok-shop-referral-fee-6-or-8-percent', 'campaign_tiktok_fee_2026_11'],
+      ['amazon-030-minimum-referral-fee-categories-2026', 'campaign_amazon_min_fee'],
+    ] as const
+    const { default: Page } = await import('@/app/intelligence/analysis/[slug]/page')
+    for (const [slug, key] of cases) {
+      const article = ANALYSIS_ARTICLES.find(a => a.slug === slug)!
+      window.history.replaceState(null, '', `/intelligence/analysis/${article.slug}`)
+      analytics.track.mockClear()
+      act(() => root.unmount()); root = createRoot(container)
+      const element = await Page({ params: Promise.resolve({ slug: article.slug }) })
+      await act(async () => { root.render(element) })
+      const signup = container.querySelector(`a[data-cta="brief_signup"][href="/newsletter?source=${key}#subscribe"]`) as HTMLAnchorElement
+      expect(signup, slug).toBeTruthy()
+      expect(container.querySelector('#related-reading')).toBeNull()
+      expect(clickLink(signup)).toBe(false)
+      expect(analytics.track).toHaveBeenCalledTimes(1)
+      expect(analytics.track).toHaveBeenCalledWith('brief_cta_click', { resource: key })
+      expect(signup.getAttribute('href')).toBe(`/newsletter?source=${key}#subscribe`)
+    }
+  })
+
   it('an analysis article sidebar click counts that article key and keeps its signup url', async () => {
     const article = ANALYSIS_ARTICLES.find(a => a.newsletterSource === 'campaign_kw_ebay_watches')!
     window.history.replaceState(null, '', `/intelligence/analysis/${article.slug}`)

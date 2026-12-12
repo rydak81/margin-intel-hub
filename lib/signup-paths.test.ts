@@ -13,7 +13,7 @@ import { MARKETPLACES } from '@/lib/marketplace-fees'
 import { getAllPairs } from '@/lib/fee-compare'
 import { OPERATOR_GUIDES } from '@/lib/operator-guides'
 import { ANALYSIS_ARTICLES } from '@/lib/analysis'
-import { ebayAnalysisBriefSource, etsyAnalysisBriefSource } from '@/lib/related-links'
+import { analysisDecisionBriefSource, ebayAnalysisBriefSource, etsyAnalysisBriefSource } from '@/lib/related-links'
 import { POST } from '@/app/api/subscribe/route'
 
 const db = vi.hoisted(() => ({ admin: vi.fn(), hasConfig: vi.fn(), insert: vi.fn(), existing: vi.fn(), sendEmail: vi.fn() }))
@@ -52,7 +52,7 @@ function generatedSignupKeys(): string[] {
     ...ANALYSIS_ARTICLES.map(a => a.newsletterSource),
     ...ANALYSIS_ARTICLES.flatMap(a => {
       const key = ebayAnalysisBriefSource(a) ?? etsyAnalysisBriefSource(a)
-      return key ? [key] : []
+      return key ? [key] : [analysisDecisionBriefSource(a)]
     }),
   ]
 }

@@ -11,7 +11,7 @@ import { RATE_RANGE_CAP_NOTE, getAllPairs } from '@/lib/fee-compare'
 import { getAllSaleRoutes } from '@/lib/sale-fee-pages'
 import { OPERATOR_GUIDES } from '@/lib/operator-guides'
 import { ANALYSIS_ARTICLES } from '@/lib/analysis'
-import { ebayAnalysisBriefSource, etsyAnalysisBriefSource, isEbayAnalysis, isEtsyAnalysis } from '@/lib/related-links'
+import { analysisDecisionBriefSource, ebayAnalysisBriefSource, etsyAnalysisBriefSource, isEbayAnalysis, isEtsyAnalysis } from '@/lib/related-links'
 import { HOLIDAY_HUB_PATH, isHolidayAnalysis } from '@/lib/holiday-hub'
 import { BriefCta } from '@/components/brief-cta'
 
@@ -120,29 +120,42 @@ describe('every fee and article template shows exactly one keyed Brief CTA and o
     const { default: Hub } = await import('@/app/intelligence/analysis/page')
     check(html(Hub()), 'campaign_analysis')
     const { default: Article } = await import('@/app/intelligence/analysis/[slug]/page')
+    const decisionKeys: string[] = []
     for (const a of ANALYSIS_ARTICLES) {
       const out = html(await Article(params({ slug: a.slug })))
       // The article keeps its existing per-article key on its existing sidebar CTA.
       expect(out).toContain(`href="/newsletter?source=${a.newsletterSource}#subscribe"`)
       const inline = ebayAnalysisBriefSource(a) ?? etsyAnalysisBriefSource(a)
+      const hrefCount = (key: string) => out.split(`href="/newsletter?source=${key}#subscribe"`).length - 1
       if (isEbayAnalysis(a) || isEtsyAnalysis(a)) {
         expect(inline).toBeTruthy()
         expect(inline).not.toBe(a.newsletterSource)
         expect(out).toContain('id="related-reading"')
         expect(out).toContain(`href="/newsletter?source=${inline}#subscribe"`)
+        expect(hrefCount(inline!)).toBe(1)
         expect(sponsorLinks(out)).toBe(2)
-      } else if (isHolidayAnalysis(a)) {
-        expect(inline).toBeNull()
-        expect(out).toContain('id="related-reading"')
-        expect(out).toContain(`href="${HOLIDAY_HUB_PATH}"`)
-        expect(out).not.toContain('campaign_holiday_bfcm')
-        expect(sponsorLinks(out)).toBe(1)
       } else {
+        const decision = analysisDecisionBriefSource(a)
         expect(inline).toBeNull()
-        expect(out).not.toContain('id="related-reading"')
-        expect(sponsorLinks(out)).toBe(1)
+        expect(decision).not.toBe(a.newsletterSource)
+        expect(decision.length).toBeLessThanOrEqual(64)
+        expect(valid(decision)).toBe(true)
+        expect(hrefCount(decision)).toBe(1)
+        const decisionAt = out.indexOf(`href="/newsletter?source=${decision}#subscribe"`)
+        expect(out.indexOf('The decision')).toBeLessThan(decisionAt)
+        expect(sponsorLinks(out)).toBe(2)
+        decisionKeys.push(decision)
+        if (isHolidayAnalysis(a)) {
+          expect(out).toContain('id="related-reading"')
+          expect(decisionAt).toBeLessThan(out.indexOf('id="related-reading"'))
+          expect(out).toContain(`href="${HOLIDAY_HUB_PATH}"`)
+          expect(out).not.toContain('campaign_holiday_bfcm')
+        } else {
+          expect(out).not.toContain('id="related-reading"')
+        }
       }
     }
+    expect(new Set(decisionKeys).size).toBe(decisionKeys.length)
   })
   it('/guides hub and guide pages', async () => {
     const { default: Hub } = await import('@/app/guides/page')
