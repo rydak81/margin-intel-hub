@@ -75,7 +75,7 @@ export const article = {
       "paragraphs": [
         "Keep one ledger row per API attempt. Record the job, product family, model, processing tier, input tokens by billing class, billed output and whether a reviewer accepted the resulting item records. Link retries to the original job so a failed attempt stays in its cost. Flag a missing usage record for reconciliation before quoting a cost per accepted item.",
         "If a long request contains the same boilerplate for every SKU, try passing the shared specification once and keeping a variant-to-specification lookup. If splitting would separate a pack count from its unit of measure, keep the family together. Replay both layouts against the same approved item records. Check variant identity, pack quantity and included accessories before drawing any conclusion about which layout to use.",
-        "A team scoping a catalog pilot can bring the request ledger and its acceptance rubric to [MarketplaceBeta’s marketplace solutions team](/solutions). Those inputs make it possible to distinguish a pricing calculation from a quality problem."
+        "Use [MarketplaceBeta’s agent evaluation worksheet](/intelligence/analysis/ecommerce-ai-agent-evaluation-final-state-cost) to track the cost attached to accepted item records. If a cheaper batch needs a second pass, carry the cost of both attempts into that comparison."
       ]
     },
     {
