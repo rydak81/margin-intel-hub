@@ -17,6 +17,8 @@ export const CHECKED_ON = '2026-11-19'
 export const CHECKED_ON_2026_11_20 = '2026-11-20'
 /** Sitemap date for the trading-card answer. The rates are the fee table and the November 20, 2026 analysis. */
 export const CHECKED_ON_2026_11_25 = '2026-11-25'
+/** Sitemap date for the eBay sale answer. The basic selling-fees page was re-read on this day. */
+export const CHECKED_ON_2026_12_11 = '2026-12-11'
 /** Seller Central rate card transcription date. The logged-out help page did not return the table on CHECKED_ON. */
 export const FBA_TIER_READ_ON = '2026-10-21'
 
@@ -118,6 +120,8 @@ export const EBAY_FVF_PCT = ebayMost.referralPct
 export const EBAY_ORDER_FEE_SMALL = ebay.smallOrderFee!.amount
 export const EBAY_ORDER_FEE_SMALL_UP_TO = ebay.smallOrderFee!.upTo
 export const EBAY_ORDER_FEE_STANDARD = ebay.perOrderFee!
+/** Most-categories marginal tail: 2.35% on the portion of one item over $7,500. */
+export const EBAY_MOST_TAIL_PCT = ebayMost.tiers![1].pct
 
 const FBA_ROW = STANDARD_ROWS.find(r => r.tier === 'Small standard' && r.weight === '6+ to 8 oz')!
 
@@ -156,6 +160,8 @@ function ebaySale(item: number, shipping: number, taxRate: number) {
 
 const ebayWithExtras = ebaySale(40, 6, 0.06)
 const ebayItemOnly = ebaySale(40, 0, 0)
+const ebayTakeAt20 = ebaySale(20, 0, 0)
+const ebayTakeAt100 = ebaySale(100, 0, 0)
 const ebayAt10 = { total: 10, percentage: referralFee(10, ebayMost).amount, perOrder: orderFee(ebay, 10) }
 const ebayJustOver = { total: 10.01, percentage: referralFee(10.01, ebayMost).amount, perOrder: orderFee(ebay, 10.01) }
 const ebaySplitA = { total: 6, percentage: referralFee(6, ebayMost).amount, perOrder: orderFee(ebay, 6) }
@@ -829,6 +835,61 @@ export const ANSWER_PAGES: AnswerPage[] = [
     ],
     analysisSlugs: ['ebay-trading-card-fees-2026-store-break-even'],
   },
+  {
+    slug: 'how-much-does-ebay-take-from-a-sale',
+    question: 'How much does eBay take from a sale?',
+    description: "On a hypothetical $20 or $100 sale in most categories, with no Store, eBay's final value fee is 13.6% of the total, plus a $0.40 per-order fee.",
+    directAnswer: `With no Store, eBay charges a ${EBAY_FVF_PCT}% final value fee in most categories on the total amount of the sale up to $7,500 per item, then ${EBAY_MOST_TAIL_PCT}% on the rest. The total includes item price, handling, shipping collected from the buyer, and sales tax. A per-order fee of ${usd(EBAY_ORDER_FEE_SMALL)} or ${usd(EBAY_ORDER_FEE_STANDARD)} is added on top.`,
+    marketplace: 'ebay',
+    jobs: ['fees'],
+    sources: [
+      { name: "eBay's selling fees page", url: EBAY_FEES_HELP, checkedOn: CHECKED_ON_2026_12_11 },
+    ],
+    examples: [
+      {
+        heading: 'A $20 sale in most categories',
+        caption: `Hypothetical one-item order, no Store, standard seller performance. No handling, no shipping collected, and no sales tax, so the total amount of the sale is the item price. When you charge them, handling, shipping, and sales tax are in that total. The final value fee is ${EBAY_FVF_PCT}% because the total is under $7,500 per item. The portion over $7,500 is ${EBAY_MOST_TAIL_PCT}%. The order is over $10.00, so the per-order fee is ${usd(EBAY_ORDER_FEE_STANDARD)}.`,
+        lines: [
+          line('Item price', usd(20), 'Hypothetical.'),
+          line('Handling', usd(0), 'Included in the total amount of the sale when you charge it.'),
+          line('Shipping collected from the buyer', usd(0), 'Included in the total amount of the sale when you charge it. If the listing also offers 1-day or international shipping, eBay uses the cheaper domestic amount.'),
+          line('Sales tax', usd(0), 'Included in the total amount of the sale when it is collected.'),
+          line('Total amount of the sale', usd(ebayTakeAt20.total), '$20.00 + $0.00 + $0.00 + $0.00.'),
+          line('Final value fee', usd(ebayTakeAt20.percentage), `${EBAY_FVF_PCT}% of ${usd(ebayTakeAt20.total)}.`),
+          line('Per-order fee', usd(ebayTakeAt20.perOrder), `The order is over ${usd(EBAY_ORDER_FEE_SMALL_UP_TO)}, so the fee is ${usd(EBAY_ORDER_FEE_STANDARD)}.`),
+          line('eBay fees on this order', usd(ebayTakeAt20.fees), 'Final value fee plus the per-order fee.'),
+        ],
+      },
+      {
+        heading: 'A $100 sale in most categories',
+        caption: `Same order assumptions. $100 is still under $7,500 per item, so the final value percentage stays ${EBAY_FVF_PCT}%. The per-order fee stays ${usd(EBAY_ORDER_FEE_STANDARD)}.`,
+        lines: [
+          line('Item price', usd(100), 'Hypothetical.'),
+          line('Handling', usd(0), 'Included in the total amount of the sale when you charge it.'),
+          line('Shipping collected from the buyer', usd(0), 'Included in the total amount of the sale when you charge it.'),
+          line('Sales tax', usd(0), 'Included in the total amount of the sale when it is collected.'),
+          line('Total amount of the sale', usd(ebayTakeAt100.total), '$100.00 + $0.00 + $0.00 + $0.00.'),
+          line('Final value fee', usd(ebayTakeAt100.percentage), `${EBAY_FVF_PCT}% of ${usd(ebayTakeAt100.total)}.`),
+          line('Per-order fee', usd(ebayTakeAt100.perOrder), `The order is over ${usd(EBAY_ORDER_FEE_SMALL_UP_TO)}, so the fee is ${usd(EBAY_ORDER_FEE_STANDARD)}.`),
+          line('eBay fees on this order', usd(ebayTakeAt100.fees), 'Final value fee plus the per-order fee.'),
+        ],
+      },
+    ],
+    checks: [
+      'Open one recent order in most categories and add the item price, handling, shipping collected, and sales tax. That sum is the total amount of the sale the final value fee uses.',
+      `Divide the final value fee by that sum. With no Store, under $7,500 per item, the rate on eBay's page is ${EBAY_FVF_PCT}%. The portion of the item over $7,500 is ${EBAY_MOST_TAIL_PCT}%.`,
+      `Read the per-order fee as its own line. It is ${usd(EBAY_ORDER_FEE_SMALL)} at ${usd(EBAY_ORDER_FEE_SMALL_UP_TO)} or less and ${usd(EBAY_ORDER_FEE_STANDARD)} over ${usd(EBAY_ORDER_FEE_SMALL_UP_TO)}, once per order.`,
+      'If the listing offers 1-day or international shipping and a cheaper domestic option, confirm eBay calculated shipping from the cheaper domestic service.',
+      'An eBay Store, a vehicle listing, and eBay Live use other fee pages. Insertion fees, promoted listings, and an international order are separate from the totals above.',
+    ],
+    feeLinks: [
+      { href: '/fees/ebay', label: 'eBay fees by category', note: 'Basic non-Store final value rates. The per-order fee sits on top of the category percentage. Calculators assume zero tax and handling.' },
+      { href: '/fees/ebay/most-categories', label: 'eBay most-categories final value fee', note: `The ${EBAY_FVF_PCT}% rate used in the examples, on the first $7,500 per item, then ${EBAY_MOST_TAIL_PCT}%.` },
+      { href: '/answers/ebay-fees-include-shipping-and-tax', label: 'Do eBay fees include shipping and tax?', note: 'How the total amount of the sale is built when the order has shipping and sales tax.' },
+      { href: '/answers/ebay-per-order-fee', label: 'What is the eBay per-order fee?', note: `The ${usd(EBAY_ORDER_FEE_SMALL)} and ${usd(EBAY_ORDER_FEE_STANDARD)} lines, once per checkout.` },
+    ],
+    analysisSlugs: ['ebay-per-order-fee-2026-under-10', 'etsy-vs-ebay-fees-2026-20-50-100'],
+  },
 ]
 
 export function wordCount(text: string): number {
@@ -925,6 +986,7 @@ export const AMAZON_EXAMPLE_50 = amazon50
 export const AMAZON_EXAMPLE_100 = amazon100
 export const EBAY_SHIPPING_EXAMPLE = { withExtras: ebayWithExtras, itemOnly: ebayItemOnly }
 export const EBAY_ORDER_EXAMPLES = { at10: ebayAt10, justOver: ebayJustOver, split: ebaySplitA, combined: ebayCombined, athleticAt150 }
+export const EBAY_TAKE_EXAMPLES = { at20: ebayTakeAt20, at100: ebayTakeAt100 }
 export const ETSY_EXAMPLES = { plain: etsyPlain, cap: etsyCap, optOut: etsyOptOut }
 export const AMAZON_2027_IMPLIED_PRICE = impliedAveragePrice
 export const WALMART_SALE_EXAMPLES = { at12: walmartAt12, at18: walmartAt18, withShipping: walmartWithShipping }
