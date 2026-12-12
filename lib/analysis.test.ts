@@ -1,9 +1,13 @@
+import { existsSync } from 'node:fs'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { ANALYSIS_ARTICLES, latestAnalysis, parseInlineLinks } from '@/lib/analysis'
 import { HISTORICAL_SLUGS, assembleArticles } from '@/lib/analysis/sort-articles'
 import { SITE_NAVIGATION } from '@/lib/site-navigation'
 import { FORECASTS } from '@/lib/forecasts'
 import { newsletterSource } from '@/lib/newsletter-source'
+import { AMAZON_PEAK_PATH, AMAZON_PEAK_TITLE, PUBLISHED_ON as AMAZON_PEAK_PUBLISHED } from '@/lib/amazon-holiday-peak-2026'
+import { newerCoverageLinks, newerCoveragePath } from '@/lib/newer-coverage'
 
 const allText = (a: (typeof ANALYSIS_ARTICLES)[number]) => [
   a.seoTitle, a.metaDescription, a.headline, a.dek, a.takeaway,
@@ -85,5 +89,67 @@ describe('analysis discovery', () => {
     const all = latestAnalysis()
     for (let i = 1; i < all.length; i++) expect(all[i - 1].publishedOn >= all[i].publishedOn).toBe(true)
     expect(latestAnalysis(1).length).toBe(Math.min(1, ANALYSIS_ARTICLES.length))
+  })
+})
+
+/** Analysis slugs live on the dynamic route; every other reference must be a real page file. */
+function publishedRouteExists(href: string): boolean {
+  const analysis = /^\/intelligence\/analysis\/([a-z0-9-]+)$/.exec(href)
+  if (analysis) return ANALYSIS_ARTICLES.some(article => article.slug === analysis[1])
+  return existsSync(`app${href}/page.tsx`)
+}
+
+describe('newer coverage', () => {
+  it('every referenced path is another published page', () => {
+    for (const article of ANALYSIS_ARTICLES) {
+      const links = newerCoverageLinks(article, ANALYSIS_ARTICLES)
+      expect(links).toHaveLength(article.newerCoverage?.length ?? 0)
+      for (const link of links) {
+        expect(publishedRouteExists(link.href), `${article.slug} -> ${link.href}`).toBe(true)
+        expect(link.href).not.toBe(`/intelligence/analysis/${article.slug}`)
+        expect(link.title.length).toBeGreaterThan(0)
+      }
+    }
+  })
+
+  it('lists later parcel and peak pages on the dated surcharge calendar only', () => {
+    const listed = ANALYSIS_ARTICLES.filter(article => article.newerCoverage?.length)
+    expect(listed.map(article => article.slug)).toEqual(['q4-2026-parcel-surcharge-calendar'])
+    const article = listed[0]
+    const ups = ANALYSIS_ARTICLES.find(item => item.slug === 'ups-fedex-2027-rate-increase-small-sellers')!
+    const usps = ANALYSIS_ARTICLES.find(item => item.slug === 'usps-january-2027-price-change-fuel-surcharge')!
+    expect(newerCoverageLinks(article, ANALYSIS_ARTICLES)).toEqual([
+      { href: '/intelligence/analysis/ups-fedex-2027-rate-increase-small-sellers', title: ups.headline },
+      { href: '/intelligence/analysis/usps-january-2027-price-change-fuel-surcharge', title: usps.headline },
+      { href: AMAZON_PEAK_PATH, title: AMAZON_PEAK_TITLE },
+    ])
+    expect(ups.publishedOn > article.publishedOn).toBe(true)
+    expect(usps.publishedOn > article.publishedOn).toBe(true)
+    expect(AMAZON_PEAK_PUBLISHED > article.publishedOn).toBe(true)
+    expect(newerCoveragePath('ups-fedex-2027-rate-increase-small-sellers')).toBe('/intelligence/analysis/ups-fedex-2027-rate-increase-small-sellers')
+    expect(() => newerCoverageLinks({ slug: article.slug, newerCoverage: ['/not-a-page'] }, ANALYSIS_ARTICLES)).toThrow(/no published page/)
+    expect(() => newerCoverageLinks({ slug: ups.slug, newerCoverage: [ups.slug] }, ANALYSIS_ARTICLES)).toThrow(/itself/)
+    expect(() => newerCoveragePath('https://example.com/fees')).toThrow(/site path/)
+  })
+
+  it('renders the callout under the date on that page only', async () => {
+    const { default: Page } = await import('@/app/intelligence/analysis/[slug]/page')
+    const html = renderToStaticMarkup(await Page({ params: Promise.resolve({ slug: 'q4-2026-parcel-surcharge-calendar' }) }))
+    const marker = html.indexOf('id="newer-coverage-label"')
+    const dateAt = Math.max(html.indexOf('dateTime="2026-10-20"'), html.indexOf('datetime="2026-10-20"'))
+    expect(dateAt).toBeGreaterThan(-1)
+    expect(marker).toBeGreaterThan(html.indexOf('<h1'))
+    expect(marker).toBeGreaterThan(dateAt)
+    expect(marker).toBeLessThan(html.indexOf('The decision'))
+    expect(html).toContain('>Newer coverage<')
+    for (const link of newerCoverageLinks(ANALYSIS_ARTICLES.find(article => article.slug === 'q4-2026-parcel-surcharge-calendar')!, ANALYSIS_ARTICLES)) {
+      expect(html).toContain(`href="${link.href}"`)
+      expect(html).toContain(link.title.includes("'") ? link.title.replaceAll("'", '&#x27;') : link.title)
+    }
+    expect(html).toContain('href="/newsletter?source=campaign_q4_parcel_surcharges#subscribe"')
+    expect(html).toContain('data-cta="brief_signup"')
+    const other = renderToStaticMarkup(await Page({ params: Promise.resolve({ slug: 'ups-fedex-2027-rate-increase-small-sellers' }) }))
+    expect(other).not.toContain('id="newer-coverage-label"')
+    expect(other).not.toContain('>Newer coverage<')
   })
 })
