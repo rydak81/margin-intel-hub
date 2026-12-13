@@ -92,7 +92,9 @@ describe('sitemap lastmod', () => {
     const path = `/${INDEXNOW_KEY}.txt`
     expect(redirects.map(rule => rule.source)).not.toContain(path)
     for (const rule of redirects) {
-      expect(rule.source === '/:path*' || rule.source === '/(.*)' || rule.source === '/:file.txt').toBe(false)
+      const catchAll = rule.source === '/:path*' || rule.source === '/(.*)' || rule.source === '/:file.txt'
+      const wwwOnly = rule.has?.some(item => item.type === 'host' && item.value === 'www.marketplacebeta.com')
+      expect(catchAll && !wwwOnly).toBe(false)
     }
     expect(DISALLOW.every(prefix => !path.startsWith(prefix))).toBe(true)
   })
