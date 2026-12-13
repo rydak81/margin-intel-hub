@@ -1,14 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Badge } from "@/components/ui/badge"
-import { Checkbox } from "@/components/ui/checkbox"
 import {
   Dialog,
   DialogContent,
@@ -24,74 +21,16 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import {
-  BarChart3,
-  DollarSign,
-  Globe,
-  Layers,
   Users,
-  ArrowRight,
   CheckCircle2,
-  Star,
-  TrendingUp,
-  Shield,
-  Zap,
-  Store,
   Loader2,
   Mail,
   Building2,
-  ChevronDown,
 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { PremiumSiteFooter } from "@/components/premium-site-footer"
 import { PremiumSiteHeader } from "@/components/premium-site-header"
 import { SiteBrand } from "@/components/site-brand"
-
-// Marketplace platform logos (using text placeholders for now)
-const MARKETPLACE_LOGOS = [
-  { name: "Amazon", color: "bg-orange-500" },
-  { name: "Walmart", color: "bg-blue-600" },
-  { name: "eBay", color: "bg-red-500" },
-  { name: "TikTok Shop", color: "bg-black" },
-  { name: "Google Shopping", color: "bg-green-500" },
-  { name: "Meta Shops", color: "bg-blue-500" },
-  { name: "Target+", color: "bg-red-600" },
-  { name: "Wish", color: "bg-cyan-500" },
-]
-
-// Form options
-const REVENUE_OPTIONS = [
-  { value: "under_500k", label: "Under $500K" },
-  { value: "500k_1m", label: "$500K - $1M" },
-  { value: "1m_5m", label: "$1M - $5M" },
-  { value: "5m_10m", label: "$5M - $10M" },
-  { value: "10m_25m", label: "$10M - $25M" },
-  { value: "25m_plus", label: "$25M+" },
-]
-
-const MARKETPLACE_OPTIONS = [
-  { value: "amazon_3p", label: "Amazon 3P (Seller Central)" },
-  { value: "amazon_1p", label: "Amazon 1P (Vendor Central)" },
-  { value: "walmart", label: "Walmart Marketplace" },
-  { value: "multi_channel", label: "Multi-Channel" },
-  { value: "other", label: "Other" },
-]
-
-const REFERRAL_OPTIONS = [
-  { value: "newsletter", label: "Newsletter" },
-  { value: "linkedin", label: "LinkedIn" },
-  { value: "google", label: "Google Search" },
-  { value: "referral", label: "Referral" },
-  { value: "event", label: "Industry Event" },
-  { value: "other", label: "Other" },
-]
-
-const HELP_OPTIONS = [
-  { id: "profit_recovery", label: "Profit Recovery" },
-  { id: "multichannel", label: "Multichannel Expansion" },
-  { id: "account_management", label: "Account Management" },
-  { id: "ppc_advertising", label: "PPC/Advertising" },
-  { id: "other", label: "Other" },
-]
 
 const SERVICE_TYPES = [
   { value: "ppc", label: "PPC Management" },
@@ -104,12 +43,9 @@ const SERVICE_TYPES = [
 ]
 
 export default function SolutionsPage() {
-  const [leadModalOpen, setLeadModalOpen] = useState(false)
-  const [leadModalStep, setLeadModalStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitSuccess, setSubmitSuccess] = useState(false)
-  const [currentSolution, setCurrentSolution] = useState<string>("")
-  
+
   // Partner directory modals
   const [listingModalOpen, setListingModalOpen] = useState(false)
   const [partnerModalOpen, setPartnerModalOpen] = useState(false)
@@ -127,65 +63,6 @@ export default function SolutionsPage() {
   })
 
   const supabase = createClient()
-
-  const openLeadModal = (solutionId: string) => {
-    setCurrentSolution(solutionId)
-    setLeadModalStep(1)
-    setSubmitSuccess(false)
-    setLeadModalOpen(true)
-  }
-
-  const handleHelpToggle = (helpId: string) => {
-    setFormData(prev => ({
-      ...prev,
-      helpNeeded: prev.helpNeeded.includes(helpId)
-        ? prev.helpNeeded.filter(h => h !== helpId)
-        : [...prev.helpNeeded, helpId]
-    }))
-  }
-
-  const handleSubmitLead = async () => {
-    if (!formData.email || !formData.name || !formData.companyName) return
-
-    setIsSubmitting(true)
-    try {
-      // Determine if high priority (Profit Recovery selected OR $5M+ revenue)
-      const isHighPriority = formData.helpNeeded.includes("profit_recovery") || 
-        ["5m_10m", "10m_25m", "25m_plus"].includes(formData.annualRevenue)
-
-      const { error } = await supabase.from("leads").insert({
-        email: formData.email,
-        name: formData.name,
-        company_name: formData.companyName,
-        annual_revenue: formData.annualRevenue || "under_500k",
-        primary_marketplace: formData.primaryMarketplace || "other",
-        help_needed: formData.helpNeeded,
-        referral_source: formData.referralSource || "other",
-        lead_source: "solutions_page",
-        solution_interest: currentSolution,
-        is_high_priority: isHighPriority,
-      })
-
-      if (error) throw error
-
-      setSubmitSuccess(true)
-      // Reset form
-      setFormData({
-        email: "",
-        name: "",
-        companyName: "",
-        annualRevenue: "",
-        primaryMarketplace: "",
-        helpNeeded: [],
-        referralSource: "",
-        serviceTypeNeeded: "",
-      })
-    } catch (error) {
-      console.error("Error submitting lead:", error)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
 
   const handlePartnerDirectorySubmit = async (type: "listing" | "recommendation") => {
     if (!formData.email) return
@@ -236,7 +113,7 @@ export default function SolutionsPage() {
             Solutions for Marketplace Sellers
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto text-balance">
-            Curated tools and services to help you recover profits, expand to new channels, and scale your e-commerce business.
+            Request an introduction to an agency or service partner, or ask to be listed when the directory opens.
           </p>
         </div>
       </section>
@@ -244,204 +121,6 @@ export default function SolutionsPage() {
       {/* Main Content */}
       <main className="max-w-6xl mx-auto px-4 py-12 space-y-16">
         
-        {/* Section 1: Profit Recovery & Financial Tools */}
-        <section>
-          <div className="flex items-center gap-2 mb-6">
-            <DollarSign className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl font-bold">Profit Recovery & Financial Tools</h2>
-          </div>
-          
-          <Card className="overflow-hidden border-2 border-primary/20 shadow-lg">
-            <div className="md:flex">
-              <div className="flex-1 p-6 md:p-8">
-                <div className="flex items-center gap-2 mb-4">
-                  <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/10">
-                    <Star className="h-3 w-3 mr-1 fill-amber-500 text-amber-500" />
-                    Featured Partner
-                  </Badge>
-                </div>
-                
-                <h3 className="text-2xl font-bold mb-2">MarginPro by ThreeColts</h3>
-                <p className="text-lg font-medium text-primary mb-4">Stop Leaving Money on the Table</p>
-                
-                <p className="text-muted-foreground mb-6">
-                  MarginPro audits your Amazon 1P/3P, Walmart, Target+, and shipping carrier accounts to recover lost profits from overcharges, billing errors, and shortages. Most brands recover 1-3% of revenue.
-                </p>
-
-                <div className="grid sm:grid-cols-2 gap-4 mb-6">
-                  <div className="bg-muted/50 rounded-lg p-4">
-                    <p className="text-sm text-muted-foreground mb-1">Average Recovery</p>
-                    <p className="text-2xl font-bold text-primary">1-3% of Revenue</p>
-                  </div>
-                  <div className="bg-muted/50 rounded-lg p-4">
-                    <p className="text-sm text-muted-foreground mb-1">Supported Platforms</p>
-                    <p className="text-sm font-medium">Amazon 1P, Amazon 3P, Walmart, Target+, Shipping Carriers</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["FBA Overcharges", "Billing Errors", "Inventory Shortages", "Carrier Disputes"].map((item) => (
-                    <Badge key={item} variant="secondary" className="text-xs">
-                      <CheckCircle2 className="h-3 w-3 mr-1" />
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-
-                <Button size="lg" onClick={() => openLeadModal("marginpro")} className="gap-2">
-                  Get a Free Audit
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-              
-              <div className="md:w-80 bg-gradient-to-br from-primary/5 to-primary/10 p-6 md:p-8 flex flex-col justify-center">
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <Shield className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="font-medium">No Risk</p>
-                      <p className="text-sm text-muted-foreground">Pay only on recovered funds</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Zap className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="font-medium">Fast Results</p>
-                      <p className="text-sm text-muted-foreground">See recoveries in 30-60 days</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <TrendingUp className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="font-medium">Ongoing Monitoring</p>
-                      <p className="text-sm text-muted-foreground">Continuous auditing & recovery</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </section>
-
-        {/* Section 2: Multichannel Expansion */}
-        <section>
-          <div className="flex items-center gap-2 mb-6">
-            <Globe className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl font-bold">Multichannel Expansion</h2>
-          </div>
-          
-          <Card className="overflow-hidden border-2 border-primary/20 shadow-lg">
-            <div className="md:flex">
-              <div className="flex-1 p-6 md:p-8">
-                <div className="flex items-center gap-2 mb-4">
-                  <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/10">
-                    <Star className="h-3 w-3 mr-1 fill-amber-500 text-amber-500" />
-                    Featured Partner
-                  </Badge>
-                </div>
-                
-                <h3 className="text-2xl font-bold mb-2">CedCommerce by ThreeColts</h3>
-                <p className="text-lg font-medium text-primary mb-4">Sell Everywhere Your Customers Shop</p>
-                
-                <p className="text-muted-foreground mb-6">
-                  CedCommerce connects your catalog to 100+ marketplaces worldwide. Manage listings, inventory, and orders from a single dashboard.
-                </p>
-
-                <div className="mb-6">
-                  <p className="text-sm text-muted-foreground mb-3">Supported Marketplaces</p>
-                  <div className="flex flex-wrap gap-2">
-                    {MARKETPLACE_LOGOS.map((platform) => (
-                      <div key={platform.name} className={`${platform.color} text-white text-xs font-medium px-3 py-1.5 rounded-full`}>
-                        {platform.name}
-                      </div>
-                    ))}
-                    <div className="bg-muted text-muted-foreground text-xs font-medium px-3 py-1.5 rounded-full">
-                      +90 more
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {["Centralized Inventory", "Bulk Listing", "Order Management", "Real-time Sync"].map((item) => (
-                    <Badge key={item} variant="secondary" className="text-xs">
-                      <CheckCircle2 className="h-3 w-3 mr-1" />
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-
-                <Button size="lg" onClick={() => openLeadModal("cedcommerce")} className="gap-2">
-                  Start Multichannel Selling
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-              
-              <div className="md:w-80 bg-gradient-to-br from-primary/5 to-primary/10 p-6 md:p-8 flex flex-col justify-center">
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <Store className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="font-medium">100+ Channels</p>
-                      <p className="text-sm text-muted-foreground">Global marketplace coverage</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Layers className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="font-medium">Single Dashboard</p>
-                      <p className="text-sm text-muted-foreground">Manage everything in one place</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Zap className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="font-medium">Quick Integration</p>
-                      <p className="text-sm text-muted-foreground">Go live in days, not weeks</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </section>
-
-        {/* Section 3: Seller Management Suite */}
-        <section>
-          <div className="flex items-center gap-2 mb-6">
-            <Layers className="h-6 w-6 text-primary" />
-            <h2 className="text-2xl font-bold">Seller Management Suite</h2>
-          </div>
-          
-          <Card className="p-6 md:p-8">
-            <div className="md:flex md:items-center md:justify-between gap-8">
-              <div className="flex-1 mb-6 md:mb-0">
-                <h3 className="text-2xl font-bold mb-2">Seller 365</h3>
-                <p className="text-lg font-medium text-primary mb-4">All-in-One Seller Management</p>
-                
-                <p className="text-muted-foreground mb-4">
-                  A comprehensive suite of tools for marketplace sellers including inventory management, analytics, repricing, and customer communication—all integrated into one powerful platform.
-                </p>
-
-                <div className="flex flex-wrap gap-2">
-                  {["Inventory Management", "Analytics Dashboard", "Repricing Tools", "Customer Support"].map((item) => (
-                    <Badge key={item} variant="secondary" className="text-xs">
-                      <CheckCircle2 className="h-3 w-3 mr-1" />
-                      {item}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-              
-              <div className="flex-shrink-0">
-                <Button size="lg" variant="outline" onClick={() => openLeadModal("seller365")} className="gap-2">
-                  Learn More
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-          </Card>
-        </section>
-
         {/* Section 4: Partner & Agency Directory */}
         <section>
           <div className="flex items-center gap-2 mb-6">
@@ -506,166 +185,6 @@ export default function SolutionsPage() {
           </div>
         </div>
       </footer>
-
-      {/* Lead Capture Modal */}
-      <Dialog open={leadModalOpen} onOpenChange={setLeadModalOpen}>
-        <DialogContent className="sm:max-w-md">
-          {submitSuccess ? (
-            <div className="text-center py-8">
-              <div className="h-16 w-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="h-8 w-8 text-green-600" />
-              </div>
-              <DialogTitle className="text-xl mb-2">Thank You!</DialogTitle>
-              <DialogDescription>
-                We've received your information and will be in touch within 1-2 business days.
-              </DialogDescription>
-              <Button className="mt-6" onClick={() => setLeadModalOpen(false)}>
-                Close
-              </Button>
-            </div>
-          ) : (
-            <>
-              <DialogHeader>
-                <DialogTitle>
-                  {leadModalStep === 1 ? "Get Started" : "Almost There!"}
-                </DialogTitle>
-                <DialogDescription>
-                  {leadModalStep === 1 
-                    ? "Tell us about yourself so we can connect you with the right solution."
-                    : "Just a few more details to personalize your experience."
-                  }
-                </DialogDescription>
-              </DialogHeader>
-
-              {leadModalStep === 1 ? (
-                <div className="space-y-4 py-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email *</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="you@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Name *</Label>
-                    <Input
-                      id="name"
-                      placeholder="Your full name"
-                      value={formData.name}
-                      onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="company">Company Name *</Label>
-                    <Input
-                      id="company"
-                      placeholder="Your company"
-                      value={formData.companyName}
-                      onChange={(e) => setFormData(prev => ({ ...prev, companyName: e.target.value }))}
-                    />
-                  </div>
-                  <Button 
-                    className="w-full" 
-                    onClick={() => setLeadModalStep(2)}
-                    disabled={!formData.email || !formData.name || !formData.companyName}
-                  >
-                    Continue
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
-                </div>
-              ) : (
-                <div className="space-y-4 py-4">
-                  <div className="space-y-2">
-                    <Label>Annual Marketplace Revenue</Label>
-                    <Select
-                      value={formData.annualRevenue}
-                      onValueChange={(value) => setFormData(prev => ({ ...prev, annualRevenue: value }))}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select range" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {REVENUE_OPTIONS.map((opt) => (
-                          <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label>Primary Marketplace</Label>
-                    <Select
-                      value={formData.primaryMarketplace}
-                      onValueChange={(value) => setFormData(prev => ({ ...prev, primaryMarketplace: value }))}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select marketplace" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {MARKETPLACE_OPTIONS.map((opt) => (
-                          <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label>What do you need help with?</Label>
-                    <div className="space-y-2">
-                      {HELP_OPTIONS.map((opt) => (
-                        <div key={opt.id} className="flex items-center space-x-2">
-                          <Checkbox 
-                            id={opt.id}
-                            checked={formData.helpNeeded.includes(opt.id)}
-                            onCheckedChange={() => handleHelpToggle(opt.id)}
-                          />
-                          <label htmlFor={opt.id} className="text-sm cursor-pointer">{opt.label}</label>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label>How did you hear about us?</Label>
-                    <Select
-                      value={formData.referralSource}
-                      onValueChange={(value) => setFormData(prev => ({ ...prev, referralSource: value }))}
-                    >
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select source" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {REFERRAL_OPTIONS.map((opt) => (
-                          <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-
-                  <div className="flex gap-2 pt-2">
-                    <Button variant="outline" onClick={() => setLeadModalStep(1)} className="flex-1">
-                      Back
-                    </Button>
-                    <Button onClick={handleSubmitLead} disabled={isSubmitting} className="flex-1">
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Submitting...
-                        </>
-                      ) : (
-                        "Submit"
-                      )}
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
 
       {/* Listing Request Modal */}
       <Dialog open={listingModalOpen} onOpenChange={setListingModalOpen}>
