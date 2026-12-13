@@ -267,7 +267,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "We re-read TikTok Shop's US Referral Fees by Category page (updated 12/01/2026) on December 9, 2026, including its High-Value Product Referral Fee Promotion Policy and Part 3 category rates, and compared it with our [TikTok Shop fee table](/fees/tiktok-shop) and fee change log. Every dollar figure except TikTok's own $5,000 and $4,000 examples is our arithmetic on hypothetical sub orders, rounded to the cent, assuming the item sits in the listed category ID and no Discount Fee Rule applies. We do not know any seller's category assignment. Third-party fee trackers were not used as a source for any rate or date.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

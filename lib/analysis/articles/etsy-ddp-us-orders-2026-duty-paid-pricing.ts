@@ -140,7 +140,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We read Etsy's July announcement, its Shipping Policy, its buyer help page on customs and its payment processing table on November 11, 2026, and compared the fee rates with our [Etsy fee table](/fees/etsy) (verified October 16, 2026; see the [fee change log](/fees/changelog)). Tariff rates come from USTR's July 2026 release and the court status from the Court of International Trade docket and EcoVadis. Every dollar figure in the table is our arithmetic on hypothetical orders, labeled as such, and assumes the duty is charged on the item price with no carrier DDP fee. Your carrier's quote replaces those assumptions.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. This is not customs or legal advice. Confirm tariff classifications and the importer of record with your carrier or a licensed customs broker."
+          "AI-assisted research and review. This is not customs or legal advice. Confirm tariff classifications and the importer of record with your carrier or a licensed customs broker."
         ]
       }
     ],

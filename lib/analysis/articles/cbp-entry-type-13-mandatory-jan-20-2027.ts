@@ -190,7 +190,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "On December 12, 2026, we re-read CBP's October 14, 2026 news release, the October 22, 2026 Federal Register final rule (91 FR 66638) and modification notice (91 FR 66707), the June 24, 2026 Entry Type 13 test notice (91 FR 38007) and interim final rule (91 FR 37801), the October 8, 2026 Low-Value Shipments proposal (91 FR 64532) and CBP's e-commerce FAQ. We also checked the Federal Register's list of CBP documents published from October 1 to December 11, 2026 for any later change to the date. This piece covers entry procedure. It doesn't repeat the duty and cost math in our de minimis piece, and it isn't customs advice; confirm your own tariff lines with a licensed customs broker.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

@@ -203,7 +203,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "On December 10, 2026, we re-read USTR's notice in the Federal Register (Doc. 2026-22925) and USTR's copy of it, checked USTR's Federal Register listings and its November and December 2026 press releases for a newer notice, and read headings 9903.88.01 to 9903.88.04, 9903.88.15, 9903.88.69 and 9903.88.70 and U.S. notes 20(vvv) and 20(www) in the USITC's HTS (Revision 24, 2026). We counted the exclusions per sub-note ourselves. Entered values, quantities and duty amounts in the worked example are hypothetical, and we rounded to the cent. We don't know any seller's classification. Confirm yours with a licensed customs broker. No third-party tracker or press report was used as the source of any rate or date.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

@@ -187,7 +187,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "We re-read Amazon's US Seller Central help pages (FBA customer returns policy, customer return claims, FBA inventory reimbursement policy, removal order fees, disposal order fees, Remove inventory overview and Remove inventory automatically) and Walmart's Marketplace Learn guides (WFS return rules, WFS fees and WFS returns reimbursement and dispute processes) on December 1, 2026, and quoted them as printed. The March 1, 2026 billing change is from Amazon's own Seller Forums announcement. The three units in the first table are hypothetical: standard-size, non-apparel, non-hazmat, with dimensional weight below unit weight. Their fees are our arithmetic on the published rates. The WFS removal figure assumes the $0.40 applies per pound of unit weight. Claim dates are our date arithmetic on each marketplace's stated rule. Judgments are labeled as ours.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

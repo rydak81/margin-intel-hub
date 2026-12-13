@@ -166,7 +166,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "We re-read Amazon's referral fee table at sell.amazon.com/pricing, Walmart's Marketplace pricing page, Walmart's Marketplace Learn \"Referral fee schedule for contract categories\" and Amazon's November 5, 2026 fee announcement, all on November 19, 2026. The two Walmart pages give the same rates for every category compared here. Where they word the base differently (\"total sales price\" and \"gross sales\"), we quote both and follow the more detailed Learn page, which also includes shipping. We matched categories by name and counted only pairs both companies publish. Every dollar figure is our arithmetic on hypothetical items, rounded to the cent, before fulfillment, shipping, advertising, taxes and returns.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

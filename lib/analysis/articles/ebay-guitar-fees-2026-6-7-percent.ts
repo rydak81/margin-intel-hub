@@ -180,7 +180,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We fetched eBay's US selling fees and Store selling fees help pages, eBay's January 2025 Seller Center final value fee update, and Reverb's two help-center fee articles on November 12, 2026, and compared the eBay rows with our [eBay table](/fees/ebay) (verified October 16, 2026) and the October 16 entries on our [fee change log](/fees/changelog). The Guitars & Basses and Most categories rates and the per-order fee match. Our calculators model non-Store fees only, so the Store figures here come from eBay's Store page, not our tables. Worked dollars are our arithmetic for one item with $0 buyer shipping and $0 tax, rounded to the cent. They are hypothetical illustrations, not measured settlements. The Store break-even divides the Basic Store monthly price by the 4.35-point rate difference above $2,500. We did not use forecast data and did not measure guitar demand or sale prices on either channel.",
-          "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"eBay guitar fees in 2026,\" November 12, 2026, with a link to the canonical article. Re-check your own Seller Hub fee lines before you reprice."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"eBay guitar fees in 2026,\" November 12, 2026, with a link to the canonical article. Re-check your own Seller Hub fee lines before you reprice."
         ]
       }
     ],

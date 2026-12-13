@@ -130,7 +130,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We re-read eBay's selling fees page and zero insertion fee page, and Etsy's fees and taxes, payment processing and Offsite Ads help pages on November 17, 2026, and compared the rates with our [eBay fee table](/fees/ebay) and [Etsy fee table](/fees/etsy) (both verified October 16, 2026). Every dollar figure is our arithmetic on hypothetical orders, rounded to the cent, for a US seller with a US bank account, no eBay Store, no promoted listings or Etsy Ads, standard eBay seller performance and domestic buyers. eBay's international fee, its seller currency conversion charge, Etsy's 2.5% currency conversion fee and shipping labels are not in the table.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+          "AI-assisted research and review."
         ]
       }
     ],

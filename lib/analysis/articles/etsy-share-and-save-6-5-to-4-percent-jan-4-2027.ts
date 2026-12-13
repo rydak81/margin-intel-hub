@@ -149,7 +149,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "On December 5, 2026 we re-read Etsy's Share & Save Holiday Promo Terms (last updated September 24, 2026), Share & Save Program Terms (last updated February 20, 2024), the Share & Save help page, the fee basics, fees and taxes, and payment processing help pages, the Seller Handbook article on Share & Save and Creator Collective, the October 20, 2026 Community announcement and the February 1, 2024 Community announcement. We compared the rates with our [Etsy fee page](/fees/etsy). Our public news feed carried no item on this change when we checked. The table uses one hypothetical order and our own arithmetic; we did not test live orders.",
-        "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"Etsy's Share & Save refund falls from 6.5% to 4% on January 4,\" December 5, 2026."
+        "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"Etsy's Share & Save refund falls from 6.5% to 4% on January 4,\" December 5, 2026."
       ]
     }
   ],

@@ -143,7 +143,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "We re-read TikTok Shop's 26Q4 Seller LIVE Auction Referral Fee Reduction Policy (updated 12/04/2026) and its Referral Fees by Category table (updated 12/01/2026) on December 7, 2026, and compared them with the October 8 version of the table quoted in our November 25 piece and with our [TikTok Shop fee table](/fees/tiktok-shop). Every dollar figure is our arithmetic on hypothetical orders, rounded to the cent, for a seller who qualifies today, with no platform discount and tax excluded. We do not know any seller's tier, Shop Performance Score or category assignment. Third-party fee trackers were not used as a source for any rate or date.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

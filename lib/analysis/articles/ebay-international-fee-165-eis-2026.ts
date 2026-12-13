@@ -145,7 +145,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We fetched eBay's US selling fees help page, its Seller Center page for eBay International Shipping and its eBay International Shipping help page on November 13, 2026, and compared the final value rates with our [eBay fee table](/fees/ebay) (verified October 16, 2026). The Most Categories and Guitars & Basses rows match. The two eIS pages describe the $2,500 cap differently, as noted in the why-it-matters section. Worked dollars are our arithmetic for one item with $0 buyer shipping and $0 tax, rounded to the cent. Where 1.65% produces a half cent ($0.825 at $50 and $4.125 at $250) we round up, because eBay's page doesn't state its rounding. These are hypothetical illustrations, not measured seller settlements. The registered-address explanation in the why-it-matters section is labeled as our hypothesis. We didn't use forecast data or measure international order volume.",
-          "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"eBay's 1.65% international fee,\" November 13, 2026, with the canonical article URL and a link to /fees/ebay. Attribute fee rules to eBay and check your own Seller Hub invoices before you reprice."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"eBay's 1.65% international fee,\" November 13, 2026, with the canonical article URL and a link to /fees/ebay. Attribute fee rules to eBay and check your own Seller Hub invoices before you reprice."
         ]
       }
     ],

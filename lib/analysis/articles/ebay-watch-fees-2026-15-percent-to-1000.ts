@@ -166,7 +166,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We fetched eBay's US selling fees help page and Walmart Marketplace's pricing page on November 9, 2026 and compared the watch rows with our [eBay](/fees/ebay) and [Walmart](/fees/walmart) tables (both verified October 16, 2026) and the October 16 entries on our [fee change log](/fees/changelog). They match. Worked dollars are our arithmetic from those rates for one item with $0 buyer shipping and $0 tax, rounded to the cent. They are hypothetical illustrations, not measured seller settlements. The roughly $1,005 and $2,700 crossovers solve eBay's $0.40 plus its three bands against Walmart's two bands. It is approximate and applies to referral fees only. We did not use forecast data, and we did not measure watch demand.",
-          "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"eBay watch fees in 2026,\" November 9, 2026, with a link to the canonical article. Re-check your own Seller Hub fee lines before you reprice."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"eBay watch fees in 2026,\" November 9, 2026, with a link to the canonical article. Re-check your own Seller Hub fee lines before you reprice."
         ]
       }
     ],
