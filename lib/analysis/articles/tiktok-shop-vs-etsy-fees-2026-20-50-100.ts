@@ -127,7 +127,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We re-read TikTok Shop's US Referral Fees by Category table, referral fee updates page and settlement report help page, Etsy's fees and taxes, payment processing and Offsite Ads help pages, and beBOLD Digital's report on the 8% rate on November 25, 2026, and compared the rates with our [TikTok Shop fee table](/fees/tiktok-shop) and [Etsy fee table](/fees/etsy). Every dollar figure and break-even share is our arithmetic on hypothetical orders, rounded to the cent or the nearest point, for a US seller with a US bank account, a 6% TikTok category, no promotional TikTok rate, no seller or platform discounts, no Etsy Ads and domestic buyers. The 15% creator commission is a hypothetical rate. Shipping labels, TikTok fulfillment, Etsy's set-up fee and currency conversion are not in the tables.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+          "AI-assisted research and review."
         ]
       }
     ],

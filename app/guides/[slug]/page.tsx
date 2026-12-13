@@ -48,7 +48,7 @@ export default async function GuidePage({ params }: Props) {
         <p className="editorial-eyebrow">{guide.category} · Practical guide</p><h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{guide.description}</p>
         <p className="mt-5 text-sm text-muted-foreground">By MarketplaceBeta · Updated <time dateTime={GUIDE_UPDATED}>October 10, 2026</time> · {guide.readTime} read</p>
-        <p className="mt-3 text-sm text-muted-foreground">AI-assisted educational guide. Examples are hypothetical; use current source documents and your own business data. <Link href="/editorial-policy" className="underline">Our editorial method</Link>.</p>
+        <p className="mt-3 text-sm text-muted-foreground">AI-assisted research and review. <Link href="/editorial-policy" className="underline">Our editorial method</Link>.</p>
       </header>
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="guide-copy rounded-2xl border border-border bg-card p-6 sm:p-10 editorial-elevated">

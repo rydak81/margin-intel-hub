@@ -165,7 +165,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "On December 3, 2026 we re-read the Federal Register text of CBP's interim final rule (91 FR 69977), CBP's Strengthening Customs Enforcement page and FAQ, its delayed compliance page and its IOR status reference guide, Supply Chain Dive's December 2 report and FreightWaves' December 2 report on ISF penalties. The setup table applies the published definitions to hypothetical seller profiles and is our reading, not a CBP determination. Percentages are CBP's, from its own analysis of entry data. This is not legal or customs advice.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

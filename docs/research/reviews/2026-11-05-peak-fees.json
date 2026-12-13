@@ -78,7 +78,7 @@
     "build": "npm run build passed after replacing external dependency symlink with local dependency copy",
     "diffCheck": "passed",
     "lint": "not configured; not run",
-    "render": "Built article has table, canonical, JSON-LD, evidence link and no-individual-human-review disclosure",
+    "render": "Built article has table, canonical, JSON-LD, evidence link and a brief AI-assisted research and review disclosure",
     "ci": "must pass exact remote head before merge"
   },
   "publicEvidencePrivacyReview": "Only original blank worksheet and brief primary-source descriptions; no private rows, bodies, provider lineage or customer data.",

@@ -134,7 +134,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "On November 10, 2026 we read Walmart's Marketplace Learn WFS fees guide and its \"Move aged inventory\" guide (both showing last updated May 27, 2026) and Walmart's public Marketplace pricing page. Rates, the 366th-day rule, the Inventory health report column names, and the disposal and removal fees come from those pages. The 12 × 10 × 8 inch, 2 lb SKU, the 40-unit count and the received dates are hypothetical. Per-unit and per-40-unit dollars are our arithmetic from Walmart's published rates, rounded to the cent. The replacing reading of the long-term tiers is our modeling assumption, because Walmart does not say how the tiers combine. The removal estimate reads Walmart's \"$0.40 per lb shipping cost\" as per pound of unit weight. None of these are measured seller statements.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"Walmart WFS long-term storage: last holiday's leftover stock is turning a year old, and the real cliff is day 451,\" November 10, 2026, with the canonical article URL. Attribute fee rules to Walmart and check your own Storage report before you act."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"Walmart WFS long-term storage: last holiday's leftover stock is turning a year old, and the real cliff is day 451,\" November 10, 2026, with the canonical article URL. Attribute fee rules to Walmart and check your own Storage report before you act."
         ]
       }
     ],

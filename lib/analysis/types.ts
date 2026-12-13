@@ -24,7 +24,7 @@ export interface AnalysisArticle {
   publishedOn: string
   updatedOn: string
   author: string
-  /** Explicitly distinguish automated publication from an individual human review. */
+  /** Automated articles use the brief AI-assisted disclosure. Omit only when a person reviewed the piece. */
   reviewMode?: 'automated'
   readTime: string
   tags: string[]

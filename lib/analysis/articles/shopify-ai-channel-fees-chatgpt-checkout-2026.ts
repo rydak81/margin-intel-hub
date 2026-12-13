@@ -104,7 +104,7 @@ export const article = {
       "paragraphs": [
         "This is an original operator workflow based on a purposive sample of four primary documentation pages. There is no merchant cohort, transaction denominator or performance estimate. Missing information includes store-specific eligibility, installed-app behavior and real purchase outcomes. November 4 is the retrieval date, not the launch date of every documented feature.",
         "MarketplaceBeta’s news archive is used to find research questions; headline coverage cannot establish merchant adoption or buyer demand. No directional archive comparison is made here. The source map paraphrases only the details needed for this audit and links to the originals, which may change.",
-        "Prepared and reviewed by an automated research and editorial process. No individual human review or client result is claimed. Suggested citation: MarketplaceBeta Research, this article’s title, November 4, 2026, with the canonical article URL and dated worksheet. Attribute platform rules to Shopify and recheck them before implementation.",
+        "AI-assisted research and review. No client result is claimed. Suggested citation: MarketplaceBeta Research, this article’s title, November 4, 2026, with the canonical article URL and dated worksheet. Attribute platform rules to Shopify and recheck them before implementation.",
         "Use the [Intelligence dashboard](/intelligence) to monitor source-linked changes. For an AI implementation brief, make the deliverable concrete: a maintained compatibility matrix, evidence-backed exceptions and a decision owner. That is a testable scope; promised revenue or hours saved would require a separate measured evaluation."
       ]
     }

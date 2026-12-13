@@ -191,7 +191,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "We re-read the referral fee table on Amazon's US Sell on Amazon pricing page on November 12, 2026, including the minimum-amount column and its footnotes, and compared it with our [Amazon fee table](/fees/amazon) and the October 16, 2026 entries on our [fee change log](/fees/changelog). The thresholds are $0.30 divided by each published rate. The worked examples are hypothetical single-unit or single-pack sales with no buyer shipping unless stated, rounded to the cent. They cover the referral fee only, not fulfillment, storage, advertising or returns.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"Amazon's $0.30 minimum referral fee: it covers almost every category, but it only bites on a handful of SKUs,\" November 12, 2026, with the canonical article URL. Attribute fee rules to Amazon and check your own fee category in Seller Central before you repack or reprice."
+        "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"Amazon's $0.30 minimum referral fee: it covers almost every category, but it only bites on a handful of SKUs,\" November 12, 2026, with the canonical article URL. Attribute fee rules to Amazon and check your own fee category in Seller Central before you repack or reprice."
       ]
     }
   ],

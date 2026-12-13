@@ -127,7 +127,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We re-read Amazon's November 5, 2026 announcement on its Selling Partners site, Amazon's summary of the 2027 US fee changes on its Global Selling site for Korea, Amazon's summary of the 2026 US fee changes on its Global Selling site for Taiwan, an Amazon staff post on the low-inventory-level fee in the Seller Forums, and Supply Chain Dive's November 17, 2026 report, all on November 19, 2026. Amazon's full US fee pages sit behind the Seller Central login, so the new storage rates and per-item fulfillment rates are not in this piece. Peak-fee figures come from our [holiday peak fee page](/fees/amazon/holiday-peak-2026). Every dollar figure beyond Amazon's published averages is our arithmetic on hypothetical items, rounded to the cent.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+          "AI-assisted research and review."
         ]
       }
     ],

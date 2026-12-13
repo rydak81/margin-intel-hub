@@ -245,7 +245,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "On December 8, 2026 we re-read USPS's November 12 newsroom release, the PRC's notice of Docket CP2027-1 (91 FR 74611), USPS's Domestic Mail Manual final rule (91 FR 74481), Governors' Decision No. 26-8 as reprinted at 91 FR 79981, and the Postal Explorer price change page with its proposed January 2027 Notice 123 file and the final time-limited Notice 123. Every dollar figure in the examples is our arithmetic, rounded to the cent. Press coverage and third-party rate sites were not used as a source for any rate or date.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

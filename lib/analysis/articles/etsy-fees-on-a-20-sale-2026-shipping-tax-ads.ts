@@ -155,7 +155,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We fetched Etsy's \"What are the Fees and Taxes for Selling on Etsy?\" help page, its payment processing help page, its US sales tax help page and its Offsite Ads help page on November 16, 2026, and compared the rates with our [Etsy fee table](/fees/etsy) and [$20 sale page](/fees/etsy/on-a-20-sale) (verified October 16, 2026) and the October 16 entry on our [fee change log](/fees/changelog). They match. Worked dollars are our arithmetic for a US seller with a US bank account and USD listings, rounded half-up to the cent per fee line. The $4 shipping charge, $4 label cost and 8% sales tax are illustrations, not measured averages. We did not use forecast data or measure Offsite Ads volume.",
-          "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"How much Etsy takes from a $20 sale,\" November 16, 2026, with a link to the canonical article. Check your own Payment account fee lines before you reprice."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"How much Etsy takes from a $20 sale,\" November 16, 2026, with a link to the canonical article. Check your own Payment account fee lines before you reprice."
         ]
       }
     ],

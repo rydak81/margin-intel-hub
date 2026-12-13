@@ -333,7 +333,7 @@ export function generateWelcomeEmail(subscriberName?: string | null): string {
                 <tr>
                   <td style="padding: 12px 0; border-bottom: 1px solid #f1f5f9;">
                     <strong style="color: ${BRAND.cobalt};">Every morning at 7am ET</strong>
-                    <p style="color: ${BRAND.muted}; font-size: 14px; margin: 4px 0 0 0;">Your Daily Marketplace Brief — the top stories, analyzed by AI, with actionable takeaways for your business.</p>
+                    <p style="color: ${BRAND.muted}; font-size: 14px; margin: 4px 0 0 0;">Your Daily Marketplace Brief — AI-assisted research and review, with takeaways for your business.</p>
                   </td>
                 </tr>
                 <tr>
