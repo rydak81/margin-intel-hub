@@ -149,19 +149,6 @@ export const DEFAULT_RSS_SOURCES: Omit<NewsSource, 'id' | 'last_fetched_at'>[] =
     metadata: { lane: 'official_platform', replaces: 'shopify-blog', note: 'merchant-facing changelog, not shopify.dev' }
   },
   {
-    name: 'Marketplace Pulse',
-    slug: 'marketplace-pulse',
-    source_type: 'rss',
-    url: 'https://www.marketplacepulse.com',
-    feed_url: 'https://www.marketplacepulse.com/articles/recent.atom', // /feed is 404 since ~Oct 2026
-    category: 'ecommerce',
-    platform: ['amazon', 'walmart', 'ebay', 'etsy'],
-    is_active: true,
-    priority_score: 95,
-    fetch_frequency_minutes: 60,
-    metadata: { lane: 'analyst_intelligence' }
-  },
-  {
     name: 'eCommerce Bytes',
     slug: 'ecommerce-bytes',
     source_type: 'rss',
@@ -284,6 +271,8 @@ export const DEFAULT_RSS_SOURCES: Omit<NewsSource, 'id' | 'last_fetched_at'>[] =
 ]
 
 export const DEEMPHASIZED_SOURCE_SLUGS = [
+  // Previously synced feed. Kept here so the next source sync marks it inactive.
+  'marketplace-pulse',
   'shopify-dev-changelog',
   'techcrunch-ecommerce',
   'retail-dive',

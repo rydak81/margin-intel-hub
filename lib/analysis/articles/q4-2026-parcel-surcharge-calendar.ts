@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
     slug: 'q4-2026-parcel-surcharge-calendar',
-    seoTitle: 'Q4 2026 Parcel Surcharges: A Seller Calendar',
+    seoTitle: 'Q4 2026 Parcel Surcharges: Seller Calendar',
     metaDescription: 'UPS and FedEx residential peak surcharges start Oct 25–26, about 25% above 2025. The dates, the amounts, and what sellers should reprice this week.',
     headline: 'The Q4 parcel surcharge calendar: what starts this weekend, and what to reprice before it does',
     dek: 'Base rates rose 5.9%. The holiday surcharges layered on top rose roughly 25%. Here is the calendar, the arithmetic for small orders, and the four changes worth making this week.',
@@ -14,6 +14,11 @@ export const article = {
     takeaway: 'Residential peak surcharges begin October 25 (UPS) and October 26 (FedEx) and step up again November 22–23. Re-price free-shipping thresholds and low-ticket SKUs against the surcharged cost now, not after the first invoice.',
     forecastIds: ['F2', 'F5'],
     newsletterSource: 'campaign_q4_parcel_surcharges',
+    newerCoverage: [
+      '/intelligence/analysis/ups-fedex-2027-rate-increase-small-sellers',
+      '/intelligence/analysis/usps-january-2027-price-change-fuel-surcharge',
+      '/fees/amazon/holiday-peak-2026',
+    ],
     sections: [
       {
         id: 'what-changed',

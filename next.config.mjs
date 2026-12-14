@@ -27,6 +27,13 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Host match only. Apex and preview hosts do not match, so they are not redirected.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.marketplacebeta.com' }],
+        destination: 'https://marketplacebeta.com/:path*',
+        permanent: true,
+      },
       { source: '/desktop-manufacturing', destination: '/ai', permanent: true },
       // #206 used an underscore slug. No query on the destination, so Next forwards ?source=.
       { source: '/answers/ebay_trading_cards', destination: '/answers/ebay-trading-card-fees', permanent: true },

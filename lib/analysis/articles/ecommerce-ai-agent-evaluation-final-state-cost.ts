@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
   "slug": "ecommerce-ai-agent-evaluation-final-state-cost",
-  "seoTitle": "Test an Ecommerce AI Agent Beyond Its Final Answer",
+  "seoTitle": "Ecommerce AI Agent: Test Beyond the Answer",
   "metaDescription": "An original evaluation worksheet for ecommerce AI agents: test final state, stale data, retries and cost per accepted task before expanding automation.",
   "headline": "Your AI agent’s final answer is only half the acceptance test",
   "dek": "A correct-looking summary can coexist with an incorrect inventory or catalog state. A practical evaluation worksheet separates output quality, business-state accuracy and the full cost of accepted work.",
@@ -270,7 +270,7 @@ export const article = {
         "We selected three primary documents from nine claim-linked documents in the current research brief because they address completion, changing state and measurement scope. This is a purposive methods synthesis, not a survey of agents or an independent benchmark. Ai2 and IBM publish their own research; Artificial Analysis documents its own measurements. These sources are not replications of the same experiment.",
         "The database supplied discovery and dated provenance. Only verified public-source facts, original analysis and original synthetic fixtures are released. There are no merchant outcomes, adoption estimates, forecasts or measured savings. The proposed pilot remains unexecuted; small related case variants are not independent observations for population inference.",
         "Suggested citation: MarketplaceBeta Research, “Your AI agent’s final answer is only half the acceptance test,” November 7, 2026, with this canonical article and the [dated worksheet](/research/ecommerce-agent-evaluation-2026-11-07.json). Reuse the original worksheet with attribution and retain its hypothetical/unexecuted labels. Attribute benchmark findings to their original researchers; their text and datasets remain subject to their own terms.",
-        "Prepared and reviewed through an automated research and editorial process. No individual human-review attestation is made."
+        "AI-assisted research and review."
       ]
     }
   ],

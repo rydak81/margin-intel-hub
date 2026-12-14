@@ -7,13 +7,14 @@ import { MARKETPLACES, getAllFeeRoutes } from '@/lib/marketplace-fees'
 import { getAllPairs } from '@/lib/fee-compare'
 import { CHECKED_ON as AMAZON_PEAK_CHECKED, AMAZON_PEAK_PATH } from '@/lib/amazon-holiday-peak-2026'
 import { FEE_CHANGELOG } from '@/lib/fee-changelog'
-import { FEE_BY_PRICE_PATH, verifiedRange as feeByPriceVerified } from '@/lib/fee-by-price'
+import { FEE_BY_PRICE_PATH } from '@/lib/fee-by-price'
 import { CHECKED_ON as TIKTOK_FEE_CHANGE_CHECKED, TIKTOK_FEE_CHANGE_PATH } from '@/lib/tiktok-fee-change-2026'
 import { ANALYSIS_ARTICLES } from '@/lib/analysis'
 import { INDEXABLE_NEWS_SOURCE_TYPES, INDEXABLE_SALE_PAGES, dedupeByTitle, isSelfCanonicalFeeCategory } from '@/lib/seo-indexing'
 import { salePath } from '@/lib/sale-fee-pages'
 import { HOLIDAY_HUB_PATH, holidayHubUpdatedOn } from '@/lib/holiday-hub'
 import { ANSWER_PAGES, ANSWERS_PATH, answerPath, answerUpdatedOn, answersIndexUpdatedOn } from '@/lib/answers'
+import { contentDate, feeCategoryLastChanged, feeCompareLastChanged, feeHubLastChanged, feeMarketplaceLastChanged } from '@/lib/sitemap-lastmod'
 
 export const revalidate = 300
 
@@ -25,42 +26,53 @@ const PRICING_UPDATED = '2026-10-21'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://marketplacebeta.com'
 
+/** Later of the recorded content-file dates, or the stable fallback when git history is missing. */
+const pageDate = (files: string | readonly string[], fallback: string) => new Date(contentDate(files, fallback))
+
 const staticRoutes: MetadataRoute.Sitemap = [
   {
     url: siteUrl,
+    lastModified: pageDate('app/page.tsx', SITE_SECTIONS_UPDATED),
     changeFrequency: 'daily',
     priority: 1,
   },
   {
     url: `${siteUrl}/articles`,
+    lastModified: pageDate('app/articles/page.tsx', SITE_SECTIONS_UPDATED),
     changeFrequency: 'daily',
     priority: 0.9,
   },
   {
     url: `${siteUrl}/news`,
+    lastModified: pageDate('app/news/page.tsx', SITE_SECTIONS_UPDATED),
     changeFrequency: 'daily',
     priority: 0.9,
   },
   {
     url: `${siteUrl}/newsletter`,
+    lastModified: pageDate('app/newsletter/page.tsx', SITE_SECTIONS_UPDATED),
     changeFrequency: 'monthly',
     priority: 0.8,
   },
   {
     url: `${siteUrl}/tools`,
-    lastModified: new Date(SITE_SECTIONS_UPDATED),
+    lastModified: pageDate('app/tools/page.tsx', SITE_SECTIONS_UPDATED),
     changeFrequency: 'weekly',
     priority: 0.8,
   },
-  ...['tools/repricer', 'tools/repricer/history', 'tools/repricer/sourcing'].map(path => ({
+  ...([
+    ['tools/repricer', 'app/tools/repricer/page.tsx'],
+    ['tools/repricer/history', 'app/tools/repricer/history/page.tsx'],
+    ['tools/repricer/sourcing', 'app/tools/repricer/sourcing/page.tsx'],
+  ] as const).map(([path, file]) => ({
     url: `${siteUrl}/${path}`,
-    lastModified: new Date(SITE_SECTIONS_UPDATED),
+    lastModified: pageDate(file, SITE_SECTIONS_UPDATED),
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   })),
   {
     url: `${siteUrl}/pricing`,
-    lastModified: new Date(PRICING_UPDATED),
+    lastModified: pageDate('app/pricing/page.tsx', PRICING_UPDATED),
     changeFrequency: 'weekly',
     priority: 0.8,
   },
@@ -68,18 +80,19 @@ const staticRoutes: MetadataRoute.Sitemap = [
   // their destinations belong in the sitemap.
   ...['sponsor'].map(path => ({
     url: `${siteUrl}/${path}`,
-    lastModified: new Date(SITE_SECTIONS_UPDATED),
+    lastModified: pageDate('app/sponsor/page.tsx', SITE_SECTIONS_UPDATED),
     changeFrequency: 'weekly' as const,
     priority: 0.6,
   })),
   {
     url: `${siteUrl}/intelligence/forecasts`,
-    lastModified: new Date(SITE_SECTIONS_UPDATED),
+    lastModified: pageDate(['app/intelligence/forecasts/page.tsx', 'lib/forecasts.ts'], SITE_SECTIONS_UPDATED),
     changeFrequency: 'weekly',
     priority: 0.9,
   },
   {
     url: `${siteUrl}/intelligence/pressure-index`,
+    lastModified: pageDate('app/intelligence/pressure-index/page.tsx', SITE_SECTIONS_UPDATED),
     changeFrequency: 'daily',
     priority: 0.9,
   },
@@ -103,6 +116,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   },
   {
     url: `${siteUrl}/events`,
+    lastModified: pageDate(['app/events/page.tsx', 'lib/events.ts'], SITE_SECTIONS_UPDATED),
     changeFrequency: 'weekly',
     priority: 0.6,
   },
@@ -163,13 +177,13 @@ function getFeeRoutes(): MetadataRoute.Sitemap {
   const hub: MetadataRoute.Sitemap = [
     {
       url: `${siteUrl}/fees`,
-      lastModified: new Date(Math.max(...MARKETPLACES.map(m => Date.parse(m.lastVerified)))),
+      lastModified: new Date(feeHubLastChanged()),
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     ...MARKETPLACES.map((marketplace) => ({
       url: `${siteUrl}/fees/${marketplace.slug}`,
-      lastModified: new Date(marketplace.lastVerified),
+      lastModified: new Date(feeMarketplaceLastChanged(marketplace.slug)),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
@@ -179,7 +193,7 @@ function getFeeRoutes(): MetadataRoute.Sitemap {
   // (lib/seo-indexing.ts), so only self-canonical category pages are listed.
   const categories: MetadataRoute.Sitemap = getAllFeeRoutes().filter((route) => isSelfCanonicalFeeCategory(route.marketplace)).map((route) => ({
     url: `${siteUrl}/fees/${route.marketplace}/${route.category}`,
-    lastModified: new Date(MARKETPLACES.find(m => m.slug === route.marketplace)!.lastVerified),
+    lastModified: new Date(feeCategoryLastChanged(route.marketplace, route.category)),
     changeFrequency: 'weekly',
     priority: 0.7,
   }))
@@ -189,7 +203,7 @@ function getFeeRoutes(): MetadataRoute.Sitemap {
 
   const comparisons: MetadataRoute.Sitemap = getAllPairs().map((pair) => ({
     url: `${siteUrl}/fees/compare/${pair.slug}`,
-    lastModified: new Date(Math.max(Date.parse(pair.a.lastVerified), Date.parse(pair.b.lastVerified))),
+    lastModified: new Date(feeCompareLastChanged(pair.a.slug, pair.b.slug)),
     changeFrequency: 'weekly',
     priority: 0.7,
   }))
@@ -199,16 +213,16 @@ function getFeeRoutes(): MetadataRoute.Sitemap {
   const salePages: MetadataRoute.Sitemap = INDEXABLE_SALE_PAGES
     .map(p => ({ page: p, marketplace: MARKETPLACES.find(m => m.slug === p.marketplace) }))
     .filter(x => x.marketplace)
-    .map(({ page, marketplace }) => ({
+    .map(({ page }) => ({
       url: `${siteUrl}${salePath(page.marketplace, page.price)}`,
-      lastModified: new Date(marketplace!.lastVerified),
+      lastModified: new Date(feeMarketplaceLastChanged(page.marketplace)),
       changeFrequency: 'weekly' as const,
       priority: 0.7,
     }))
 
   const explainers: MetadataRoute.Sitemap = [
     { url: `${siteUrl}${TIKTOK_FEE_CHANGE_PATH}`, lastModified: new Date(TIKTOK_FEE_CHANGE_CHECKED), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${siteUrl}${FEE_BY_PRICE_PATH}`, lastModified: new Date(feeByPriceVerified().newest), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${siteUrl}${FEE_BY_PRICE_PATH}`, lastModified: new Date(feeHubLastChanged()), changeFrequency: 'weekly', priority: 0.8 },
   ]
 
   return [...hub, ...explainers, ...comparisons, ...salePages, ...categories]
@@ -218,13 +232,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articleRoutes = await getArticleRoutes()
 
   return [...staticRoutes,
-    { url: `${siteUrl}/ai`, lastModified: new Date('2026-11-03'), changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${siteUrl}/ai`, lastModified: new Date(AI_PLAYBOOKS.reduce((d, p) => (p.updatedOn > d ? p.updatedOn : d), '2026-01-01')), changeFrequency: 'weekly', priority: 0.8 },
     ...AI_PLAYBOOKS.map(p => ({ url: `${siteUrl}/ai/${p.slug}`, lastModified: new Date(p.updatedOn), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: `${siteUrl}${HOLIDAY_HUB_PATH}`, lastModified: new Date(holidayHubUpdatedOn()), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${siteUrl}/intelligence`, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${siteUrl}/intelligence/dossier`, changeFrequency: 'monthly', priority: 0.8 },
-    ...['guides', ...OPERATOR_GUIDES.map(guide => `guides/${guide.slug}`)].map(path => ({ url: `${siteUrl}/${path}`, lastModified: new Date(GUIDE_UPDATED), changeFrequency: 'monthly' as const, priority: path.startsWith('guides') ? 0.8 : 0.5 })),
-    ...['about', 'editorial-policy'].map(path => ({ url: `${siteUrl}/${path}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
+    { url: `${siteUrl}/intelligence`, lastModified: pageDate('app/intelligence/page.tsx', SITE_SECTIONS_UPDATED), changeFrequency: 'daily', priority: 0.9 },
+    { url: `${siteUrl}/intelligence/dossier`, lastModified: pageDate('app/intelligence/dossier/page.tsx', SITE_SECTIONS_UPDATED), changeFrequency: 'monthly', priority: 0.8 },
+    ...['guides', ...OPERATOR_GUIDES.map(guide => `guides/${guide.slug}`)].map(path => ({ url: `${siteUrl}/${path}`, lastModified: pageDate(['lib/operator-guides.ts', path === 'guides' ? 'app/guides/page.tsx' : 'app/guides/[slug]/page.tsx'], GUIDE_UPDATED), changeFrequency: 'monthly' as const, priority: path.startsWith('guides') ? 0.8 : 0.5 })),
+    { url: `${siteUrl}/about`, lastModified: pageDate('app/about/page.tsx', SITE_SECTIONS_UPDATED), changeFrequency: 'monthly' as const, priority: 0.5 },
+    { url: `${siteUrl}/editorial-policy`, lastModified: pageDate('app/editorial-policy/page.tsx', SITE_SECTIONS_UPDATED), changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${siteUrl}${ANSWERS_PATH}`, lastModified: new Date(answersIndexUpdatedOn()), changeFrequency: 'weekly', priority: 0.8 },
     ...ANSWER_PAGES.map(page => ({
       url: `${siteUrl}${answerPath(page.slug)}`,
