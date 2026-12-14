@@ -35,6 +35,8 @@ import { article as a20 } from '@/lib/analysis/articles/catalog-agent-out-of-ord
 
 import { article as a21 } from '@/lib/analysis/articles/catalog-ai-request-pricing-threshold'
 
+import { article as a22 } from '@/lib/analysis/articles/model-alias-catalog-cache-replay'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -59,4 +61,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a19,
   a20,
   a21,
+  a22,
 ]
