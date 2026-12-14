@@ -114,3 +114,21 @@ describe('archive search', () => {
     expect(await searchNews(fakeDb([]), ' a ')).toHaveProperty('error')
   })
 })
+
+describe('pressure index caching', () => {
+  it('serves from cache inside the TTL and reloads after it', async () => {
+    const { getPressureIndex, PRESSURE_CACHE_TTL_MS } = await import('@/lib/mcp-tools')
+    let loads = 0
+    const load = async () => {
+      loads++
+      return []
+    }
+    const t0 = Date.parse('2026-12-14T12:00:00Z')
+    const first = await getPressureIndex({ now: t0, load })
+    const second = await getPressureIndex({ now: t0 + PRESSURE_CACHE_TTL_MS - 1, load })
+    expect(loads).toBe(1)
+    expect(second).toBe(first)
+    await getPressureIndex({ now: t0 + PRESSURE_CACHE_TTL_MS + 1, load })
+    expect(loads).toBe(2)
+  })
+})

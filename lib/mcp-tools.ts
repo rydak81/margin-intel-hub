@@ -121,16 +121,39 @@ export async function getForecastLedger() {
   }
 }
 
-export async function getPressureIndex() {
-  const result = computePressureIndex(await loadPressureArticles())
+/**
+ * Computing the pressure index walks the whole relevant archive (up to 50
+ * sequential pages), so the projection is cached per instance with a bounded
+ * TTL — the page itself revalidates daily, and MCP calls should not multiply
+ * that workload. Serverless instances each hold their own copy, which only
+ * bounds staleness, never correctness.
+ */
+export const PRESSURE_CACHE_TTL_MS = 15 * 60 * 1000
+type PressureProjection = {
+  status: string
+  asOf: string
+  weeksOfHistory: number
+  articlesCounted: number
+  rows: unknown[]
+}
+let pressureCache: { at: number; value: PressureProjection } | null = null
+
+export async function getPressureIndex(opts: { now?: number; load?: typeof loadPressureArticles } = {}): Promise<PressureProjection> {
+  const now = opts.now ?? Date.now()
+  if (pressureCache && now - pressureCache.at < PRESSURE_CACHE_TTL_MS && now >= pressureCache.at) {
+    return pressureCache.value
+  }
+  const result = computePressureIndex(await (opts.load ?? loadPressureArticles)())
   // The page's own projection: ranked rows with their public fields only.
-  return {
+  const value: PressureProjection = {
     status: result.status,
     asOf: result.asOf,
     weeksOfHistory: result.weeksOfHistory,
     articlesCounted: result.articlesCounted,
     rows: result.rows,
   }
+  pressureCache = { at: now, value }
+  return value
 }
 
 export function getAnalysisIndex() {
