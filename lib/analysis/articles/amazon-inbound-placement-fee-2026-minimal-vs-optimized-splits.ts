@@ -117,7 +117,7 @@ export const article = {
       "id": "why-it-matters",
       "title": "Why it matters: the fee is small per unit and large per restock",
       "paragraphs": [
-        "The per-unit numbers look small. They add up on a holiday restock, and they arrive late: Amazon charges the fee \"45 days after your shipment is received, based on the quantities received,\" per its fee page. By our date arithmetic, a shipment received December 10 is charged on or about January 24, so December restocks hit January statements, after the holiday cash comes in.",
+        "The per-unit numbers look small. They add up on a holiday restock, and they arrive late: Amazon charges the fee \"45 days after your shipment is received, based on the quantities received,\" per its fee page. By our date arithmetic, a shipment received December 10 is charged on or about January 24, so restocks received through December 17 hit January statements, after the holiday cash comes in — and anything received December 18 or later posts in February.",
         "The hypothetical shipments below use Amazon's published ranges. The low end and the high end are the range on the fee page. Your rate inside the range depends on the inbound location Amazon assigns, which you see in the shipping plan."
       ],
       "table": {
@@ -180,7 +180,7 @@ export const article = {
         "Pack to qualify, if the volume is there. The optimized option needs at least five identical cartons or pallets per item, with the same quantity and the same item mix in each. A 200-unit restock of one SKU packed as five cartons of 40 meets that shape (hypothetical). One short or mixed carton breaks it, per Amazon's eligibility examples.",
         "Split your plans the way Amazon asks. To see more placement options, the page says to \"create separate shipments for standard-size items, non-standard-size items, and each of the following categories: apparel, jewelry, shoes, watches, and dangerous goods.\" A mixed plan can be sent to more than one location even on minimal splits, and \"the minimal shipment splits rate will still apply to each shipment in the shipping plan.\"",
         "Ship exactly what the plan says. Amazon charges the fee on received units under the option you picked, and misrouted, deleted, abandoned or incomplete shipments \"will incur a defect charge,\" per the fee page and its link to [inbound defect fees](https://sellercentral.amazon.com/help/hub/reference/external/GL5XA3MNXAJKJE8E?locale=en-US).",
-        "Budget January. Put the placement fee for every December restock on your January cash plan, since it posts 45 days after receipt. Amazon says you can see charges in the Payments dashboard under Service fees and in the FBA inbound placement service fees report, which holds 12 months of history.",
+        "Budget from each receipt date. The fee posts 45 days after a shipment is received, so December receipts through the 17th go on your January cash plan and receipts December 18–31 land February 1–14. Amazon says you can see charges in the Payments dashboard under Service fees and in the FBA inbound placement service fees report, which holds 12 months of history.",
         "Our judgment: on small, light Small standard items, where the minimal-split fee in the table above is cents a unit, the simplicity of one location can be worth paying for if your restock is under five cartons a SKU. On heavy Large standard and Bulky items, price the split first."
       ]
     },
@@ -220,7 +220,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "We re-read Amazon's US Seller Central help page on the FBA inbound placement service fee on November 30, 2026, and copied its rate tables, January 15, 2027 note, incentives and FAQ wording as printed. The shipment totals are our arithmetic on hypothetical restocks (units times Amazon's published per-unit range), rounded to the cent. The January 24 charge date is our date arithmetic on Amazon's 45-day rule. Freight costs to each location vary by carrier and lane and are not estimated here. The judgment on when to pay the fee is labeled as ours.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],
