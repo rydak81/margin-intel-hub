@@ -151,7 +151,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "On December 2, 2026 we re-read USTR's November 25 announcement and its Section 301 investigation page, the pre-publication Federal Register notices for Vietnam and China, USTR's July 23 forced-labor release and the July 28 Federal Register notice, EY's tax alert on the proposals, the Court of International Trade docket on CourtListener, and FreightWaves' November 30 and December 1 reports. The per-unit table and the carrying-cost example are our arithmetic on hypothetical figures, rounded to the cent. They cover Section 301 duty only and use our netted reading of the proposals, which the notices do not spell out with an example. This is not legal or customs advice.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review. This is not customs or legal advice. Confirm readings of the proposed actions and your tariff classifications with a licensed customs broker."
       ]
     }
   ],
