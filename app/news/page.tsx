@@ -78,7 +78,7 @@ export default async function NewsPage() {
               <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
                 {briefing.dek}
               </p>
-              <p className="mt-4 text-sm text-muted-foreground">Dated digest using AI-assisted article summaries and automated classifications. Check original sources, dates, and your own operating data before acting.</p>
+              <p className="mt-4 text-sm text-muted-foreground">AI-assisted research and review.</p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3 text-sm text-slate-500 dark:text-slate-300">
                 <span className="inline-flex items-center gap-2 rounded-full border border-slate-200/80 bg-white/75 px-3 py-1.5 dark:border-white/10 dark:bg-slate-950/40">

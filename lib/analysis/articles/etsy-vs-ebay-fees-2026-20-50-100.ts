@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
     "slug": "etsy-vs-ebay-fees-2026-20-50-100",
-    "seoTitle": "Etsy vs eBay Fees 2026: Which Is Cheaper at $20, $50, $100",
+    "seoTitle": "Etsy vs eBay Fees 2026: $20, $50, $100",
     "metaDescription": "Etsy takes $9.95 of a plain $100 sale, eBay $14.00. A 15% Offsite Ads order flips it to $24.95. Both fee pages re-read Nov 17, 2026, with the math.",
     "headline": "Etsy vs eBay fees in 2026: Etsy is cheaper on a plain sale at every price we tested, until Offsite Ads drive more than about a quarter of your orders",
     "dek": "On a plain sale, Etsy keeps less than eBay at $20, $50 and $100. The gap is a few dollars and it widens with price, because eBay charges 13.6% plus $0.40 on the whole order, sales tax included, while Etsy's percentage fees add up to 9.5%. One Offsite Ads order reverses it. We re-read both marketplaces' fee pages on November 17, 2026 and worked out where the line sits for a US seller listing the same item on both.",
@@ -130,7 +130,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We re-read eBay's selling fees page and zero insertion fee page, and Etsy's fees and taxes, payment processing and Offsite Ads help pages on November 17, 2026, and compared the rates with our [eBay fee table](/fees/ebay) and [Etsy fee table](/fees/etsy) (both verified October 16, 2026). Every dollar figure is our arithmetic on hypothetical orders, rounded to the cent, for a US seller with a US bank account, no eBay Store, no promoted listings or Etsy Ads, standard eBay seller performance and domestic buyers. eBay's international fee, its seller currency conversion charge, Etsy's 2.5% currency conversion fee and shipping labels are not in the table.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+          "AI-assisted research and review."
         ]
       }
     ],

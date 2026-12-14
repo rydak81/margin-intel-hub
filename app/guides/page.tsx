@@ -11,7 +11,7 @@ import { JsonLd } from '@/components/json-ld'
 import { OPERATOR_GUIDES } from '@/lib/operator-guides'
 import { sectionPageJsonLd } from '@/lib/site-jsonld'
 export const metadata: Metadata = {
-  title: 'Ecommerce operator guides and free worksheets | MarketplaceBeta',
+  title: 'Ecommerce operator guides and free worksheets',
   description: 'Practical guides to product profitability, advertising break-even, and marketplace expansion, with worked examples and free printable worksheets.',
   alternates: { canonical: '/guides' },
   openGraph: { title: 'The operator library | MarketplaceBeta', description: 'Practical ecommerce decisions, worked through.', url: '/guides' },

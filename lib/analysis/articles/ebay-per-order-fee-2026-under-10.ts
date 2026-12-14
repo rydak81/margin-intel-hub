@@ -132,7 +132,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We re-fetched eBay's US selling fees help page and its fee credits help page on November 6, 2026, and compared them to our [eBay fee table](/fees/ebay) (verified October 16, 2026) and the October 16 entries on our [fee change log](/fees/changelog). The $0.30 / $0.40 wording, the Most Categories 13.6% / 2.35% structure, the definition of an order and the fee-credit situations match. Worked dollars at $10, $10.01 and $50 are our arithmetic from those rates (one item, $0 buyer shipping, $0 tax, rounded to the cent). They are hypothetical illustrations, not measured seller settlements. The March 15, 2024 start of the $0.40-over-$10 band comes from eBay's Winter 2024 fees and financials seller update.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"eBay's per-order fee in 2026: $0.30 through $10, $0.40 above — and the $10.01 cliff costs a dime,\" November 6, 2026, with the canonical article URL and a link to /fees/ebay. Attribute fee rules to eBay and re-check your own Seller Hub invoice before you reprice a catalog."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"eBay's per-order fee in 2026: $0.30 through $10, $0.40 above — and the $10.01 cliff costs a dime,\" November 6, 2026, with the canonical article URL and a link to /fees/ebay. Attribute fee rules to eBay and re-check your own Seller Hub invoice before you reprice a catalog."
         ]
       }
     ],
