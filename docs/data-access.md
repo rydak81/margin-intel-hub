@@ -52,7 +52,8 @@ stay on the right side of it.
 
 The goal of the open-source repositioning is to let people point the AI
 tools they already use — Claude, ChatGPT, Cursor, their own agents — at
-this database and build their own solutions on top of it. The planned
-access path is an MCP server exposing the archive, the forecast ledger,
-the pressure index and the fee tables as tools, alongside the documented
-read API. Contributions toward either are welcome; see CONTRIBUTING.md.
+this database and build their own solutions on top of it. The first
+access path exists: a remote MCP server at
+`https://marketplacebeta.com/api/mcp` exposing the archive, the forecast
+ledger, the pressure index and the fee tables as tools (see
+[mcp.md](mcp.md)). Contributions are welcome; see CONTRIBUTING.md.
