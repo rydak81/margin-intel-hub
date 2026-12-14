@@ -1,8 +1,6 @@
-// Sample catalog: a real, anonymized market snapshot (2026-08-05) of a
-// refurbished-Apple reseller's 77 Amazon Renewed SKUs (market prices,
-// competition, Buy Box status; seller names replaced with generic labels,
-// the sampled seller shown as "You"). It is the demo dataset — users can
-// import their own catalog, stored only in their browser.
+// Sample catalog: five invented placeholder rows (Widget A–E, SKU-style
+// ASINs). Nothing here is a real listing, seller, or price snapshot. Users
+// can import their own catalog, stored only in their browser.
 
 import type { CatalogItem, Category } from "./types"
 import seed from "./seed-catalog.json"

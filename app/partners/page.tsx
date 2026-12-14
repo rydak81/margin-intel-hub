@@ -19,206 +19,6 @@ import { Card, CardContent } from "@/components/ui/card"
 import { ALL_SPONSORS, getModuleTypeLabel, type SponsorConfig } from "@/lib/sponsors"
 
 function PartnerVisual({ sponsor }: { sponsor: SponsorConfig }) {
-  if (sponsor.id === "threecolts") {
-    return (
-      <div className="relative h-full min-h-[240px] overflow-hidden rounded-[26px] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(87,169,247,0.22),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(189,82,249,0.18),transparent_22%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.96))] p-5 text-white">
-        <div className="absolute -left-10 top-10 h-32 w-32 rounded-full bg-cyan-400/16 blur-3xl" />
-        <div className="absolute right-0 top-16 h-40 w-40 rounded-full bg-fuchsia-500/16 blur-3xl" />
-        <div className="absolute bottom-0 left-10 h-28 w-28 rounded-full bg-violet-500/12 blur-3xl" />
-        <div className="relative flex h-full flex-col justify-between">
-          <div>
-            <SponsorLogo
-              name={sponsor.name}
-              logoUrl={sponsor.logoUrl}
-              sizes="160px"
-              className="h-12 w-40 rounded-full border-white/15 bg-white px-3"
-              imageClassName="p-3"
-              fallbackClassName="text-sm"
-            />
-            <div className="mt-5 space-y-1">
-              <p className="text-[clamp(1.65rem,2.8vw,2.8rem)] font-black leading-[0.94] tracking-[-0.05em] text-sky-300">
-                Keep more.
-              </p>
-              <p className="text-[clamp(1.65rem,2.8vw,2.8rem)] font-black leading-[0.94] tracking-[-0.05em] text-white">
-                Sell more.
-              </p>
-              <p className="text-[clamp(1.65rem,2.8vw,2.8rem)] font-black leading-[0.94] tracking-[-0.05em] text-fuchsia-300">
-                Scale faster.
-              </p>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-white/74">
-              The operating system for marketplace teams that need profitability, automation, and operational visibility in one stack.
-            </p>
-          </div>
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              {["Operator stack", "Agency fit", "Partner growth"].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-full border border-white/10 bg-white/6 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/78"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/8 p-4 backdrop-blur">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">Featured Angle</p>
-              <p className="mt-2 text-sm font-medium leading-6 text-white">{sponsor.highlights[0]}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (sponsor.id === "marginpro") {
-    return (
-      <div className="relative h-full min-h-[240px] overflow-hidden rounded-[26px] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.18),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(96,165,250,0.16),transparent_22%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.96))] p-5 text-white">
-        <div className="absolute -right-8 top-6 h-28 w-28 rounded-full bg-teal-300/14 blur-3xl" />
-        <div className="absolute -left-8 bottom-6 h-28 w-28 rounded-full bg-sky-400/10 blur-3xl" />
-        <div className="relative flex h-full flex-col justify-between">
-          <div>
-            <SponsorLogo
-              name={sponsor.name}
-              logoUrl={sponsor.logoUrl}
-              sizes="96px"
-              className="h-12 w-12 rounded-2xl border-white/15 bg-white"
-              imageClassName="p-2"
-              fallbackClassName="text-sm"
-            />
-            <div className="mt-5 space-y-1">
-              <p className="text-[clamp(1.55rem,2.5vw,2.55rem)] font-black leading-[0.94] tracking-[-0.05em] text-white">
-                Know your
-              </p>
-              <p className="text-[clamp(1.55rem,2.5vw,2.55rem)] font-black leading-[0.94] tracking-[-0.05em] text-teal-300">
-                true margins.
-              </p>
-              <p className="text-[clamp(1.55rem,2.5vw,2.55rem)] font-black leading-[0.94] tracking-[-0.05em] text-white/88">
-                Recover profit.
-              </p>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-white/74">
-              A profitability command center for Amazon operators tracking fees, reimbursements, ad spend, and hidden margin leaks.
-            </p>
-          </div>
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              {["Fees", "Reimbursements", "Profit"].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-full border border-white/10 bg-white/6 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/78"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/8 p-4 backdrop-blur">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">Featured Angle</p>
-              <p className="mt-2 text-sm font-medium leading-6 text-white">{sponsor.highlights[1]}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (sponsor.id === "cedcommerce") {
-    return (
-      <div className="relative h-full min-h-[240px] overflow-hidden rounded-[26px] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(129,140,248,0.2),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(99,102,241,0.16),transparent_24%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.96))] p-5 text-white">
-        <div className="absolute -right-10 top-8 h-32 w-32 rounded-full bg-indigo-400/16 blur-3xl" />
-        <div className="absolute left-6 bottom-0 h-24 w-24 rounded-full bg-violet-400/12 blur-3xl" />
-        <div className="relative flex h-full flex-col justify-between">
-          <div>
-            <SponsorLogo
-              name={sponsor.name}
-              logoUrl={sponsor.logoUrl}
-              sizes="96px"
-              className="h-12 w-12 rounded-2xl border-white/15 bg-white"
-              imageClassName="p-2"
-              fallbackClassName="text-sm"
-            />
-            <div className="mt-5 space-y-1">
-              <p className="text-[clamp(1.5rem,2.45vw,2.45rem)] font-black leading-[0.94] tracking-[-0.05em] text-white">
-                Connect more
-              </p>
-              <p className="text-[clamp(1.5rem,2.45vw,2.45rem)] font-black leading-[0.94] tracking-[-0.05em] text-indigo-300">
-                channels.
-              </p>
-              <p className="text-[clamp(1.5rem,2.45vw,2.45rem)] font-black leading-[0.94] tracking-[-0.05em] text-white/88">
-                Scale cleanly.
-              </p>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-white/74">
-              A multi-channel operations layer for syncing catalog, inventory, and orders across marketplaces without adding chaos.
-            </p>
-          </div>
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              {["Amazon", "Walmart", "TikTok Shop"].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-full border border-white/10 bg-white/6 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/78"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/8 p-4 backdrop-blur">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">Featured Angle</p>
-              <p className="mt-2 text-sm font-medium leading-6 text-white">{sponsor.highlights[0]}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (sponsor.id === "marketplacepulse") {
-    return (
-      <div className="relative h-full min-h-[240px] overflow-hidden rounded-[26px] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(96,165,250,0.18),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(148,163,184,0.16),transparent_24%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.95))] p-5 text-white">
-        <div className="absolute -right-10 top-8 h-32 w-32 rounded-full bg-sky-400/14 blur-3xl" />
-        <div className="absolute -left-8 bottom-6 h-32 w-32 rounded-full bg-slate-200/8 blur-3xl" />
-        <div className="relative flex h-full flex-col justify-between">
-          <div>
-            <Badge variant="outline" className="border-white/15 bg-white/5 text-white">
-              Research Partner
-            </Badge>
-            <div className="mt-5 space-y-1">
-              <p className="text-[clamp(1.75rem,3vw,2.7rem)] font-black leading-[0.94] tracking-[-0.05em] text-white">
-                Everyone has
-              </p>
-              <p className="text-[clamp(1.75rem,3vw,2.7rem)] font-black leading-[0.94] tracking-[-0.05em] text-sky-300">
-                an opinion.
-              </p>
-              <p className="text-[clamp(1.75rem,3vw,2.7rem)] font-black leading-[0.94] tracking-[-0.05em] text-white">
-                We have data.
-              </p>
-            </div>
-            <p className="mt-4 max-w-sm text-sm leading-6 text-white/74">
-              Market structure, seller movement, and benchmark context for teams that need signal stronger than hot takes.
-            </p>
-          </div>
-          <div className="space-y-3">
-            <div className="flex flex-wrap gap-2">
-              {["Data", "Research", "Analysis"].map((item) => (
-                <div
-                  key={item}
-                  className="rounded-full border border-white/10 bg-white/6 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-white/78"
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/8 p-4 backdrop-blur">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/55">Featured Signal</p>
-              <p className="mt-2 text-sm font-medium leading-6 text-white">{sponsor.highlights[0]}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <div className="relative h-full min-h-[240px] overflow-hidden rounded-[26px] border border-white/10 bg-slate-100/5">
       {sponsor.bannerImageUrl ? (
@@ -243,7 +43,7 @@ function PartnerVisual({ sponsor }: { sponsor: SponsorConfig }) {
 }
 
 export default function PartnersPage() {
-  const featuredSponsor = ALL_SPONSORS.find((sponsor) => sponsor.id === "threecolts") || ALL_SPONSORS[0]
+  const featuredSponsor = ALL_SPONSORS[0]
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.14),transparent_18%),radial-gradient(circle_at_top_right,rgba(217,70,239,0.12),transparent_16%),linear-gradient(180deg,rgba(248,250,252,0.92),rgba(255,255,255,0.84)_18%,transparent_32%)] bg-background">
@@ -280,12 +80,21 @@ export default function PartnersPage() {
                 agencies, sellers, and software teams.
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Button asChild size="lg" className="rounded-full">
-                  <a href={featuredSponsor.ctaUrl} target="_blank" rel="noopener noreferrer sponsored">
-                    Explore Threecolts
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
+                {featuredSponsor ? (
+                  <Button asChild size="lg" className="rounded-full">
+                    <a href={featuredSponsor.ctaUrl} target="_blank" rel="noopener noreferrer sponsored">
+                      {featuredSponsor.ctaText}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                ) : (
+                  <Button asChild size="lg" className="rounded-full">
+                    <Link href="/sponsor">
+                      Sponsor MarketplaceBeta
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                )}
                 <Button asChild variant="outline" size="lg" className="rounded-full">
                   <Link href="/solutions">Request a Partner Introduction</Link>
                 </Button>
@@ -296,7 +105,7 @@ export default function PartnersPage() {
               {[
                 { icon: Target, label: "Qualified sponsor positioning", value: "Lead-ready" },
                 { icon: Handshake, label: "Agency-focused partner story", value: "High intent" },
-                { icon: BarChart3, label: "Research-backed context", value: `${ALL_SPONSORS.length} featured` },
+                { icon: BarChart3, label: "Featured partners", value: ALL_SPONSORS.length ? `${ALL_SPONSORS.length} listed` : "None listed" },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -313,6 +122,7 @@ export default function PartnersPage() {
           </div>
         </section>
 
+        {featuredSponsor && (
         <section className="mb-12">
           <div className="grid gap-6 rounded-[30px] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.12),transparent_24%),radial-gradient(circle_at_bottom_right,rgba(217,70,239,0.12),transparent_20%),linear-gradient(135deg,rgba(2,6,23,0.98),rgba(15,23,42,0.96))] p-6 text-white shadow-[0_30px_90px_-40px_rgba(2,6,23,0.82)] md:p-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
             <div>
@@ -357,6 +167,7 @@ export default function PartnersPage() {
             <PartnerVisual sponsor={featuredSponsor} />
           </div>
         </section>
+        )}
 
         <section className="mb-14 grid gap-4 md:grid-cols-3">
           {[
@@ -404,7 +215,16 @@ export default function PartnersPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            {ALL_SPONSORS.map((sponsor) => (
+            {ALL_SPONSORS.length === 0 ? (
+              <Card className="rounded-[28px] border border-dashed bg-white/80 text-foreground shadow-sm dark:border-white/15 dark:bg-slate-950/45 lg:col-span-2">
+                <CardContent className="p-8">
+                  <p className="text-lg font-semibold">No featured partners yet</p>
+                  <p className="mt-2 max-w-2xl text-sm leading-7 text-muted-foreground">
+                    Partner slots are empty. Sponsorship inquiries stay on the sponsor page, and directory requests stay on the solutions page.
+                  </p>
+                </CardContent>
+              </Card>
+            ) : ALL_SPONSORS.map((sponsor) => (
               <Card
                 key={sponsor.id}
                 className="overflow-hidden rounded-[28px] border border-white/10 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.16),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(168,85,247,0.12),transparent_24%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.98))] text-white shadow-[0_24px_70px_-34px_rgba(2,6,23,0.9)]"
@@ -429,12 +249,8 @@ export default function PartnersPage() {
                         name={sponsor.name}
                         logoUrl={sponsor.logoUrl}
                         sizes="80px"
-                        className={
-                          sponsor.id === "threecolts" || sponsor.id === "marketplacepulse"
-                            ? "h-14 w-40 rounded-full border-white/15 bg-white px-3"
-                            : "h-14 w-14 rounded-xl border-white/15 bg-white"
-                        }
-                        imageClassName={sponsor.id === "threecolts" || sponsor.id === "marketplacepulse" ? "p-3" : "p-2"}
+                        className="h-14 w-14 rounded-xl border-white/15 bg-white"
+                        imageClassName="p-2"
                         fallbackClassName="text-sm"
                       />
                       <div>

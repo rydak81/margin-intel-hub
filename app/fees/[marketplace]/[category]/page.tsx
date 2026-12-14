@@ -27,6 +27,7 @@ import { ShareButtons } from "@/components/share-buttons"
 import { SALE_PRICES, ogImageUrl, salePath } from "@/lib/sale-fee-pages"
 import { TIKTOK_FEE_CHANGE_PATH } from "@/lib/tiktok-fee-change-2026"
 import { feeCategoryCanonicalPath } from "@/lib/seo-indexing"
+import { feeCategoryAnswerLink } from "@/lib/related-links"
 import { FeeRelatedLinks } from "@/components/related-links"
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marketplacebeta.com"
@@ -56,7 +57,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // The date in the title is a real CTR lever on data queries — searchers scan
   // for recency before they click.
   const title = `${marketplace.shortName} ${feeLabel} for ${category.label}: ${rate} (${verified})`
-  const description = `${marketplace.name} charges ${category.tiers ? `a ${rate} ${marketplace.feeName} (tiered by price)` : `a ${rate} ${marketplace.feeName}`} on ${category.label}. See the full fee breakdown, calculate your margin, and inspect supported category comparisons.`
+  // Keyword and the rate come first. The trailing "see the full breakdown" line
+  // is boilerplate and is what pushed these descriptions past 160 characters.
+  const feePhrase = category.tiers ? `a ${rate} ${marketplace.feeName} (tiered by price)` : `a ${rate} ${marketplace.feeName}`
+  const description = `${marketplace.name} charges ${feePhrase} on ${category.label}.`
   // Flat-rate marketplaces (TikTok Shop, Etsy) canonicalise to the marketplace
   // page; the rest are self-canonical. See lib/seo-indexing.ts.
   const canonical = `${SITE_URL}${feeCategoryCanonicalPath(marketplace.slug, category.slug)}`
@@ -88,6 +92,7 @@ export default async function FeeCategoryPage({ params }: PageProps) {
   // listing, per-order, and processing fees — so the FAQ (and its JSON-LD)
   // can never contradict the interactive result.
   const example = computeFeeBreakdown({ salePrice: 29.99, unitCost: 0, marketplace, category })
+  const cardAnswer = feeCategoryAnswerLink(marketplace.slug, category.slug)
   const exampleDetail = example.lines
     .map((line) => `${line.label} $${line.amount.toFixed(2)}`)
     .join(" + ")
@@ -217,6 +222,14 @@ export default async function FeeCategoryPage({ params }: PageProps) {
             </Link>
           </p>
         )}
+
+        {cardAnswer ? (
+          <p className="mt-3 text-sm">
+            <Link href={cardAnswer.href} className="font-medium text-sky-600 underline underline-offset-4 hover:text-sky-700 dark:text-sky-400">
+              {cardAnswer.label}
+            </Link>
+          </p>
+        ) : null}
 
         <div className="mt-8">
           <FeeCalculator marketplace={marketplace} category={category} />
