@@ -3,18 +3,13 @@
 IndexNow tells Bing and the other IndexNow engines (Yandex, Seznam, Naver and others) which pages changed. It does not reach Google; keep using Search Console for that. It costs nothing.
 
 ## Pieces
-- **Key file:** `app/indexnow-key.txt/route.ts` serves `https://marketplacebeta.com/indexnow-key.txt` from the `INDEXNOW_KEY` environment variable. It returns 404 until the variable holds a valid key (8 to 128 letters, digits or dashes). No key is ever committed.
-- **Submitter:** `scripts/indexnow-submit.mjs` (`npm run indexnow -- …`) reads the live sitemap and keeps only marketplacebeta.com URLs. It always drops `/news/*` (syndicated, noindex) and can keep only URLs with `lastmod >= --since`. It **dry-runs by default**: it lists the URLs and sends nothing. With `--submit` it first checks that the live key file serves exactly `INDEXNOW_KEY`, then POSTs to `https://api.indexnow.org/indexnow`, at most 10,000 URLs per request. It never prints the key.
+- **Key:** one constant, `INDEXNOW_KEY` in `lib/indexnow.ts`. The same value is the body of `public/<key>.txt`, served at `https://marketplacebeta.com/<key>.txt`. An IndexNow key is public by design. If `INDEXNOW_KEY` is set in the environment and is a valid key (8 to 128 letters, digits or dashes), it overrides the committed key and is served from `https://marketplacebeta.com/indexnow-key.txt`. With no environment variable, the committed key is what gets submitted.
+- **Production ping:** The Vercel build command is `node scripts/vercel-build.mjs` (also `npm run build`). It runs `next build`, then `node scripts/indexnow-submit.mjs --on-deploy`. That step pings only when `VERCEL=1` and `VERCEL_ENV=production`. Preview deploys, development, and local builds do not call the network. It reads the sitemap just built, compares lastmod dates with the live sitemap, and POSTs only the URLs that changed (or the full list if the live sitemap cannot be read) to `https://api.indexnow.org/indexnow`. The host is `marketplacebeta.com` (never `www`). At most 10,000 URLs per request. A failure is logged and the build still succeeds.
 
-## One-time setup (Ryan)
-1. Generate a key: `openssl rand -hex 16`.
-2. In Vercel (bpath-projects / v0-vercel-app-update), go to Settings → Environment Variables. Add `INDEXNOW_KEY` for Production, save, then redeploy.
-3. Open https://marketplacebeta.com/indexnow-key.txt. It must show exactly the key.
-
-## After each deploy that adds or changes pages
+## Manual submit
 ```
-INDEXNOW_KEY=<key> npm run indexnow -- --since 2026-11-02            # dry run: review the list
-INDEXNOW_KEY=<key> npm run indexnow -- --since 2026-11-02 --submit   # send
-INDEXNOW_KEY=<key> npm run indexnow -- --url https://marketplacebeta.com/fees/amazon --submit
+npm run indexnow -- --since 2026-11-02            # dry run: review the list
+npm run indexnow -- --since 2026-11-02 --submit   # send
+npm run indexnow -- --url https://marketplacebeta.com/fees/amazon --submit
 ```
-200 or 202 means received. 400, 403 or 422 means a problem with the key, the key file or the URLs. 429 means too many submissions, so slow down. Submit only changed URLs, not the whole sitemap every time.
+200 or 202 means received. 400, 403 or 422 means a problem with the key, the key file or the URLs. 429 means too many submissions, so slow down.

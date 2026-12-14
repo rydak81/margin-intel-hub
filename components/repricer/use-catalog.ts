@@ -1,7 +1,7 @@
 "use client"
 
 // Shared catalog state: the user's imported catalog from localStorage when one
-// exists, otherwise the anonymized sample catalog. Dashboard, history, and
+// exists, otherwise the synthetic sample catalog. Dashboard, history, and
 // deep-dive pages all read through this hook so an import applies everywhere.
 
 import { useCallback, useEffect, useState } from "react"

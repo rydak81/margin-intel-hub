@@ -12,9 +12,8 @@ import {
   type AnswerPage,
   type AnswerSource,
 } from "@/lib/answers"
+import { answerPageJsonLd } from "@/lib/content-jsonld"
 import { briefSignupHref } from "@/lib/brief-cta"
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://marketplacebeta.com"
 
 function sourcesByDate(sources: AnswerSource[]): { date: string; sources: AnswerSource[] }[] {
   const order: string[] = []
@@ -29,28 +28,7 @@ function sourcesByDate(sources: AnswerSource[]): { date: string; sources: Answer
 }
 
 export function answerJsonLd(page: AnswerPage) {
-  const url = `${SITE_URL}${answerPath(page.slug)}`
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Questions sellers ask", item: `${SITE_URL}/answers` },
-        { "@type": "ListItem", position: 2, name: page.question, item: url },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: page.question,
-          acceptedAnswer: { "@type": "Answer", text: page.directAnswer },
-        },
-      ],
-    },
-  ]
+  return answerPageJsonLd(page)
 }
 
 export function AnswerView({ page }: { page: AnswerPage }) {
@@ -66,7 +44,9 @@ export function AnswerView({ page }: { page: AnswerPage }) {
       <main className="mx-auto site-width px-4 py-10 sm:px-6">
         <article className="max-w-3xl">
           <nav aria-label="Breadcrumb" className="text-sm text-slate-500 dark:text-slate-400">
-            <Link href="/answers" className="hover:text-sky-600 dark:hover:text-sky-400">Questions sellers ask</Link>
+            <Link href="/" className="hover:text-sky-600 dark:hover:text-sky-400">Home</Link>
+            <span className="mx-2">/</span>
+            <Link href="/answers" className="hover:text-sky-600 dark:hover:text-sky-400">Answers</Link>
             <span className="mx-2">/</span>
             <span className="text-slate-900 dark:text-white">{page.question}</span>
           </nav>

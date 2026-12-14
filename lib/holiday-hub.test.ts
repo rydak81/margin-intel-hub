@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
+import { createElement, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import type { ReactElement } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { ANALYSIS_ARTICLES, getAnalysis, latestAnalysis, type AnalysisArticle } from '@/lib/analysis'
 import { AMAZON_PEAK_DESCRIPTION, AMAZON_PEAK_PATH, AMAZON_PEAK_TITLE } from '@/lib/amazon-holiday-peak-2026'
@@ -48,7 +48,7 @@ describe('/holiday-2026 route', () => {
     expect(existsSync('app/holiday-2026/page.tsx')).toBe(true)
     const { metadata } = await import('@/app/holiday-2026/page')
     expect(metadata.alternates?.canonical).toBe(HOLIDAY_HUB_PATH)
-    expect(metadata.title).toBe(`${HOLIDAY_HUB_TITLE} | MarketplaceBeta`)
+    expect(metadata.title).toBe(HOLIDAY_HUB_TITLE)
     expect(metadata.description).toBe(HOLIDAY_HUB_DESCRIPTION)
     expect(HOLIDAY_HUB_TITLE.length).toBeLessThanOrEqual(60)
     expect(HOLIDAY_HUB_DESCRIPTION.length).toBeLessThanOrEqual(155)
@@ -60,11 +60,11 @@ describe('/holiday-2026 route', () => {
     expect(HOLIDAY_HUB_HEADING).toBe('Black Friday and Cyber Monday 2026 for marketplace sellers')
     const html = await hubHtml()
     expect(html).toContain('"@type":"CollectionPage"')
-    expect(html).toContain('"dateModified":"2026-11-25"')
+    expect(html).toContain('"dateModified":"2026-12-01"')
     expect(html).toContain('"@type":"BreadcrumbList"')
     expect(html).toContain(`>${esc(HOLIDAY_HUB_HEADING)}<`)
     expect(html.match(/<h1/g)).toHaveLength(1)
-    expect(holidayHubUpdatedOn()).toBe(HOLIDAY_HUB_REVISED_ON)
+    expect(holidayHubUpdatedOn()).toBe('2026-12-01')
   })
 
   it('is in the sitemap once, dated from its newest entry, without dropping other routes', async () => {
@@ -102,6 +102,8 @@ describe('hub links', () => {
     const { metadata } = await import('@/app/fees/amazon/holiday-peak-2026/page')
     expect(metadata.title).toBe(AMAZON_PEAK_TITLE)
     expect(metadata.description).toBe(AMAZON_PEAK_DESCRIPTION)
+    expect(AMAZON_PEAK_TITLE.length).toBeLessThanOrEqual(60)
+    expect(AMAZON_PEAK_DESCRIPTION.length).toBeLessThanOrEqual(160)
     for (const e of holidayHubEntries()) {
       if (e.kind === 'Analysis') {
         const a = ANALYSIS_ARTICLES.find(x => `/intelligence/analysis/${x.slug}` === e.href)!
@@ -185,6 +187,13 @@ describe('back-links to /holiday-2026', () => {
       if (isHolidayAnalysis(a)) expect(reading, a.slug).toContain(`href="${HOLIDAY_HUB_PATH}"`)
       else expect(reading, a.slug).not.toContain(HOLIDAY_HUB_PATH)
     }
+  })
+
+  it('the fees index links the hub', async () => {
+    const { default: Page } = await import('@/app/fees/page')
+    const html = renderToStaticMarkup(createElement(Page))
+    expect(html).toContain(`href="${HOLIDAY_HUB_PATH}"`)
+    expect(html).toContain('Holiday 2026 seller hub: peak fees, deadlines and returns')
   })
 
   it('the Amazon holiday peak fee page links the hub', async () => {

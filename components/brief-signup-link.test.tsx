@@ -178,4 +178,21 @@ describe('brief_cta_click', () => {
     expect(analytics.track).toHaveBeenCalledWith('brief_cta_click', { resource: 'campaign_kw_ebay_watches' })
     expect(sidebar.getAttribute('href')).toBe('/newsletter?source=campaign_kw_ebay_watches#subscribe')
   })
+
+  it('tracks a newer-coverage link and the brief signup on the dated surcharge calendar', async () => {
+    window.history.replaceState(null, '', '/intelligence/analysis/q4-2026-parcel-surcharge-calendar')
+    const { default: Page } = await import('@/app/intelligence/analysis/[slug]/page')
+    const element = await Page({ params: Promise.resolve({ slug: 'q4-2026-parcel-surcharge-calendar' }) })
+    await act(async () => { root.render(element) })
+    const callout = container.querySelector('aside[aria-labelledby="newer-coverage-label"]')!
+    const coverage = callout.querySelector('a[href="/intelligence/analysis/ups-fedex-2027-rate-increase-small-sellers"]') as HTMLAnchorElement
+    expect(coverage.textContent).toContain('UPS and FedEx')
+    expect(clickLink(coverage)).toBe(false)
+    expect(analytics.track).toHaveBeenCalledWith('newer_coverage_click', { resource: '/intelligence/analysis/ups-fedex-2027-rate-increase-small-sellers' })
+    analytics.track.mockClear()
+    const signup = callout.querySelector('a[data-cta="brief_signup"]') as HTMLAnchorElement
+    expect(signup.getAttribute('href')).toBe('/newsletter?source=campaign_q4_parcel_surcharges#subscribe')
+    expect(clickLink(signup)).toBe(false)
+    expect(analytics.track).toHaveBeenCalledWith('brief_cta_click', { resource: 'campaign_q4_parcel_surcharges' })
+  })
 })

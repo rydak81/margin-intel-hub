@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
     "slug": "etsy-fees-on-a-20-sale-2026-shipping-tax-ads",
-    "seoTitle": "Etsy Fees on a $20 Sale: $2.35, Then Shipping and Ads",
+    "seoTitle": "Etsy Fees on a $20 Sale: Ship, Tax, Ads",
     "metaDescription": "Etsy takes $2.35 from a bare $20 sale. Add $4 shipping and it's $2.73; at the 15% Offsite Ads rate it's $6.33. The math from Etsy's fee pages.",
     "headline": "How much Etsy takes from a $20 sale: $2.35 on paper, more once shipping, tax and Offsite Ads are in the order",
     "dek": "The quick answer to \"what does Etsy take on $20\" assumes no shipping, no tax and no ad. Real orders have at least one of those. We re-read Etsy's fee, payment processing and Offsite Ads help pages on November 16, 2026 and worked five hypothetical $20 orders, from the bare $2.35 to $6.33 at the 15% Offsite Ads rate.",
@@ -155,7 +155,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We fetched Etsy's \"What are the Fees and Taxes for Selling on Etsy?\" help page, its payment processing help page, its US sales tax help page and its Offsite Ads help page on November 16, 2026, and compared the rates with our [Etsy fee table](/fees/etsy) and [$20 sale page](/fees/etsy/on-a-20-sale) (verified October 16, 2026) and the October 16 entry on our [fee change log](/fees/changelog). They match. Worked dollars are our arithmetic for a US seller with a US bank account and USD listings, rounded half-up to the cent per fee line. The $4 shipping charge, $4 label cost and 8% sales tax are illustrations, not measured averages. We did not use forecast data or measure Offsite Ads volume.",
-          "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"How much Etsy takes from a $20 sale,\" November 16, 2026, with a link to the canonical article. Check your own Payment account fee lines before you reprice."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"How much Etsy takes from a $20 sale,\" November 16, 2026, with a link to the canonical article. Check your own Payment account fee lines before you reprice."
         ]
       }
     ],

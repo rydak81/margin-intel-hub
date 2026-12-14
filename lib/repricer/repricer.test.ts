@@ -164,17 +164,17 @@ describe("guardrails", () => {
 
 const item = (overrides: Partial<CatalogItem> = {}): CatalogItem => ({
   asin: "B0TESTSKU1",
-  title: "iPad 7th Gen 10.2in 2019, 32GB Wi-Fi Space Gray",
+  title: "Widget A",
   category: "iPad",
-  currentPrice: 99.52,
-  lowestCompetitor: 89.0,
-  competingSellers: 119,
-  buyboxHolder: "Ewaste Zone",
-  buyboxPrice: 101,
+  currentPrice: 100,
+  lowestCompetitor: 90,
+  competingSellers: 8,
+  buyboxHolder: "Seller A",
+  buyboxPrice: 95,
   hasBuybox: false,
-  rating: 4.1,
-  reviewCount: 15500,
-  monthlySalesBand: "7K+",
+  rating: 4.5,
+  reviewCount: 20,
+  monthlySalesBand: "10-50",
   ...overrides,
 })
 
@@ -182,7 +182,7 @@ const cost = (overrides: Partial<CostRecord> = {}): CostRecord => ({
   asin: "B0TESTSKU1",
   landedCost: 65,
   outboundShipping: 8,
-  effectiveDate: "2026-08-05",
+  effectiveDate: "2026-01-15",
   estimated: false,
   ...overrides,
 })
@@ -194,11 +194,11 @@ describe("decision engine", () => {
     expect(d.newPrice).toBeNull()
   })
 
-  it("holds at floor when the market is below it — the iPad 7th Gen case", () => {
+  it("holds at floor when the market is below it", () => {
     // landed 65 + shipping 8 on Amazon (8% referral, 6% reserve): floor ≈ 88.66.
-    // Competing at 89.00 * 1.02 = 90.78 is fine, but at a deeper market low the
-    // engine must refuse to chase.
-    const d = decide(item({ lowestCompetitor: 71.28 }), cost(), "amazon", DEFAULT_STRATEGY)
+    // Competing at 90 * 1.02 = 91.80 is inside the band, but a deeper market low
+    // must make the engine refuse to chase.
+    const d = decide(item({ lowestCompetitor: 70 }), cost(), "amazon", DEFAULT_STRATEGY)
     expect(d.action).toBe("HOLD_ABOVE_MARKET")
     expect(d.newPrice).toBe(d.ladder!.floorPrice)
     expect(d.flags.join(" ")).toMatch(/below our floor/)
@@ -207,7 +207,7 @@ describe("decision engine", () => {
   it("reprices to lowest * (1 + proximity) inside the band", () => {
     const d = decide(item(), cost({ landedCost: 55 }), "amazon", DEFAULT_STRATEGY)
     expect(d.action).toBe("REPRICE")
-    expect(d.newPrice).toBeCloseTo(89.0 * 1.02, 2)
+    expect(d.newPrice).toBeCloseTo(90 * 1.02, 2)
     expect(d.marginAtNewPrice!).toBeGreaterThanOrEqual(DEFAULT_STRATEGY.floorMargin - 1e-9)
   })
 
@@ -241,7 +241,7 @@ describe("decision engine", () => {
 
   it("raises the circuit-breaker flag on >10% market moves", () => {
     const d = decide(
-      item({ currentPrice: 100.2, lowestCompetitor: 71.28 }),
+      item({ currentPrice: 100, lowestCompetitor: 80 }),
       cost(),
       "amazon",
       DEFAULT_STRATEGY,
@@ -351,7 +351,7 @@ describe("sourcing (reverse) math", async () => {
   }
 
   it("reverse-checks: buying at max landed cost yields exactly the target margin", () => {
-    const price = 168.41 // iPad 9th Gen current Buy Box
+    const price = 100 // synthetic selling price
     const max = maxLandedCost(price, fees, 0.1)
     const profit = profitBuyingAt(price, max, fees)
     expect(profit / price).toBeCloseTo(0.1, 3)
@@ -378,10 +378,10 @@ describe("sourcing (reverse) math", async () => {
   })
 
   it("classifies queries as ASIN, barcode, or search term", () => {
-    expect(classifyQuery("B08264XHCZ")).toBe("asin")
-    expect(classifyQuery("194252099537")).toBe("code")
-    expect(classifyQuery("0194252099537")).toBe("code")
-    expect(classifyQuery("iPad 9th Gen 64GB")).toBe("term")
+    expect(classifyQuery("B0TESTSKU1")).toBe("asin")
+    expect(classifyQuery("123456789012")).toBe("code")
+    expect(classifyQuery("1234567890123")).toBe("code")
+    expect(classifyQuery("Widget A")).toBe("term")
   })
 })
 
@@ -532,8 +532,8 @@ describe("catalog import", () => {
   it("accepts valid rows, uppercases ASINs, and tolerates blank optional numbers", () => {
     const res = parseCatalogCsv(
       "asin,title,category,current_price,lowest_competitor,competing_sellers,buybox_price,buybox_holder,has_buybox\n" +
-        "b0test1234,iPad 9th Gen 64GB,iPad,149.99,139.50,12,,Seller A,yes\n" +
-        "B0ABCD1234,MacBook Air M1,MacBook Air,649,,,,,"
+        "b0test1234,Widget A,iPad,149.99,139.50,12,,Seller A,yes\n" +
+        "B0ABCD1234,Widget B,MacBook Air,649,,,,,"
     )
     expect(res.accepted).toHaveLength(2)
     expect(res.rejected).toHaveLength(0)
@@ -548,10 +548,10 @@ describe("catalog import", () => {
     const res = parseCatalogCsv(
       "asin,title,category,current_price\n" +
         "NOTANASIN,Thing,iPad,10\n" +
-        "B0TEST1234,Watch SE,Apple Watch,99\n" +
-        "B0TEST1234,Watch SE again,Apple Watch,99\n" +
+        "B0TEST1234,Widget C,Apple Watch,99\n" +
+        "B0TEST1234,Widget C again,Apple Watch,99\n" +
         "B0TEST9999,Widget,Toaster,10\n" +
-        "B0TEST8888,iPhone 12,iPhone,-5"
+        "B0TEST8888,Widget D,iPhone,-5"
     )
     expect(res.accepted).toHaveLength(1)
     expect(res.rejected).toHaveLength(4)
