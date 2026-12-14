@@ -14,10 +14,12 @@ import {
   ANSWER_PAGES,
   ANSWER_PATHS,
   EBAY_FVF_PCT,
+  EBAY_MOST_TAIL_PCT,
   EBAY_ORDER_EXAMPLES,
   EBAY_ORDER_FEE_SMALL,
   EBAY_ORDER_FEE_STANDARD,
   EBAY_SHIPPING_EXAMPLE,
+  EBAY_TAKE_EXAMPLES,
   ETSY_EXAMPLES,
   ETSY_LISTING_FEE,
   ETSY_PROCESSING_FLAT,
@@ -25,6 +27,7 @@ import {
   ETSY_SALE_EXAMPLES,
   ETSY_TRANSACTION_PCT,
   LIVE_ANALYSIS_SLUGS,
+  TRADING_CARD_EXAMPLES,
   TIKTOK_EXAMPLES,
   TIKTOK_JEWELRY_FIVE_PCT,
   TIKTOK_MOST_PCT,
@@ -56,7 +59,7 @@ const html = (el: unknown) => renderToStaticMarkup(el as ReactElement)
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) }) as never
 
 describe('answer pages', () => {
-  it('publishes the hub and ten question URLs', () => {
+  it('publishes the hub and twelve question URLs', () => {
     expect(ANSWER_PAGES.map(p => p.slug)).toEqual([
       'etsy-offsite-ads-fee',
       'can-i-turn-off-etsy-offsite-ads',
@@ -68,6 +71,8 @@ describe('answer pages', () => {
       'walmart-wfs-fees',
       'tiktok-shop-seller-fees',
       'how-much-does-etsy-take-from-a-sale',
+      'ebay_trading_cards',
+      'how-much-does-ebay-take-from-a-sale',
     ])
     expect(ANSWER_PATHS).toEqual(['/answers', ...ANSWER_PAGES.map(p => answerPath(p.slug))])
   })
@@ -86,7 +91,14 @@ describe('answer pages', () => {
     expect(getCategory('amazon', 'kitchen')).toMatchObject({ referralPct: AMAZON_REFERRAL_PCT, minFee: AMAZON_REFERRAL_MIN })
     expect(getMarketplace('amazon')!.accountFee).toMatchObject({ amount: AMAZON_PROFESSIONAL_MONTHLY, period: 'month' })
     expect(AMAZON_INDIVIDUAL_PER_ITEM).toBe(0.99)
-    expect(getCategory('ebay', 'most-categories')!.referralPct).toBe(EBAY_FVF_PCT)
+    expect(getCategory('ebay', 'most-categories')!).toMatchObject({
+      referralPct: EBAY_FVF_PCT,
+      tierMode: 'marginal',
+      tiers: [{ upTo: 7500, pct: EBAY_FVF_PCT }, { upTo: null, pct: EBAY_MOST_TAIL_PCT }],
+    })
+    expect(EBAY_MOST_TAIL_PCT).toBe(2.35)
+    expect(EBAY_TAKE_EXAMPLES.at20).toMatchObject({ tax: 0, total: 20, percentage: 2.72, perOrder: 0.4, fees: 3.12 })
+    expect(EBAY_TAKE_EXAMPLES.at100).toMatchObject({ tax: 0, total: 100, percentage: 13.6, perOrder: 0.4, fees: 14 })
     expect(getMarketplace('ebay')!.smallOrderFee).toEqual({ upTo: 10, amount: EBAY_ORDER_FEE_SMALL })
     expect(getMarketplace('ebay')!.perOrderFee).toBe(EBAY_ORDER_FEE_STANDARD)
     expect(getMarketplace('etsy')).toMatchObject({
@@ -160,12 +172,27 @@ describe('answer pages', () => {
     expect(tiktokCopy).not.toMatch(/\b8%/)
 
     expect(ETSY_SALE_EXAMPLES.plain).toEqual({ transactionBase: 44, processingBase: 44, transaction: 2.86, processing: 1.57, listing: 0.2, total: 4.63 })
+
+    expect(getCategory('ebay', 'trading-cards')).toMatchObject({
+      referralPct: 13.25,
+      tierMode: 'marginal',
+      tiers: [{ upTo: 7500, pct: 13.25 }, { upTo: null, pct: 2.35 }],
+    })
+    expect(getCategory('ebay', 'trading-cards-store')).toMatchObject({
+      referralPct: 12.35,
+      tierMode: 'marginal',
+      tiers: [{ upTo: 2500, pct: 12.35 }, { upTo: null, pct: 2.35 }],
+    })
+    expect(TRADING_CARD_EXAMPLES.at20).toMatchObject({ perOrder: 0.4, noStore: 3.05, store: 2.87, saves: 0.18 })
+    expect(TRADING_CARD_EXAMPLES.at100).toMatchObject({ perOrder: 0.4, noStore: 13.65, store: 12.75, saves: 0.9 })
+    expect(TRADING_CARD_EXAMPLES.at10000).toMatchObject({ perOrder: 0.4, noStore: 1052.9, store: 485.4, saves: 567.5 })
+    expect(TRADING_CARD_EXAMPLES.at10070).toMatchObject({ perOrder: 0.4, noStore: 1054.55 })
   })
 
   it('groups by marketplace and by job, and links 3 to 5 other answers', () => {
     expect(answersIn({ marketplace: 'etsy' }).map(p => p.slug)).toEqual(['etsy-offsite-ads-fee', 'can-i-turn-off-etsy-offsite-ads', 'how-much-does-etsy-take-from-a-sale'])
     expect(answersIn({ marketplace: 'amazon' }).map(p => p.slug)).toEqual(['amazon-fba-fees-2027', 'how-much-does-amazon-take-from-a-sale'])
-    expect(answersIn({ marketplace: 'ebay' }).map(p => p.slug)).toEqual(['ebay-fees-include-shipping-and-tax', 'ebay-per-order-fee'])
+    expect(answersIn({ marketplace: 'ebay' }).map(p => p.slug)).toEqual(['ebay-fees-include-shipping-and-tax', 'ebay-per-order-fee', 'ebay_trading_cards', 'how-much-does-ebay-take-from-a-sale'])
     expect(answersIn({ marketplace: 'walmart' }).map(p => p.slug)).toEqual(['how-much-does-walmart-take-from-a-sale', 'walmart-wfs-fees'])
     expect(answersIn({ marketplace: 'tiktok-shop' }).map(p => p.slug)).toEqual(['tiktok-shop-seller-fees'])
     expect(answersIn({ job: 'ads' }).length).toBe(2)
@@ -179,6 +206,8 @@ describe('answer pages', () => {
       'walmart-wfs-fees',
       'tiktok-shop-seller-fees',
       'how-much-does-etsy-take-from-a-sale',
+      'ebay_trading_cards',
+      'how-much-does-ebay-take-from-a-sale',
     ])
     for (const page of ANSWER_PAGES) {
       const related = relatedAnswers(page.slug)
@@ -218,7 +247,7 @@ describe('answer pages', () => {
     const { generateMetadata } = await import('@/app/answers/[slug]/page')
     for (const page of ANSWER_PAGES) {
       const out = html(await Page(params(page.slug)))
-      expect(out, page.slug).toContain(`>${page.question}<`)
+      expect(out.replace(/&#x27;/g, "'"), page.slug).toContain(`>${page.question}<`)
       expect(out, page.slug).toContain(page.directAnswer)
       expect(out, page.slug).toContain('Hypothetical worked example')
       expect(out, page.slug).toContain('What to check this week')
@@ -279,5 +308,137 @@ describe('answer pages', () => {
     }
     expect(lastmod('/answers/etsy-offsite-ads-fee')).toBe('2026-11-19')
     expect(lastmod('/answers/how-much-does-amazon-take-from-a-sale')).toBe('2026-11-19')
+    expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'ebay_trading_cards')!)).toBe('2026-11-25')
+    expect(lastmod('/answers/ebay_trading_cards')).toBe('2026-11-25')
+    expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'how-much-does-ebay-take-from-a-sale')!)).toBe('2026-12-11')
+    expect(lastmod('/answers/how-much-does-ebay-take-from-a-sale')).toBe('2026-12-11')
+    expect(answersIndexUpdatedOn()).toBe('2026-12-11')
+    expect(lastmod('/answers')).toBe('2026-12-11')
+  })
+
+  it('links the eBay sale answer to the fee table, the other eBay answers, and the worked dollars', async () => {
+    const page = ANSWER_PAGES.find(item => item.slug === 'how-much-does-ebay-take-from-a-sale')!
+    expect(page.question.length).toBeLessThanOrEqual(60)
+    expect(page.description.length).toBeLessThanOrEqual(155)
+    expect(wordCount(page.directAnswer)).toBeGreaterThanOrEqual(40)
+    expect(wordCount(page.directAnswer)).toBeLessThanOrEqual(60)
+    expect(relatedAnswers(page.slug).map(item => item.slug)).toEqual(expect.arrayContaining([
+      'ebay-fees-include-shipping-and-tax',
+      'ebay-per-order-fee',
+      'ebay_trading_cards',
+    ]))
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    const { generateMetadata } = await import('@/app/answers/[slug]/page')
+    const out = html(await Page(params(page.slug)))
+    for (const href of [
+      '/fees/ebay',
+      '/fees/ebay/most-categories',
+      '/answers/ebay-fees-include-shipping-and-tax',
+      '/answers/ebay-per-order-fee',
+      '/answers/ebay_trading_cards',
+      '/newsletter?source=answers_how-much-does-ebay-take-from-a-sale#subscribe',
+    ]) {
+      expect(out).toContain(`href="${href}"`)
+    }
+    expect(out).toContain('$2.72')
+    expect(out).toContain('$3.12')
+    expect(out).toContain('$13.60')
+    expect(out).toContain('$14.00')
+    expect(out).toContain('13.6%')
+    expect(out).toContain('2.35%')
+    const meta = await generateMetadata(params(page.slug))
+    expect(meta.title).toBe(page.question)
+    expect(String(meta.title).length).toBeLessThanOrEqual(60)
+    expect(meta.description).toBe(page.description)
+    expect(String(meta.description).length).toBeLessThanOrEqual(155)
+    expect(meta.alternates?.canonical).toBe('https://marketplacebeta.com/answers/how-much-does-ebay-take-from-a-sale')
+    expect(String(meta.alternates?.canonical)).not.toContain('://www.')
+  })
+
+  it('links the trading card fee pages, the eBay fee table, and the published analysis', async () => {
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    const out = html(await Page(params('ebay_trading_cards')))
+    for (const href of [
+      '/fees/ebay/trading-cards',
+      '/fees/ebay/trading-cards-store',
+      '/fees/ebay',
+      '/holiday-2026',
+      '/intelligence/analysis/ebay-trading-card-fees-2026-store-break-even',
+      '/newsletter?source=answers_ebay_trading_cards#subscribe',
+    ]) {
+      expect(out).toContain(`href="${href}"`)
+    }
+    expect(out).toContain('$3.05')
+    expect(out).toContain('$2.87')
+    expect(out).toContain('$13.65')
+    expect(out).toContain('$12.75')
+    expect(out).toContain('$1,052.90')
+    expect(out).toContain('$485.40')
+    expect(out).toContain('$567.50')
+    expect(out).toContain('$1,054.55')
+    expect(out).not.toContain('$487.05')
+    expect(out).not.toContain('$1,054.15')
+  })
+})
+
+describe('answer page structured data', () => {
+  const decode = (value: string) => value
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&gt;/g, '>')
+    .replace(/&lt;/g, '<')
+    .replace(/&amp;/g, '&')
+
+  const ldBlocks = (markup: string) => [...markup.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => {
+    const parsed = JSON.parse(match[1].replace(/\\u003c/g, '<'))
+    return Array.isArray(parsed) ? parsed : [parsed]
+  })
+
+  it('renders FAQPage and a Home > Answers > page breadcrumb whose answer text is the visible answer', async () => {
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    const page = ANSWER_PAGES.find(item => item.slug === 'ebay-per-order-fee')!
+    const out = html(await Page(params(page.slug)))
+    const blocks = ldBlocks(out)
+    const faq = blocks.find((block: { '@type': string }) => block['@type'] === 'FAQPage')
+    const crumb = blocks.find((block: { '@type': string }) => block['@type'] === 'BreadcrumbList')
+    const url = `https://marketplacebeta.com/answers/${page.slug}`
+    const visible = decode(out.match(/<p id="answer"[^>]*>([\s\S]*?)<\/p>/)![1])
+
+    expect(faq.mainEntity).toHaveLength(1)
+    expect(faq.mainEntity[0].name).toBe(page.question)
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe(page.directAnswer)
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe(visible)
+    expect(crumb.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://marketplacebeta.com' },
+      { '@type': 'ListItem', position: 2, name: 'Answers', item: 'https://marketplacebeta.com/answers' },
+      { '@type': 'ListItem', position: 3, name: page.question, item: url },
+    ])
+    expect(out).toContain('href="/"')
+    expect(out).toContain('>Answers</a>')
+    for (const script of out.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      expect(script[1]).not.toMatch(/</)
+    }
+    expect(JSON.stringify(blocks)).not.toMatch(FORBIDDEN)
+  })
+
+  it('emits the same FAQ and breadcrumb fields for every published answer', async () => {
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    for (const page of ANSWER_PAGES) {
+      const out = html(await Page(params(page.slug)))
+      const blocks = ldBlocks(out)
+      const faq = blocks.find((block: { '@type': string }) => block['@type'] === 'FAQPage')
+      const crumb = blocks.find((block: { '@type': string }) => block['@type'] === 'BreadcrumbList')
+      const url = `https://marketplacebeta.com/answers/${page.slug}`
+      const visible = decode(out.match(/<p id="answer"[^>]*>([\s\S]*?)<\/p>/)![1])
+      expect(faq.mainEntity[0].name, page.slug).toBe(page.question)
+      expect(faq.mainEntity[0].acceptedAnswer.text, page.slug).toBe(visible)
+      expect(crumb.itemListElement, page.slug).toEqual([
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://marketplacebeta.com' },
+        { '@type': 'ListItem', position: 2, name: 'Answers', item: 'https://marketplacebeta.com/answers' },
+        { '@type': 'ListItem', position: 3, name: page.question, item: url },
+      ])
+      expect(url.startsWith('https://marketplacebeta.com/'), page.slug).toBe(true)
+      expect(url, page.slug).not.toContain('://www.')
+    }
   })
 })

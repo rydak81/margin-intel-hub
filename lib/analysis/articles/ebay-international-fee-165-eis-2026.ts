@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
     "slug": "ebay-international-fee-165-eis-2026",
-    "seoTitle": "eBay International Fee 2026: 1.65%, and When eIS Waives It",
+    "seoTitle": "eBay International Fee: 1.65%, When eIS Waives It",
     "metaDescription": "eBay's 1.65% international fee for US sellers: when it applies, why eBay International Shipping waives it, and what it adds at $50 to $3,000.",
     "headline": "eBay's 1.65% international fee: eIS waives it under a $2,500 cap, and above that it's a pricing line you can't ship around",
     "dek": "US sellers who ship overseas themselves pay eBay an extra 1.65% of the total sale on international orders. eBay International Shipping removes the fee on eligible orders up to $2,500, though eBay's Seller Center page measures that cap as item value excluding taxes, duties and delivery fees, while its help page includes shipping. We re-read both eIS pages and eBay's selling fees page on November 13, 2026, worked the fee at five prices, and found where it hurts most: high-ticket items in low-rate categories.",
@@ -145,7 +145,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We fetched eBay's US selling fees help page, its Seller Center page for eBay International Shipping and its eBay International Shipping help page on November 13, 2026, and compared the final value rates with our [eBay fee table](/fees/ebay) (verified October 16, 2026). The Most Categories and Guitars & Basses rows match. The two eIS pages describe the $2,500 cap differently, as noted in the why-it-matters section. Worked dollars are our arithmetic for one item with $0 buyer shipping and $0 tax, rounded to the cent. Where 1.65% produces a half cent ($0.825 at $50 and $4.125 at $250) we round up, because eBay's page doesn't state its rounding. These are hypothetical illustrations, not measured seller settlements. The registered-address explanation in the why-it-matters section is labeled as our hypothesis. We didn't use forecast data or measure international order volume.",
-          "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"eBay's 1.65% international fee,\" November 13, 2026, with the canonical article URL and a link to /fees/ebay. Attribute fee rules to eBay and check your own Seller Hub invoices before you reprice."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"eBay's 1.65% international fee,\" November 13, 2026, with the canonical article URL and a link to /fees/ebay. Attribute fee rules to eBay and check your own Seller Hub invoices before you reprice."
         ]
       }
     ],

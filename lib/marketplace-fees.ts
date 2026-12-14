@@ -278,8 +278,7 @@ const TIKTOK_CATEGORIES: FeeCategory[] = [
   { slug: "pet-supplies", label: "Pet Supplies", referralPct: 6 },
   {
     slug: "pre-owned", label: "Pre-Owned", referralPct: 5,
-    note: "5% on the first $10,000, then 3% on any portion of the sale over $10,000. Applies to TikTok's Pre-Owned sub-categories: Bags; Collectible Trading Cards; Luggage & Travel; Watches; Footwear; Refurbished Phones & Electronics; Fashion Accessories; Menswear; Womenswear; Collectible Coins and Paper Money; Collectible Figures; and Collectible Comic Books.",
-    tierMode: "marginal", tiers: [{ upTo: 10000, pct: 5 }, { upTo: null, pct: 3 }],
+    note: "TikTok's category table lists every Pre-Owned row at 5%: Pre-Owned+ Bags; Pre-Owned+ Collectible Trading Cards; Pre-Owned+ Luggage & Travel; Pre-Owned+ Watches; Pre-Owned+ Footwear; Pre-Owned+ Refurbished Phones & Electronics; Pre-Owned+ Fashion Accessories; Pre-Owned+ Menswear; Pre-Owned+ Womenswear; Pre-Owned+ Collectible Coins and Paper Money; Pre-Owned+ Collectible Figures; and Pre-Owned+ Collectible Comic Books.",
   },
   { slug: "shoes", label: "Shoes", referralPct: 6 },
   { slug: "sports-outdoor", label: "Sports & Outdoor", referralPct: 6 },

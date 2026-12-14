@@ -531,7 +531,7 @@ export function RepricerDashboard() {
             value={catalogText}
             onChange={(e) => setCatalogText(e.target.value)}
             rows={8}
-            placeholder={"asin,title,category,current_price,lowest_competitor\nB08264XHCZ,iPad 8th Gen 32GB,iPad,129.99,117.50"}
+            placeholder={"asin,title,category,current_price,lowest_competitor\nB0WIDGET01,Widget A,iPad,49.99,44.00"}
             className="font-mono text-xs"
           />
           <div className="flex flex-wrap items-center gap-2">
@@ -590,7 +590,7 @@ export function RepricerDashboard() {
             value={importText}
             onChange={(e) => setImportText(e.target.value)}
             rows={8}
-            placeholder={"asin,landed_cost,outbound_shipping\nB08264XHCZ,65.00,8.00"}
+            placeholder={"asin,landed_cost,outbound_shipping\nB0WIDGET01,40.00,5.00"}
             className="font-mono text-xs"
           />
           <div className="flex items-center gap-2">

@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
     "slug": "tiktok-shop-vs-etsy-fees-2026-20-50-100",
-    "seoTitle": "TikTok Shop vs Etsy Fees 2026: Cost at $20, $50 and $100",
+    "seoTitle": "TikTok Shop vs Etsy Fees: $20, $50, $100",
     "metaDescription": "TikTok Shop takes $6.00 of a plain $100 sale at its published 6%, Etsy $9.95. Creator commission can flip it. Fee pages re-read Nov 25, 2026.",
     "headline": "TikTok Shop vs Etsy fees in 2026: TikTok keeps less of a plain sale at every price we tested, even at the reported 8%. Creator commission is where it turns",
     "dek": "On a plain sale, TikTok Shop's referral fee costs less than Etsy's transaction fee, processing fee and listing fee combined, at $20, $50 and $100, whether your shop pays the published 6% or the 8% that trade reports describe. The comparison changes once creators sell for you, because affiliate commission is a rate you set on top. We re-read both marketplaces' fee pages on November 25, 2026 and worked out where the line sits for a US seller listing the same item on both.",
@@ -127,7 +127,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We re-read TikTok Shop's US Referral Fees by Category table, referral fee updates page and settlement report help page, Etsy's fees and taxes, payment processing and Offsite Ads help pages, and beBOLD Digital's report on the 8% rate on November 25, 2026, and compared the rates with our [TikTok Shop fee table](/fees/tiktok-shop) and [Etsy fee table](/fees/etsy). Every dollar figure and break-even share is our arithmetic on hypothetical orders, rounded to the cent or the nearest point, for a US seller with a US bank account, a 6% TikTok category, no promotional TikTok rate, no seller or platform discounts, no Etsy Ads and domestic buyers. The 15% creator commission is a hypothetical rate. Shipping labels, TikTok fulfillment, Etsy's set-up fee and currency conversion are not in the tables.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+          "AI-assisted research and review."
         ]
       }
     ],
