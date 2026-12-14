@@ -3,6 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { PremiumSiteHeader } from "@/components/premium-site-header"
 import { PremiumSiteFooter } from "@/components/premium-site-footer"
+import { FeeHubLatestAnalysis } from "@/components/fee-hub-latest-analysis"
 import { BriefCta } from "@/components/brief-cta"
 import { BRIEF_CTA_KEYS } from "@/lib/brief-cta"
 import { MARKETPLACES, feeCategoryHref, orderFeeLabel, formatVerifiedDate, getMarketplace } from "@/lib/marketplace-fees"
@@ -35,7 +36,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!marketplace) return { title: "Marketplace not found | MarketplaceBeta" }
 
   const verified = formatVerifiedDate(marketplace.lastVerified)
-  const title = `${marketplace.name} Fees ${new Date().getFullYear()}: Every Category (${verified})`
+  const year = new Date().getFullYear()
+  const withScope = `${marketplace.name} Fees ${year}: Every Category (${verified})`
+  // "Every Category" is dropped only when it pushes the title past 60.
+  // The year and the verified date stay.
+  const title = withScope.length <= 60 ? withScope : `${marketplace.name} Fees ${year} (${verified})`
   const description = `Complete ${marketplace.name} ${marketplace.feeName} table for all ${marketplace.categories.length} categories, plus a margin calculator. Updated ${verified}.`
   const canonical = `${SITE_URL}/fees/${marketplace.slug}`
 
@@ -261,6 +266,8 @@ export default async function MarketplaceFeesPage({ params }: PageProps) {
             ))}
           </div>
         </section>
+
+        <FeeHubLatestAnalysis marketplace={marketplace} />
 
         <FeeRelatedLinks marketplace={marketplace} />
 

@@ -9,14 +9,14 @@ import { BriefSignupLink } from '@/components/brief-signup-link'
 import { JsonLd } from '@/components/json-ld'
 import { AnalysisInline } from '@/components/analysis-inline'
 import { AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisWorkflowLink } from '@/components/related-links'
+import { NewerCoverage } from '@/components/newer-coverage'
 import { HolidayHubBackLink } from '@/components/holiday-hub-link'
 import { isHolidayAnalysis } from '@/lib/holiday-hub'
 import { ANALYSIS_ARTICLES, getAnalysis } from '@/lib/analysis'
 import { FORECASTS } from '@/lib/forecasts'
-import { ORGANIZATION_REF } from '@/lib/site-jsonld'
+import { analysisArticleJsonLd } from '@/lib/content-jsonld'
 import { analysisFaqJsonLd, parseFaqSection } from '@/lib/analysis-faq'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://marketplacebeta.com'
 type Props = { params: Promise<{ slug: string }> }
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
 
@@ -44,16 +44,7 @@ export default async function AnalysisPage({ params }: Props) {
   if (!a) notFound()
   const cta = `/newsletter?source=${a.newsletterSource}#subscribe`
   const forecasts = FORECASTS.filter(f => a.forecastIds.includes(f.id))
-  const url = `${siteUrl}/intelligence/analysis/${slug}`
-  const schema: Record<string, unknown>[] = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: a.headline, description: a.metaDescription, datePublished: a.publishedOn, dateModified: a.updatedOn, keywords: a.tags.join(', '), mainEntityOfPage: url, author: { '@type': 'Organization', name: 'MarketplaceBeta', url: `${siteUrl}/about` }, publisher: ORGANIZATION_REF },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: 'Intelligence', item: `${siteUrl}/intelligence` },
-      { '@type': 'ListItem', position: 3, name: 'Analysis', item: `${siteUrl}/intelligence/analysis` },
-      { '@type': 'ListItem', position: 4, name: a.seoTitle, item: url },
-    ] },
-  ]
+  const schema = analysisArticleJsonLd(a)
   const faqSchema = analysisFaqJsonLd(a)
   if (faqSchema) schema.push(faqSchema)
   return <div className="min-h-screen bg-background">
@@ -66,7 +57,8 @@ export default async function AnalysisPage({ params }: Props) {
         <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight sm:text-5xl">{a.headline}</h1>
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{a.dek}</p>
         <p className="mt-5 text-sm text-muted-foreground">By {a.author} · <time dateTime={a.publishedOn}>{fmtDate(a.publishedOn)}</time>{a.updatedOn !== a.publishedOn && <> · Updated <time dateTime={a.updatedOn}>{fmtDate(a.updatedOn)}</time></>} · {a.readTime} read</p>
-        <p className="mt-3 text-sm text-muted-foreground">{a.reviewMode === 'automated' ? 'AI-assisted research, published after automated evidence checks and AI editorial review. Not individually human-reviewed.' : 'AI-assisted, human-reviewed analysis.'} Every figure links to its source below; worked examples are hypothetical. Use current source documents and your own business data. <Link href="/editorial-policy" className="underline">Our editorial method</Link>.</p>
+        <NewerCoverage article={a} />
+        <p className="mt-3 text-sm text-muted-foreground">{a.reviewMode === 'automated' ? 'AI-assisted research and review.' : 'AI-assisted, human-reviewed analysis.'} <Link href="/editorial-policy" className="underline">Our editorial method</Link>.</p>
       </header>
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="guide-copy rounded-2xl border border-border bg-card p-6 sm:p-10 editorial-elevated">

@@ -24,7 +24,7 @@ describe('news metadata helpers', () => {
   })
   it('strips the publisher suffix from aggregator titles only', () => {
     expect(splitSourceSuffix('How to Sell on Amazon - Shopify', 'Google News - Shopify Sellers')).toEqual({ headline: 'How to Sell on Amazon', publisher: 'Shopify' })
-    expect(splitSourceSuffix('Q4 recap - Marketplace Pulse', 'Marketplace Pulse').headline).toBe('Q4 recap')
+    expect(splitSourceSuffix('Q4 recap - Trade Weekly', 'Trade Weekly').headline).toBe('Q4 recap')
     expect(splitSourceSuffix('Buy-side vs sell-side - a primer', 'Supply Chain Dive').headline).toBe('Buy-side vs sell-side - a primer')
   })
   it('builds a unique fallback description without aggregator feed names', () => {
