@@ -12,7 +12,7 @@ import { feeFaq, feeShortAnswer } from '@/lib/fee-short-answer'
 import { MARKETPLACES, formatVerifiedDate } from '@/lib/marketplace-fees'
 import { FEE_CHANGELOG, feeChangelogId } from '@/lib/fee-changelog'
 import { ANALYSIS_ARTICLES } from '@/lib/analysis'
-import { validIndexNowKey } from '@/lib/indexnow'
+import { INDEXNOW_KEY, validIndexNowKey } from '@/lib/indexnow'
 
 const root = process.cwd()
 const read = (p: string) => readFileSync(join(root, p), 'utf8')
@@ -130,13 +130,25 @@ describe('Organization entity', () => {
     }
   })
   it('is the publisher of every Article and NewsArticle, with dateModified', () => {
-    const files = walk('app').filter(f => /['"]@type['"]:\s*['"](News)?Article['"]/.test(read(f)))
-    expect(files.length).toBeGreaterThanOrEqual(7)
+    const articleType = /['"]@type['"]:\s*['"](News)?Article['"]/
+    const files = walk('app').filter(f => articleType.test(read(f)))
+    // Analysis articles are built in lib/content-jsonld.ts (same Organization @id, with name and logo).
+    const builders = ['lib/content-jsonld.ts'].filter(f => articleType.test(read(f)))
+    expect(files.length + builders.length).toBeGreaterThanOrEqual(7)
     for (const f of files) {
       const src = read(f)
       expect(src, `${f} publisher`).toContain('publisher: ORGANIZATION_REF')
       expect(src, `${f} dateModified`).toContain('dateModified')
       expect(src, `${f} imports`).toContain('ORGANIZATION_REF } from')
+      expect(src, `${f} no brand-icon publisher`).not.toContain('brand-icon.png')
+    }
+    for (const f of builders) {
+      const src = read(f)
+      expect(src, `${f} publisher`).toContain('publisher: contentPublisher()')
+      expect(src, `${f} org id`).toContain('ORGANIZATION_ID')
+      expect(src, `${f} name`).toContain("name: 'MarketplaceBeta'")
+      expect(src, `${f} dates`).toContain('datePublished: article.publishedOn')
+      expect(src, `${f} dates`).toContain('dateModified: article.updatedOn')
       expect(src, `${f} no brand-icon publisher`).not.toContain('brand-icon.png')
     }
   })
@@ -212,15 +224,17 @@ describe('IndexNow key route', () => {
     expect(validIndexNowKey('has space in it')).toBe(false)
     expect(validIndexNowKey(undefined)).toBe(false)
   })
-  it('returns 404 until INDEXNOW_KEY is set, then serves exactly the key', async () => {
+  it('serves the committed key with no env var, and lets INDEXNOW_KEY override', async () => {
     delete process.env.INDEXNOW_KEY
-    expect(indexNowGET().status).toBe(404)
+    const committed = indexNowGET()
+    expect(committed.status).toBe(200)
+    expect(await committed.text()).toBe(INDEXNOW_KEY)
     process.env.INDEXNOW_KEY = 'a1b2c3d4e5f6a7b8'
-    const res = indexNowGET()
-    expect(res.status).toBe(200)
-    expect(await res.text()).toBe('a1b2c3d4e5f6a7b8')
+    const overridden = indexNowGET()
+    expect(overridden.status).toBe(200)
+    expect(await overridden.text()).toBe('a1b2c3d4e5f6a7b8')
   })
-  it('stores no key in the repo', () => {
-    expect(read('app/indexnow-key.txt/route.ts')).toContain('process.env.INDEXNOW_KEY')
+  it('commits the key file the engines fetch', () => {
+    expect(read(`public/${INDEXNOW_KEY}.txt`)).toBe(INDEXNOW_KEY)
   })
 })

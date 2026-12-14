@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ORGANIZATION_REF } from '@/lib/site-jsonld'
+import { documentTitle } from '@/lib/document-title'
 import { OPERATOR_GUIDES, GUIDE_UPDATED, GUIDE_PUBLISHED } from '@/lib/operator-guides'
 import { PremiumSiteHeader } from '@/components/premium-site-header'
 import { PremiumSiteFooter } from '@/components/premium-site-footer'
@@ -27,7 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const guide = OPERATOR_GUIDES.find(g => g.slug === slug)
   if (!guide) return { title: 'Guide not found | MarketplaceBeta' }
-  return { title: `${guide.title} | MarketplaceBeta`, description: guide.description, alternates: { canonical: `/guides/${slug}` }, openGraph: { title: guide.title, description: guide.description, url: `/guides/${slug}`, type: 'article', publishedTime: GUIDE_PUBLISHED, modifiedTime: GUIDE_UPDATED } }
+  const title = documentTitle(guide.seoTitle ?? guide.title)
+  return { title, description: guide.description, alternates: { canonical: `/guides/${slug}` }, openGraph: { title, description: guide.description, url: `/guides/${slug}`, type: 'article', publishedTime: GUIDE_PUBLISHED, modifiedTime: GUIDE_UPDATED } }
 }
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params
@@ -46,7 +48,7 @@ export default async function GuidePage({ params }: Props) {
         <p className="editorial-eyebrow">{guide.category} · Practical guide</p><h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{guide.description}</p>
         <p className="mt-5 text-sm text-muted-foreground">By MarketplaceBeta · Updated <time dateTime={GUIDE_UPDATED}>October 10, 2026</time> · {guide.readTime} read</p>
-        <p className="mt-3 text-sm text-muted-foreground">AI-assisted educational guide. Examples are hypothetical; use current source documents and your own business data. <Link href="/editorial-policy" className="underline">Our editorial method</Link>.</p>
+        <p className="mt-3 text-sm text-muted-foreground">AI-assisted research and review. <Link href="/editorial-policy" className="underline">Our editorial method</Link>.</p>
       </header>
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="guide-copy rounded-2xl border border-border bg-card p-6 sm:p-10 editorial-elevated">

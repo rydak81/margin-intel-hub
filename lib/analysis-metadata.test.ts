@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createElement, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { ANALYSIS_ARTICLES, type AnalysisArticle } from '@/lib/analysis'
 import { buildRssFeed, feedItems } from '@/lib/rss-feed'
+import { jsonLdScriptJson, PUBLISHER_LOGO_PATH } from '@/lib/content-jsonld'
 import { ORGANIZATION_REF, SITE_URL } from '@/lib/site-jsonld'
 
 vi.mock('@/components/premium-site-header', () => ({ PremiumSiteHeader: () => null }))
@@ -28,14 +29,25 @@ function expectArticleGraph(blocks: Record<string, unknown>[], article: Analysis
   expect(articles).toHaveLength(1)
   expect(crumbs).toHaveLength(1)
   const url = `${SITE_URL}/intelligence/analysis/${article.slug}`
+  expect(article.publishedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  expect(article.updatedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  expect(url.startsWith('https://marketplacebeta.com/')).toBe(true)
+  expect(url).not.toContain('://www.')
   expect(articles[0]).toMatchObject({
     headline: article.headline,
     description: article.metaDescription,
     datePublished: article.publishedOn,
     dateModified: article.updatedOn,
+    url,
     mainEntityOfPage: url,
     author: { '@type': 'Organization', name: 'MarketplaceBeta', url: `${SITE_URL}/about` },
-    publisher: ORGANIZATION_REF,
+    publisher: {
+      ...ORGANIZATION_REF,
+      '@type': 'Organization',
+      name: 'MarketplaceBeta',
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}${PUBLISHER_LOGO_PATH}`, width: 192, height: 192 },
+    },
   })
   expect(crumbs[0].itemListElement).toEqual([
     { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
@@ -46,6 +58,15 @@ function expectArticleGraph(blocks: Record<string, unknown>[], article: Analysis
 }
 
 describe('analysis article metadata', () => {
+  it('escapes < in JSON-LD so a value cannot close the script tag', () => {
+    const payload = '</script><script>alert(1)</script>'
+    const json = jsonLdScriptJson({ headline: payload })
+    expect(json).not.toMatch(/</)
+    expect(json).toContain('\\u003c/script>')
+    expect(JSON.parse(json.replace(/\\u003c/g, '<')).headline).toBe(payload)
+    expect(existsSync(`public${PUBLISHER_LOGO_PATH}`)).toBe(true)
+  })
+
   it('emits one Article graph and a Home > Intelligence > Analysis > piece breadcrumb', async () => {
     expect(ANALYSIS_ARTICLES.length).toBeGreaterThan(0)
     for (const article of ANALYSIS_ARTICLES) {

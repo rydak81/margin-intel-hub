@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
     "slug": "ebay-guitar-fees-2026-6-7-percent",
-    "seoTitle": "eBay Guitar Fees 2026: 6.7% vs 13.6% for Other Gear",
+    "seoTitle": "eBay Guitar Fees: 6.7% vs 13.6% for Other Gear",
     "metaDescription": "eBay charges 6.7% on guitars and basses, 13.6% on most other music gear. Worked at $300 to $10,000, with Store rates and Reverb's fees.",
     "headline": "eBay guitar fees in 2026: 6.7% on guitars and basses, 13.6% on the rest of your gear, and where a Store changes the math",
     "dek": "Guitars & Basses is one of eBay's cheapest final value fee categories, at roughly half the Most Categories rate. Other music gear can sit on the 13.6% row, so the category path decides the rate. We re-read eBay's selling fees, Store fees and January 2025 Seller Center update and Reverb's fee pages on November 12, 2026, then worked four sale prices.",
@@ -180,7 +180,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We fetched eBay's US selling fees and Store selling fees help pages, eBay's January 2025 Seller Center final value fee update, and Reverb's two help-center fee articles on November 12, 2026, and compared the eBay rows with our [eBay table](/fees/ebay) (verified October 16, 2026) and the October 16 entries on our [fee change log](/fees/changelog). The Guitars & Basses and Most categories rates and the per-order fee match. Our calculators model non-Store fees only, so the Store figures here come from eBay's Store page, not our tables. Worked dollars are our arithmetic for one item with $0 buyer shipping and $0 tax, rounded to the cent. They are hypothetical illustrations, not measured settlements. The Store break-even divides the Basic Store monthly price by the 4.35-point rate difference above $2,500. We did not use forecast data and did not measure guitar demand or sale prices on either channel.",
-          "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"eBay guitar fees in 2026,\" November 12, 2026, with a link to the canonical article. Re-check your own Seller Hub fee lines before you reprice."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"eBay guitar fees in 2026,\" November 12, 2026, with a link to the canonical article. Re-check your own Seller Hub fee lines before you reprice."
         ]
       }
     ],
