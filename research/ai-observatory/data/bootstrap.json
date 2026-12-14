@@ -991,7 +991,7 @@
       "method_version": "signal-evidence-v1",
       "cutoff": "2026-11-07T03:41:20.331547+00:00",
       "status": "draft",
-      "disclosure": "AI-assisted research by Signal, created for Ryan Dacus. No individual human-review attestation.",
+      "disclosure": "AI-assisted research and review.",
       "limitations": "Purposive nine-document bootstrap; provider statements; no measured adoption, seller outcomes or longitudinal trend."
     }
   ],

@@ -129,7 +129,7 @@ export const article = {
       "title": "How this was made",
       "paragraphs": [
         "We re-read eBay's selling fees page, Store selling fees page, Seller Center fees page, zero insertion fee page, standard envelope help and Seller Center pages, Seller Center trading card page, Authenticity Guarantee help page and eBay's community announcement on the Authenticity Guarantee change, all on November 20, 2026. We also re-read eBay's developer guide to the standard envelope service the same day. Where eBay pages disagree (envelope rates, the envelope price cap, and how the card categories are named), we quote each and follow the stricter or more detailed page. Every dollar figure is our arithmetic on hypothetical one-card domestic orders, rounded to the cent. It assumes a US seller, standard seller performance, fixed-price listings, and no promoted listings, listing upgrades or Top Rated discount. Break-even counts assume card sales of $2,500 or less per item and count the Store fee only, not other Store tools.",
-        "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed."
+        "AI-assisted research and review."
       ]
     }
   ],

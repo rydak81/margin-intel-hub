@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
     "slug": "walmart-wfs-long-term-storage-fees-2026",
-    "seoTitle": "Walmart WFS Long-Term Storage Fees 2026: $2.25 to $7.50",
+    "seoTitle": "Walmart WFS Long-Term Storage: $2.25–$7.50",
     "metaDescription": "Since June 30, 2026, WFS charges $2.25/cu ft a month after 365 days and $7.50 after 450. Holiday 2025 leftovers are crossing now. The math.",
     "headline": "Walmart WFS long-term storage: last holiday's leftover stock is turning a year old, and the real cliff is day 451",
     "dek": "Since June 30, 2026, Walmart Fulfillment Services charges $2.25 per cubic foot per month for units stored 366 to 450 days and $7.50 after 450 days. Units Walmart received for holiday 2025 are crossing day 366 now. We read Walmart's WFS fees guide, its aged-inventory guide and its pricing page on November 10, 2026, worked one hypothetical SKU through the calendar, and set out when removing stock beats paying to store it.",
@@ -134,7 +134,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "On November 10, 2026 we read Walmart's Marketplace Learn WFS fees guide and its \"Move aged inventory\" guide (both showing last updated May 27, 2026) and Walmart's public Marketplace pricing page. Rates, the 366th-day rule, the Inventory health report column names, and the disposal and removal fees come from those pages. The 12 × 10 × 8 inch, 2 lb SKU, the 40-unit count and the received dates are hypothetical. Per-unit and per-40-unit dollars are our arithmetic from Walmart's published rates, rounded to the cent. The replacing reading of the long-term tiers is our modeling assumption, because Walmart does not say how the tiers combine. The removal estimate reads Walmart's \"$0.40 per lb shipping cost\" as per pound of unit weight. None of these are measured seller statements.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"Walmart WFS long-term storage: last holiday's leftover stock is turning a year old, and the real cliff is day 451,\" November 10, 2026, with the canonical article URL. Attribute fee rules to Walmart and check your own Storage report before you act."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"Walmart WFS long-term storage: last holiday's leftover stock is turning a year old, and the real cliff is day 451,\" November 10, 2026, with the canonical article URL. Attribute fee rules to Walmart and check your own Storage report before you act."
         ]
       }
     ],
