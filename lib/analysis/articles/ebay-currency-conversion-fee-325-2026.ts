@@ -118,7 +118,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We re-read eBay's US selling fees help page and its Seller Center eBay International Shipping page on December 4, 2026, and compared the fee page with copies archived by the Internet Archive on October 5 and October 21, 2026 to confirm the prior 3% rate and the October 14 date. We read Value Added Resource's report on how the change was announced. The euro table uses a hypothetical exchange rate and our own arithmetic, rounded to the cent.",
-          "Published through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. Suggested citation: MarketplaceBeta Intelligence, \"eBay's currency conversion charge is 3.25% for US sellers,\" December 4, 2026."
+          "AI-assisted research and review. Suggested citation: MarketplaceBeta Intelligence, \"eBay's currency conversion charge is 3.25% for US sellers,\" December 4, 2026."
         ]
       }
     ],
