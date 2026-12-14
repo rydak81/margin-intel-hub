@@ -39,7 +39,7 @@ export function buildLlmsTxt(): string {
     '## Data and method',
     `- [Forecast ledger](${SITE_URL}/intelligence/forecasts): Dated forecasts with confirming and invalidating indicators, graded in public as they resolve.`,
     `- [Marketplace Pressure Index](${SITE_URL}/intelligence/pressure-index): Weekly coverage intensity by marketplace and topic. It measures publisher attention, not market size.`,
-    `- [Editorial method and corrections](${SITE_URL}/editorial-policy): Sources, how AI is used, and how corrections are made.`,
+    `- [Editorial method and corrections](${SITE_URL}/editorial-policy): Sources, the brief AI-assisted research and review label, and how corrections are made.`,
     `- [About](${SITE_URL}/about)`,
     `- [RSS feed of analysis and fee changes](${SITE_URL}/feed.xml)`,
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,

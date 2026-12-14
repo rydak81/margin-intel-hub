@@ -252,7 +252,7 @@ export function SourcingView() {
                 id="manual-product"
                 value={manualTitle}
                 onChange={(e) => setManualTitle(e.target.value)}
-                placeholder="e.g. iPad 9th Gen 64GB"
+                placeholder="e.g. Widget A"
               />
             </div>
             <div className="space-y-1.5">
@@ -272,7 +272,7 @@ export function SourcingView() {
           </div>
         )}
 
-        <p className="mt-3 text-sm text-muted-foreground">Use a price for the same product condition and fulfillment method. Keepa charts show New-condition offers; the example catalog is Renewed. Fee rates are editable assumptions, not verified quotes.</p>
+        <p className="mt-3 text-sm text-muted-foreground">Use a price for the same product condition and fulfillment method. Keepa charts show New-condition offers. The sample catalog is synthetic placeholder data. Fee rates are editable assumptions, not verified quotes.</p>
         {/* Picked product summary */}
         {picked && (
           <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 rounded-xl border p-3 text-sm">

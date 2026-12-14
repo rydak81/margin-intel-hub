@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
   "slug": "amazon-holiday-peak-fees-2026-fba-surcharge",
-  "seoTitle": "Amazon Peak Fees: Audit Three Different Cost Clocks",
+  "seoTitle": "Amazon Peak Fees: Audit Three Cost Clocks",
   "metaDescription": "Audit Amazon holiday fulfillment, fuel surcharge and storage separately. A reusable worksheet prevents double counting and January budgeting errors.",
   "headline": "Amazon holiday fees run on different clocks. Your audit should too.",
   "dek": "Peak fulfillment, fuel surcharges and monthly storage need separate dates and bases. A reusable operator worksheet helps expose double counting before it reaches a promotion budget.",
@@ -109,7 +109,7 @@ export const article = {
       "paragraphs": [
         "We reviewed the existing fee draft, the site’s October 21 fee tool and Amazon primary pages on November 6, 2026. The archive’s complete November 5 UTC publication cohort was read for topic selection; no directional headline comparison or adoption claim is made. The scope is a purposive documentation review and an original operator workflow, with no merchant cohort or transaction denominator.",
         "Known missing inputs include account-specific program eligibility, package classification, occupied volume, discounts and actual charged fees. Some Seller Central pages were available only through indexed primary text; that limitation remains in the source map. Retrieval dates are not announcement or observation dates. The template is not an executable fee calculator.",
-        "Prepared and reviewed through an automated research and editorial process; no individual human review is claimed. Suggested citation: MarketplaceBeta Research, this article’s title, November 6, 2026, canonical article URL and dated worksheet. Reuse the workflow with attribution, retain the scope and dates, and attribute fee rules to Amazon. Third-party source rights remain with their owners."
+        "AI-assisted research and review. Suggested citation: MarketplaceBeta Research, this article’s title, November 6, 2026, canonical article URL and dated worksheet. Reuse the workflow with attribution, retain the scope and dates, and attribute fee rules to Amazon. Third-party source rights remain with their owners."
       ]
     }
   ],

@@ -2,7 +2,7 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article = {
     "slug": "etsy-ddp-us-orders-2026-duty-paid-pricing",
-    "seoTitle": "Etsy DDP Rule for US Orders: Who Pays and How to Price",
+    "seoTitle": "Etsy DDP US Orders: Who Pays, How to Price",
     "metaDescription": "Since July 9, 2026, Etsy sellers outside the US must ship US orders duty paid. Who it hits, what a duty costs after Etsy fees, and how to price it.",
     "headline": "Etsy's duty-paid rule for US orders: price the duty in, then price in Etsy's cut of the duty",
     "dek": "Since July 9, 2026, Etsy expects sellers outside the US to ship US orders Delivered Duty Paid, with duties and import fees built into the checkout price. A parcel that arrives with a bill for the buyer loses Etsy Purchase Protection, and Etsy can refund the buyer and deduct the charge from the seller. Here is who the rule hits, why adding the duty to your price leaves you short, and the US price that actually covers it.",
@@ -140,7 +140,7 @@ export const article = {
         "title": "How this was made",
         "paragraphs": [
           "We read Etsy's July announcement, its Shipping Policy, its buyer help page on customs and its payment processing table on November 11, 2026, and compared the fee rates with our [Etsy fee table](/fees/etsy) (verified October 16, 2026; see the [fee change log](/fees/changelog)). Tariff rates come from USTR's July 2026 release and the court status from the Court of International Trade docket and EcoVadis. Every dollar figure in the table is our arithmetic on hypothetical orders, labeled as such, and assumes the duty is charged on the item price with no carrier DDP fee. Your carrier's quote replaces those assumptions.",
-          "Prepared through an automated research and editorial process with evidence checks. No individual human review of this revision is claimed. This is not customs or legal advice. Confirm tariff classifications and the importer of record with your carrier or a licensed customs broker."
+          "AI-assisted research and review. This is not customs or legal advice. Confirm tariff classifications and the importer of record with your carrier or a licensed customs broker."
         ]
       }
     ],

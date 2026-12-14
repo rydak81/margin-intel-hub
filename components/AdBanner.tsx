@@ -31,48 +31,23 @@ function hexToRgba(hex: string, alpha: number): string {
 }
 
 function getModuleBackground(sponsor: SponsorConfig): string {
-  if (sponsor.id === 'threecolts') {
-    return 'radial-gradient(circle at top left, rgba(87,169,247,0.26), transparent 28%), radial-gradient(circle at top right, rgba(189,82,249,0.18), transparent 24%), radial-gradient(circle at bottom right, rgba(255,248,69,0.12), transparent 22%), linear-gradient(135deg, rgba(2,6,23,0.98), rgba(15,23,42,0.97))'
-  }
-
   return `radial-gradient(circle at top left, ${hexToRgba(sponsor.backgroundColor, 0.34)}, transparent 30%), linear-gradient(135deg, rgba(2,6,23,0.98), ${hexToRgba(sponsor.backgroundColor, 0.88)} 56%, rgba(15,23,42,0.98))`
 }
 
-function getLogoFrameClasses(sponsor: SponsorConfig, variant: SponsorZone): string {
-  const isWideWordmark = sponsor.id === 'threecolts' || sponsor.id === 'marketplacepulse'
-
-  if (sponsor.id === 'threecolts') {
-    if (variant === 'top-banner') {
-      return 'h-12 w-36 rounded-full border-white/15 bg-white px-4 shadow-sm'
-    }
-
-    if (variant === 'inline') {
-      return 'h-11 w-32 rounded-full border-white/15 bg-white px-4'
-    }
-
-    return 'h-11 w-32 rounded-full border-white/15 bg-white px-4'
-  }
-
+function getLogoFrameClasses(_sponsor: SponsorConfig, variant: SponsorZone): string {
   if (variant === 'top-banner') {
-    return isWideWordmark
-      ? 'h-11 w-32 rounded-full border-white/15 bg-white px-3 shadow-sm'
-      : 'h-11 w-11 rounded-xl border-white/15 bg-white shadow-sm'
+    return 'h-11 w-11 rounded-xl border-white/15 bg-white shadow-sm'
   }
 
   if (variant === 'inline') {
-    return isWideWordmark
-      ? 'h-10 w-28 rounded-full border-white/15 bg-white px-3'
-      : 'h-10 w-10 border-white/15 bg-white'
+    return 'h-10 w-10 border-white/15 bg-white'
   }
 
-  return isWideWordmark
-    ? 'h-10 w-28 rounded-full border-white/15 bg-white px-3'
-    : 'h-10 w-10 border-white/15 bg-white'
+  return 'h-10 w-10 border-white/15 bg-white'
 }
 
-function getLogoImageClasses(sponsor: SponsorConfig): string {
-  if (sponsor.id === 'threecolts') return 'p-2.5'
-  return sponsor.id === 'marketplacepulse' ? 'p-3' : 'p-2'
+function getLogoImageClasses(_sponsor: SponsorConfig): string {
+  return 'p-2'
 }
 
 function SponsorImage({
@@ -173,19 +148,6 @@ function SponsorVisualScene({
   variant: SponsorZone
 }) {
   const supportingHighlight = sponsor.highlights[1] || sponsor.highlights[0]
-  const isThreecolts = sponsor.id === 'threecolts'
-  const isMarketplacePulse = sponsor.id === 'marketplacepulse'
-  const isMarginPro = sponsor.id === 'marginpro'
-  const isCedCommerce = sponsor.id === 'cedcommerce'
-  const isTopBanner = variant === 'top-banner'
-  const textPanelWidthClass = isTopBanner ? 'w-full max-w-[380px]' : 'w-full max-w-[320px]'
-  const headlineSizeClass = isTopBanner
-    ? 'text-[clamp(1.85rem,3.2vw,3.35rem)]'
-    : 'text-[clamp(1.8rem,2.6vw,3rem)]'
-  const bodyWidthClass = isTopBanner ? 'max-w-[320px]' : 'max-w-[300px]'
-  const actionsWidthClass = isTopBanner ? 'w-full max-w-[360px]' : 'w-full max-w-[320px]'
-  const actionJustifyClass = isTopBanner ? 'justify-center' : 'justify-between'
-  const actionHighlightWidthClass = isTopBanner ? 'max-w-[170px]' : 'max-w-[190px]'
 
   return (
     <div className="absolute inset-0 z-[1] overflow-hidden">
@@ -193,7 +155,7 @@ function SponsorVisualScene({
       <div className="absolute -right-10 top-8 h-36 w-36 rounded-full bg-cyan-400/12 blur-3xl" />
       <div className="absolute -left-6 bottom-10 h-28 w-28 rounded-full bg-violet-400/10 blur-3xl" />
 
-      {sponsor.bannerImageUrl && !isThreecolts && !isMarketplacePulse && !isMarginPro && !isCedCommerce && (
+      {sponsor.bannerImageUrl && (
         <div className="absolute inset-x-4 top-4 bottom-4">
           <div className="absolute inset-0 rounded-[28px] border border-white/8 bg-white/[0.03]" />
           <SponsorImage
@@ -206,244 +168,14 @@ function SponsorVisualScene({
         </div>
       )}
 
-      {isThreecolts && (
-        <div className="absolute inset-x-5 top-5 bottom-5">
-          <div className="absolute inset-0 rounded-[30px] border border-white/8 bg-[linear-gradient(145deg,rgba(15,23,42,0.3),rgba(2,6,23,0.08))]" />
-          <div className="absolute -left-14 top-8 h-40 w-40 rounded-full bg-cyan-400/20 blur-3xl" />
-          <div className="absolute right-0 top-20 h-44 w-44 rounded-full bg-fuchsia-500/18 blur-3xl" />
-          <div className="absolute bottom-0 left-10 h-36 w-36 rounded-full bg-violet-500/12 blur-3xl" />
-          <div className="absolute left-0 top-0 h-full w-full bg-[radial-gradient(circle_at_left_center,rgba(34,211,238,0.14),transparent_26%),radial-gradient(circle_at_right_center,rgba(217,70,239,0.14),transparent_28%)]" />
+      <div className="absolute right-5 top-5 max-w-[220px] rounded-full border border-white/12 bg-slate-950/55 px-4 py-2 text-xs font-medium text-white/88 shadow-[0_18px_40px_-32px_rgba(0,0,0,0.95)] backdrop-blur-md">
+        {supportingHighlight}
+      </div>
 
-          <div className={`relative flex h-full flex-col ${isTopBanner ? 'px-8 py-6 text-center' : 'px-6 py-6 text-center'}`}>
-            <div className="flex justify-center">
-              <div className="inline-flex rounded-full border border-white/12 bg-white/6 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur">
-                Strategic Partner
-              </div>
-            </div>
-
-            <div className={`flex flex-1 flex-col items-center justify-center ${textPanelWidthClass} mx-auto ${isTopBanner ? 'gap-4' : 'gap-3'}`}>
-              <div className={`${textPanelWidthClass} space-y-1`}>
-                <p className={`${headlineSizeClass} font-extrabold leading-[0.94] tracking-[-0.055em]`}>
-                  <span className="block whitespace-nowrap bg-[linear-gradient(135deg,#56d4ff_5%,#9da8ff_48%,#f15df5_100%)] bg-clip-text text-transparent">
-                    Keep more.
-                  </span>
-                </p>
-                <p className={`${headlineSizeClass} font-extrabold leading-[0.94] tracking-[-0.055em]`}>
-                  <span className="block whitespace-nowrap bg-[linear-gradient(135deg,#78c8ff_0%,#b287ff_52%,#f155ff_100%)] bg-clip-text text-transparent">
-                    Sell more.
-                  </span>
-                </p>
-                <p className={`${headlineSizeClass} font-extrabold leading-[0.94] tracking-[-0.055em]`}>
-                  <span className="block whitespace-nowrap bg-[linear-gradient(135deg,#8bb8ff_0%,#c97bff_44%,#ff6bd7_100%)] bg-clip-text text-transparent">
-                    Scale faster.
-                  </span>
-                </p>
-              </div>
-              <p className={`${bodyWidthClass} text-sm font-medium leading-6 text-white/80`}>
-                The operational infrastructure to simplify your commerce stack.
-              </p>
-              {isTopBanner && (
-                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-                  <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/6 px-3 py-1.5 backdrop-blur">
-                    <SponsorLogo
-                      name="Seller 365"
-                      sizes="28px"
-                      className="h-7 w-7 rounded-full border-white/10 bg-[linear-gradient(135deg,rgba(255,255,255,0.18),rgba(255,255,255,0.08))]"
-                      fallbackClassName="text-[9px] tracking-[0.14em] text-white"
-                    />
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/82">Seller 365</span>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/6 px-3 py-1.5 backdrop-blur">
-                    <SponsorLogo
-                      name="MarginPro"
-                      logoUrl="/sponsors/marginpro-logo.svg"
-                      sizes="28px"
-                      className="h-7 w-7 rounded-full border-white/10 bg-white"
-                      imageClassName="p-1.5"
-                      fallbackClassName="text-[9px]"
-                    />
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/82">MarginPro</span>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/6 px-3 py-1.5 backdrop-blur">
-                    <SponsorLogo
-                      name="CedCommerce"
-                      logoUrl="/sponsors/cedcommerce-logo.svg"
-                      sizes="28px"
-                      className="h-7 w-7 rounded-full border-white/10 bg-white"
-                      imageClassName="p-1.5"
-                      fallbackClassName="text-[9px]"
-                    />
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/82">CedCommerce</span>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <div className="flex justify-center pt-6">
-              <div className={`flex ${actionsWidthClass} items-center ${actionJustifyClass} gap-3`}>
-                <div className="inline-flex items-center rounded-full border border-white/10 bg-white px-4 py-2 text-sm font-semibold text-slate-950 shadow-[0_18px_40px_-24px_rgba(255,255,255,0.75)]">
-                  Explore Threecolts
-                </div>
-                <div className={`${actionHighlightWidthClass} rounded-2xl border border-white/10 bg-slate-950/62 px-4 py-3 text-xs font-medium leading-5 text-white/84 backdrop-blur-md`}>
-                  {supportingHighlight}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {isMarginPro && (
-        <div className="absolute inset-x-5 top-5 bottom-5">
-          <div className="absolute inset-0 rounded-[30px] border border-white/8 bg-[linear-gradient(145deg,rgba(20,184,166,0.1),rgba(2,6,23,0.08))]" />
-          <div className="absolute -right-8 top-8 h-32 w-32 rounded-full bg-teal-300/18 blur-3xl" />
-          <div className="absolute -left-10 bottom-6 h-28 w-28 rounded-full bg-sky-400/10 blur-3xl" />
-
-          <div className={`relative flex h-full flex-col justify-between ${isTopBanner ? 'px-8 py-7' : 'px-6 py-6'}`}>
-            <div className="space-y-4">
-              <div className="inline-flex rounded-full border border-white/12 bg-white/6 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur">
-                Recommended Tool
-              </div>
-              <div className="space-y-1">
-                <p className="text-[clamp(1.6rem,2.7vw,2.8rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-white">
-                  Know your
-                </p>
-                <p className="text-[clamp(1.6rem,2.7vw,2.8rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-teal-300">
-                  true margins.
-                </p>
-                <p className="text-[clamp(1.6rem,2.7vw,2.8rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-white/88">
-                  Recover profit.
-                </p>
-              </div>
-              <p className="max-w-[300px] text-sm font-medium leading-6 text-white/80">
-                Track fees, reimbursements, ad spend, and profit leaks with a cleaner Amazon margin command center.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex flex-wrap gap-2">
-                {['Fees', 'Reimbursements', 'Profit'].map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-full border border-white/10 bg-white/6 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/82"
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-              <div className="max-w-[280px] rounded-2xl border border-white/10 bg-slate-950/62 px-4 py-3 text-xs font-medium leading-5 text-white/84 backdrop-blur-md">
-                {supportingHighlight}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {isCedCommerce && (
-        <div className="absolute inset-x-5 top-5 bottom-5">
-          <div className="absolute inset-0 rounded-[30px] border border-white/8 bg-[linear-gradient(145deg,rgba(99,102,241,0.14),rgba(2,6,23,0.08))]" />
-          <div className="absolute -right-10 top-8 h-34 w-34 rounded-full bg-indigo-400/16 blur-3xl" />
-          <div className="absolute left-4 bottom-2 h-28 w-28 rounded-full bg-violet-500/12 blur-3xl" />
-
-          <div className={`relative flex h-full flex-col justify-between ${isTopBanner ? 'px-8 py-7' : 'px-6 py-6'}`}>
-            <div className="space-y-4">
-              <div className="inline-flex rounded-full border border-white/12 bg-white/6 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur">
-                Integration Partner
-              </div>
-              <div className="space-y-1">
-                <p className="text-[clamp(1.5rem,2.5vw,2.65rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-white">
-                  Connect more
-                </p>
-                <p className="text-[clamp(1.5rem,2.5vw,2.65rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-indigo-300">
-                  channels.
-                </p>
-                <p className="text-[clamp(1.5rem,2.5vw,2.65rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-white/88">
-                  Scale cleanly.
-                </p>
-              </div>
-              <p className="max-w-[300px] text-sm font-medium leading-6 text-white/80">
-                Multi-channel operations support for catalog, orders, and inventory across fast-growing marketplace stacks.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex flex-wrap gap-2">
-                {['Amazon', 'Walmart', 'TikTok Shop'].map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-full border border-white/10 bg-white/6 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/82"
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-              <div className="max-w-[280px] rounded-2xl border border-white/10 bg-slate-950/62 px-4 py-3 text-xs font-medium leading-5 text-white/84 backdrop-blur-md">
-                {supportingHighlight}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {isMarketplacePulse && (
-        <div className="absolute inset-x-5 top-5 bottom-5">
-          <div className="absolute inset-0 rounded-[30px] border border-white/8 bg-[linear-gradient(145deg,rgba(15,23,42,0.22),rgba(2,6,23,0.06))]" />
-          <div className="absolute -right-10 top-6 h-36 w-36 rounded-full bg-sky-400/16 blur-3xl" />
-          <div className="absolute -left-10 bottom-4 h-32 w-32 rounded-full bg-slate-100/8 blur-3xl" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_left_top,rgba(56,189,248,0.14),transparent_24%),radial-gradient(circle_at_right_bottom,rgba(148,163,184,0.14),transparent_22%)]" />
-
-          <div className={`relative flex h-full flex-col justify-between ${isTopBanner ? 'px-8 py-7' : 'px-6 py-6'}`}>
-            <div className="space-y-4">
-              <div className="inline-flex rounded-full border border-white/12 bg-white/6 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 backdrop-blur">
-                Research Partner
-              </div>
-              <div className="space-y-1">
-                <p className="text-[clamp(1.65rem,2.8vw,2.9rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-white">
-                  Everyone has
-                </p>
-                <p className="text-[clamp(1.65rem,2.8vw,2.9rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-sky-300">
-                  an opinion.
-                </p>
-                <p className="text-[clamp(1.65rem,2.8vw,2.9rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-white">
-                  We have data.
-                </p>
-              </div>
-              <p className="max-w-[300px] text-sm font-medium leading-6 text-white/80">
-                Research, benchmark data, and analysis that helps marketplace teams frame smarter decisions.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex flex-wrap gap-2">
-                {['Data', 'Research', 'Analysis'].map((item) => (
-                  <div
-                    key={item}
-                    className="rounded-full border border-white/10 bg-white/6 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/82"
-                  >
-                    {item}
-                  </div>
-                ))}
-              </div>
-              <div className="max-w-[280px] rounded-2xl border border-white/10 bg-slate-950/62 px-4 py-3 text-xs font-medium leading-5 text-white/84 backdrop-blur-md">
-                {supportingHighlight}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {!isThreecolts && !isMarketplacePulse && !isMarginPro && !isCedCommerce && (
-        <div className="absolute right-5 top-5 max-w-[220px] rounded-full border border-white/12 bg-slate-950/55 px-4 py-2 text-xs font-medium text-white/88 shadow-[0_18px_40px_-32px_rgba(0,0,0,0.95)] backdrop-blur-md">
-          {supportingHighlight}
-        </div>
-      )}
-
-      {!isThreecolts && !isMarketplacePulse && !isMarginPro && !isCedCommerce && (
-        <div className="absolute bottom-5 left-5 right-5 max-w-[340px] rounded-3xl border border-white/10 bg-slate-950/68 p-4 text-white shadow-[0_18px_40px_-28px_rgba(0,0,0,0.95)] backdrop-blur-md">
-          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65">Operator Use Case</p>
-          <p className="text-sm leading-6 text-white/90">{sponsor.useCase}</p>
-        </div>
-      )}
+      <div className="absolute bottom-5 left-5 right-5 max-w-[340px] rounded-3xl border border-white/10 bg-slate-950/68 p-4 text-white shadow-[0_18px_40px_-28px_rgba(0,0,0,0.95)] backdrop-blur-md">
+        <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/65">Operator Use Case</p>
+        <p className="text-sm leading-6 text-white/90">{sponsor.useCase}</p>
+      </div>
     </div>
   )
 }
@@ -472,11 +204,6 @@ function DismissButton({
 
 export function AdBanner({ sponsor, variant, dismissible = false }: AdBannerProps) {
   const [dismissed, setDismissed] = useState(false)
-  const isCustomMiniVisual =
-    sponsor.id === 'threecolts' ||
-    sponsor.id === 'marketplacepulse' ||
-    sponsor.id === 'marginpro' ||
-    sponsor.id === 'cedcommerce'
 
   if (dismissed) return null
 
@@ -608,66 +335,9 @@ export function AdBanner({ sponsor, variant, dismissible = false }: AdBannerProp
               <p className="text-xs text-white/65">{sponsor.partnerType}</p>
             </div>
           </div>
-          {(sponsor.bannerImageUrl || isCustomMiniVisual) && (
+          {sponsor.bannerImageUrl && (
             <div className="relative h-32 overflow-hidden rounded-xl border border-white/10 bg-slate-100/5">
-              {sponsor.id === 'marketplacepulse' ? (
-                <div className="absolute inset-0 overflow-hidden rounded-xl bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.18),transparent_28%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.95))] p-4">
-                  <div className="absolute -right-8 top-2 h-24 w-24 rounded-full bg-sky-400/12 blur-3xl" />
-                  <div className="relative flex h-full flex-col justify-between">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">Research Partner</p>
-                      <p className="mt-2 text-lg font-black leading-5 text-white">We have data.</p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-white/6 p-3 text-xs font-medium leading-5 text-white/82">
-                      {sponsor.highlights[0]}
-                    </div>
-                  </div>
-                </div>
-              ) : sponsor.id === 'threecolts' ? (
-                <div className="absolute inset-0 overflow-hidden rounded-xl bg-[radial-gradient(circle_at_top_left,rgba(87,169,247,0.2),transparent_26%),radial-gradient(circle_at_bottom_right,rgba(189,82,249,0.16),transparent_22%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.96))] p-4">
-                  <div className="absolute -right-8 top-2 h-24 w-24 rounded-full bg-fuchsia-400/12 blur-3xl" />
-                  <div className="relative flex h-full flex-col justify-between">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">Strategic Partner</p>
-                      <p className="mt-2 text-lg font-black leading-5 text-white">Keep more.</p>
-                      <p className="text-lg font-black leading-5 text-sky-300">Sell more.</p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-white/6 p-3 text-xs font-medium leading-5 text-white/82">
-                      {sponsor.highlights[0]}
-                    </div>
-                  </div>
-                </div>
-              ) : sponsor.id === 'marginpro' ? (
-                <div className="absolute inset-0 overflow-hidden rounded-xl bg-[radial-gradient(circle_at_top_left,rgba(45,212,191,0.18),transparent_28%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.95))] p-4">
-                  <div className="absolute -right-8 top-2 h-24 w-24 rounded-full bg-teal-300/12 blur-3xl" />
-                  <div className="relative flex h-full flex-col justify-between">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">Recommended Tool</p>
-                      <p className="mt-2 text-lg font-black leading-5 text-white">True margins.</p>
-                      <p className="text-lg font-black leading-5 text-teal-300">Recover profit.</p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-white/6 p-3 text-xs font-medium leading-5 text-white/82">
-                      {sponsor.highlights[1] || sponsor.highlights[0]}
-                    </div>
-                  </div>
-                </div>
-              ) : sponsor.id === 'cedcommerce' ? (
-                <div className="absolute inset-0 overflow-hidden rounded-xl bg-[radial-gradient(circle_at_top_left,rgba(129,140,248,0.18),transparent_28%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.95))] p-4">
-                  <div className="absolute -right-8 top-2 h-24 w-24 rounded-full bg-indigo-300/12 blur-3xl" />
-                  <div className="relative flex h-full flex-col justify-between">
-                    <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">Integration Partner</p>
-                      <p className="mt-2 text-lg font-black leading-5 text-white">Connect more.</p>
-                      <p className="text-lg font-black leading-5 text-indigo-300">Scale cleanly.</p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-white/6 p-3 text-xs font-medium leading-5 text-white/82">
-                      {sponsor.highlights[0]}
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <SponsorImage sponsor={sponsor} variant={variant} className="absolute inset-0" />
-              )}
+              <SponsorImage sponsor={sponsor} variant={variant} className="absolute inset-0" />
             </div>
           )}
           <div className="space-y-2">
