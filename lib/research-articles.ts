@@ -39,6 +39,8 @@ import { article as a22 } from '@/lib/analysis/articles/model-alias-catalog-cach
 
 import { article as a23 } from '@/lib/analysis/articles/ai-product-gallery-release-yield'
 
+import { article as a24 } from '@/lib/analysis/articles/catalog-ai-review-queue-cutoff'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -65,4 +67,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a21,
   a22,
   a23,
+  a24,
 ]
