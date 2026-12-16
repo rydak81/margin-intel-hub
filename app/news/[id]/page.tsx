@@ -36,7 +36,7 @@ import { getArticleById, getRelatedArticles } from "@/lib/article-store"
 import { getSourceIntelligence } from "@/lib/source-intelligence"
 import { LinkedInPostGenerator } from "@/components/linkedin-post-generator"
 import { latestAnalysis } from "@/lib/analysis"
-import { newsArticleJsonLd } from "@/lib/news-article-seo"
+import { displayPlatformsForNews, newsArticleJsonLd } from "@/lib/news-article-seo"
 import { NewsArticleFollowOn } from "@/components/news-article-follow-on"
 
 function formatDate(dateString: string): string {
@@ -95,7 +95,15 @@ export default async function ArticlePage({
   }
 
   const relatedArticles = await getRelatedArticles(id, article.category, 4)
-  const articleImage = resolveArticleImage(article)
+  // Visible tags follow the article text. Stored platform values stay as they are.
+  const displayPlatforms = displayPlatformsForNews({
+    title: article.title,
+    summary: article.summary,
+    aiSummary: article.aiSummary,
+    fullContent: article.fullContent,
+    platforms: article.platforms,
+  })
+  const articleImage = resolveArticleImage({ ...article, platforms: displayPlatforms })
   const contentText = cleanArticleContent(article.fullContent || article.summary || article.aiSummary || "", article.title)
   const contentBlocks = paragraphizeArticleContent(article.fullContent || article.summary || article.aiSummary, article.title)
   const readTime = getReadTime(contentText)
@@ -175,7 +183,7 @@ export default async function ArticlePage({
                 {article.sourceName}
               </span>
               <span>{formatTimeAgo(article.publishedAt)}</span>
-              {article.platforms?.slice(0, 3).map((platform) => (
+              {displayPlatforms.map((platform) => (
                 <Badge key={platform} variant="outline" className="capitalize">
                   {platform.replace(/_/g, " ")}
                 </Badge>
@@ -188,7 +196,7 @@ export default async function ArticlePage({
                 alt={article.title}
                 title={article.title}
                 category={article.category}
-                platforms={article.platforms || []}
+                platforms={displayPlatforms}
                 className="absolute inset-0 h-full w-full object-cover"
                 eager
               />
@@ -397,12 +405,12 @@ export default async function ArticlePage({
                   bottomLine: article.bottomLine,
                   keyStat: article.keyStat,
                   category: article.category,
-                  platforms: article.platforms,
+                  platforms: displayPlatforms,
                 }}
               />
             </div>
 
-            <NewsArticleFollowOn platforms={article.platforms} />
+            <NewsArticleFollowOn platforms={displayPlatforms} />
           </article>
 
           <aside className="space-y-6">

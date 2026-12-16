@@ -164,6 +164,100 @@ export function newsMarketplaceSlugs(platforms: readonly string[] | null | undef
   return slugs
 }
 
+export type NewsDisplayPlatformInput = {
+  title?: string | null
+  summary?: string | null
+  aiSummary?: string | null
+  fullContent?: string | null
+  /** Stored `articles.platforms`. Read only. Never written back. */
+  platforms?: readonly string[] | null
+}
+
+/**
+ * Marketplaces the article itself names, in first-mention order.
+ *
+ * RSS ingest stores the feed's platform list (`source.platform`), and the
+ * article page used to render that list. These detectors replace it for
+ * display. A stored value is kept only when it is a neutral label (`general`,
+ * `multi_platform`) and the text names no marketplace.
+ */
+const TEXT_MARKETPLACES: ReadonlyArray<{ id: string; pattern: RegExp }> = [
+  { id: 'amazon', pattern: /\b(?:amazon|seller central|fba|fbm|asin)\b/i },
+  { id: 'walmart', pattern: /\b(?:walmart|wfs)\b/i },
+  { id: 'tiktok', pattern: /\btiktok\s*shop\b|\btiktok\s+sellers?\b|\btiktokshop\b/i },
+  { id: 'shopify', pattern: /\bshopify\b/i },
+  { id: 'ebay', pattern: /\bebay\b/i },
+  { id: 'etsy', pattern: /\betsy\b/i },
+  { id: 'temu', pattern: /\btemu\b/i },
+  { id: 'shein', pattern: /\bshein\b/i },
+  { id: 'alibaba', pattern: /\balibaba\b/i },
+  { id: 'aliexpress', pattern: /\baliexpress\b/i },
+]
+
+/** "Target Plus" counts. "target audience" and "Target the buyer" do not. */
+const TARGET_PATTERN = /\btarget\s*\+|\btarget\s+plus\b|\btarget\s+marketplace\b|\btarget\s+circle\b|\btarget\.com\b|(?<![A-Za-z])Target\b(?!\s+(?:audience|audiences|market|markets|date|dates|price|prices|demographic|demographics|segment|segments|group|groups|customer|customers|shopper|shoppers|the|a|an|this|that)\b)/
+
+function firstMatchIndex(text: string, pattern: RegExp): number {
+  const match = new RegExp(pattern.source, pattern.flags).exec(text)
+  return match ? match.index : -1
+}
+
+function articleSearchText(article: NewsDisplayPlatformInput): string {
+  return [article.title, article.summary, article.aiSummary, article.fullContent]
+    .filter((part): part is string => typeof part === 'string' && part.trim() !== '')
+    .join('\n')
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\bamazon web services\b/gi, ' ')
+    .replace(/\bamazon rainforest\b/gi, ' ')
+}
+
+function neutralPlatformKey(value: string): string {
+  return value.trim().toLowerCase().replace(/[\s-]+/g, '_')
+}
+
+function isNeutralPlatform(value: string): boolean {
+  const key = neutralPlatformKey(value)
+  return key === 'general' || key === 'multi_platform'
+}
+
+/** Stored general / multi_platform labels, unchanged, when every stored tag is neutral. */
+function neutralStoredPlatforms(platforms: readonly string[] | null | undefined): string[] {
+  const stored = (platforms ?? []).map(platform => platform.trim()).filter(Boolean)
+  if (stored.length === 0 || stored.some(platform => !isNeutralPlatform(platform))) return []
+  const seen = new Set<string>()
+  const kept: string[] = []
+  for (const platform of stored) {
+    const key = neutralPlatformKey(platform)
+    if (seen.has(key)) continue
+    seen.add(key)
+    kept.push(platform)
+  }
+  return kept
+}
+
+/**
+ * Marketplace tags to show on /news/[id], and the list that drives related
+ * analysis. Derived from title, summary, and content. Does not read or write
+ * the archive beyond the `platforms` array passed in, and only uses that array
+ * to keep an already-neutral label when the text names no marketplace.
+ */
+export function displayPlatformsForNews(article: NewsDisplayPlatformInput): string[] {
+  const text = articleSearchText(article)
+  const found = [
+    ...TEXT_MARKETPLACES.map(detector => ({ id: detector.id, at: firstMatchIndex(text, detector.pattern) })),
+    { id: 'target', at: firstMatchIndex(text, TARGET_PATTERN) },
+  ]
+    .filter(hit => hit.at >= 0)
+    .sort((a, b) => a.at - b.at || a.id.localeCompare(b.id))
+  const supported: string[] = []
+  for (const hit of found) {
+    if (!supported.includes(hit.id)) supported.push(hit.id)
+  }
+  if (supported.length > 0) return supported
+  return neutralStoredPlatforms(article.platforms)
+}
+
 /**
  * Up to three analysis articles that cover a marketplace named on the news
  * article. No match (Shopify, Target, an empty tag list) returns nothing,
