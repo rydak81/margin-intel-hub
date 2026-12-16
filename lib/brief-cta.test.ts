@@ -139,7 +139,8 @@ describe('every fee and article template shows exactly one keyed Brief CTA and o
         expect(sponsorLinks(out)).toBe(1)
       } else {
         expect(inline).toBeNull()
-        expect(out).not.toContain('id="related-reading"')
+        expect(out.match(/id="related-reading"/g)?.length ?? 0).toBeLessThanOrEqual(1)
+        expect(out.match(/data-cta="brief_signup"/g)).toHaveLength(1)
         expect(sponsorLinks(out)).toBe(1)
       }
     }

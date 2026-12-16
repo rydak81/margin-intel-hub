@@ -1,12 +1,13 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { ANALYSIS_ARTICLES, latestAnalysis, type AnalysisArticle } from '@/lib/analysis'
+import { ANALYSIS_ARTICLES, latestAnalysis, parseInlineLinks, type AnalysisArticle } from '@/lib/analysis'
+import { newerCoverageLinks } from '@/lib/newer-coverage'
 import { MARKETPLACES } from '@/lib/marketplace-fees'
-import { FeeRelatedLinks, AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading } from '@/components/related-links'
+import { FeeRelatedLinks, AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisPeerReading } from '@/components/related-links'
 import { newsletterSource } from '@/lib/newsletter-source'
 import {
-  RELATED_ANALYSIS_LIMIT, RELATED_FEE_COMPARE, EBAY_TRADING_CARD_ANSWER, analysisMarketplaces, countMentions, ebayAnalysisBriefSource, ebayAnalysisRelated, etsyAnalysisBriefSource, etsyAnalysisRelated, feeCategoryAnswerLink, holidayAnalysisReading, holidayHubReadingLink, isEbayAnalysis, isEtsyAnalysis, isEtsyEbayFeeComparison, relatedAnalysisForMarketplace,
+  RELATED_ANALYSIS_LIMIT, RELATED_FEE_COMPARE, RECENT_ANALYSIS_SINCE, EBAY_TRADING_CARD_ANSWER, analysisMarketplaces, analysisPeerGroup, countMentions, ebayAnalysisBriefSource, ebayAnalysisRelated, etsyAnalysisBriefSource, etsyAnalysisRelated, feeCategoryAnswerLink, holidayAnalysisReading, holidayHubReadingLink, isEbayAnalysis, isEtsyAnalysis, isEtsyEbayFeeComparison, peerAnalysisReading, relatedAnalysisForMarketplace, unmatchedAnalysisTopic, visiblePeerReading,
 } from '@/lib/related-links'
 import { HOLIDAY_HUB_LINK_LABEL, HOLIDAY_HUB_PATH, isHolidayAnalysis } from '@/lib/holiday-hub'
 
@@ -85,13 +86,22 @@ describe('analysisMarketplaces', () => {
 })
 
 describe('relatedAnalysisForMarketplace', () => {
-  it('returns at most 3, newest first, all covering the marketplace', () => {
+  it('keeps the newest coverage matches, then recent overflow and unmatched shipping or customs pieces', () => {
     for (const m of MARKETPLACES) {
       const got = relatedAnalysisForMarketplace(m.slug)
-      expect(got.length).toBeLessThanOrEqual(RELATED_ANALYSIS_LIMIT)
+      const ordered = latestAnalysis().filter(a => analysisMarketplaces(a).some(x => x.slug === m.slug))
+      const head = ordered.slice(0, RELATED_ANALYSIS_LIMIT)
+      expect(got.slice(0, head.length).map(a => a.slug)).toEqual(head.map(a => a.slug))
       const order = latestAnalysis().map(a => a.slug)
-      expect(got.map(a => order.indexOf(a.slug))).toEqual([...got.map(a => order.indexOf(a.slug))].sort((x, y) => x - y))
-      for (const a of got) expect(analysisMarketplaces(a).map(x => x.slug)).toContain(m.slug)
+      const headIndexes = got.slice(0, head.length).map(a => order.indexOf(a.slug))
+      expect(headIndexes).toEqual([...headIndexes].sort((x, y) => x - y))
+      for (const a of got.slice(head.length)) {
+        expect(a.publishedOn >= RECENT_ANALYSIS_SINCE).toBe(true)
+        const covered = analysisMarketplaces(a).some(x => x.slug === m.slug)
+        const landedCost = !covered && analysisMarketplaces(a).length === 0 && unmatchedAnalysisTopic(a) !== null
+        expect(covered || landedCost).toBe(true)
+        if (!covered) expect(m.slug).toBe('amazon')
+      }
     }
   })
   it('is symmetric with the article-side links', () => {
@@ -423,6 +433,7 @@ describe('fee category pages show the same Related block', () => {
   })
 
   it('links the trading card answer from the two card calculators only', async () => {
+    expect(EBAY_TRADING_CARD_ANSWER.href).toBe('/answers/ebay-trading-card-fees')
     expect(feeCategoryAnswerLink('ebay', 'trading-cards')).toEqual(EBAY_TRADING_CARD_ANSWER)
     expect(feeCategoryAnswerLink('ebay', 'trading-cards-store')).toEqual(EBAY_TRADING_CARD_ANSWER)
     expect(feeCategoryAnswerLink('ebay', 'most-categories')).toBeNull()
@@ -452,5 +463,89 @@ describe('fee category pages show the same Related block', () => {
       for (const a of selected) expect(html, r.category).toContain(`href="/intelligence/analysis/${a.slug}"`)
       expect(html).not.toMatch(FORBIDDEN)
     }
+  })
+})
+
+describe('recent analysis is reachable from a fee hub and a sibling analysis', () => {
+  const recent = ANALYSIS_ARTICLES.filter(a => a.publishedOn >= RECENT_ANALYSIS_SINCE)
+  const href = (slug: string) => `/intelligence/analysis/${slug}`
+
+  function renderedRelatedHrefs(article: AnalysisArticle): string[] {
+    if (isEbayAnalysis(article)) return (ebayAnalysisRelated(article) ?? []).map(l => l.href)
+    if (isEtsyAnalysis(article)) return (etsyAnalysisRelated(article) ?? []).map(l => l.href)
+    const holiday = isHolidayAnalysis(article) ? (holidayAnalysisReading(article) ?? []) : []
+    const peers = (isHolidayAnalysis(article) ? peerAnalysisReading(article) : visiblePeerReading(article)) ?? []
+    return [...holiday, ...peers].map(l => l.href)
+  }
+
+  it('lists every recent article on its marketplace fee hub, and shipping or customs pieces on the Amazon hub', () => {
+    expect(recent.length).toBeGreaterThan(0)
+    for (const article of recent) {
+      const covered = analysisMarketplaces(article).map(m => m.slug)
+      const hubs = covered.length > 0 ? covered : unmatchedAnalysisTopic(article) ? ['amazon' as const] : []
+      for (const hub of hubs) {
+        expect(relatedAnalysisForMarketplace(hub).map(a => a.slug), article.slug).toContain(article.slug)
+      }
+    }
+    expect(relatedAnalysisForMarketplace('walmart').map(a => a.slug)).toContain('walmart-customer-favorites-incentive-ends-jan-31-2027')
+    expect(relatedAnalysisForMarketplace('etsy').map(a => a.slug)).toContain('etsy-share-and-save-6-5-to-4-percent-jan-4-2027')
+    for (const slug of [
+      'tiktok-shop-high-value-referral-fee-2-9-percent-ends-dec-31-2026',
+      'tiktok-shop-live-auction-referral-fee-ends-dec-31-2026',
+    ]) {
+      expect(relatedAnalysisForMarketplace('tiktok-shop').map(a => a.slug)).toContain(slug)
+    }
+    for (const slug of [
+      'usps-january-2027-price-filing-fuel-surcharge-repricing-fee',
+      'section-301-china-exclusions-expire-jan-9-2027',
+      'cbp-entry-type-13-mandatory-jan-20-2027',
+      'foreign-importer-of-record-ctpat-jan-5-2027',
+      'fba-wfs-unsellable-returns-remove-or-dispose-2026',
+      'amazon-awd-capacity-limits-jan-7-2027',
+    ]) {
+      expect(relatedAnalysisForMarketplace('amazon').map(a => a.slug), slug).toContain(slug)
+    }
+    const amazonHtml = renderToStaticMarkup(createElement(FeeRelatedLinks, { marketplace: mp('amazon') }))
+    for (const slug of [
+      'usps-january-2027-price-filing-fuel-surcharge-repricing-fee',
+      'section-301-china-exclusions-expire-jan-9-2027',
+      'cbp-entry-type-13-mandatory-jan-20-2027',
+    ]) {
+      expect(amazonHtml).toContain(`href="${href(slug)}"`)
+    }
+    expect(amazonHtml).not.toMatch(FORBIDDEN)
+  })
+
+  it('links each recent article from at least one other analysis page', () => {
+    const pageHrefs = (article: AnalysisArticle) => {
+      const chunks = article.sections.flatMap(section => [...section.paragraphs, ...(section.bullets ?? [])])
+      const inline = chunks.flatMap(chunk => parseInlineLinks(chunk).flatMap(part => part.href ? [part.href] : []))
+      const sources = article.sources.map(source => source.href)
+      const coverage = newerCoverageLinks(article, ANALYSIS_ARTICLES).map(link => link.href)
+      return [...renderedRelatedHrefs(article), ...inline, ...sources, ...coverage]
+    }
+    const hrefsBySlug = new Map(ANALYSIS_ARTICLES.map(article => [article.slug, pageHrefs(article)]))
+    for (const article of recent) {
+      const inbound = ANALYSIS_ARTICLES.filter(other => other.slug !== article.slug && hrefsBySlug.get(other.slug)?.includes(href(article.slug)))
+      expect(inbound.map(a => a.slug), article.slug).not.toEqual([])
+    }
+  })
+
+  it('renders one related-reading block of plain links, and skips it on eBay and Etsy pieces', () => {
+    const sample = recent.find(a => analysisPeerGroup(a) === 'research')!
+    const html = renderToStaticMarkup(createElement(AnalysisPeerReading, { article: sample }))
+    expect(html).toContain('id="related-reading"')
+    expect(html).toContain('href="/intelligence/analysis/')
+    expect(html).not.toMatch(FORBIDDEN)
+    expect(html.match(/id="related-reading"/g)).toHaveLength(1)
+    const etsy = ANALYSIS_ARTICLES.find(a => a.slug === 'etsy-share-and-save-6-5-to-4-percent-jan-4-2027')!
+    const ebay = ANALYSIS_ARTICLES.find(a => a.slug === 'ebay-per-order-fee-2026-under-10')!
+    expect(renderToStaticMarkup(createElement(AnalysisPeerReading, { article: etsy }))).toBe('')
+    expect(renderToStaticMarkup(createElement(AnalysisPeerReading, { article: ebay }))).toBe('')
+    const returns = ANALYSIS_ARTICLES.find(a => a.slug === 'fba-wfs-unsellable-returns-remove-or-dispose-2026')!
+    const holidayHtml = renderToStaticMarkup(createElement(AnalysisHolidayReading, { article: returns }))
+    expect(holidayHtml.match(/id="related-reading"/g)).toHaveLength(1)
+    expect(holidayHtml).toContain(`href="${href('amazon-awd-capacity-limits-jan-7-2027')}"`)
+    expect(renderToStaticMarkup(createElement(AnalysisPeerReading, { article: returns }))).toBe('')
   })
 })
