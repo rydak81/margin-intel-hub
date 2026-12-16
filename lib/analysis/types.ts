@@ -8,6 +8,7 @@ export interface AnalysisSection {
   title: string
   /** Plain text with optional [label](href) links. */
   paragraphs: string[]
+  figure?: { src: string; alt: string; caption: string }
   bullets?: string[]
   table?: { caption: string; headings: string[]; rows: string[][] }
 }
