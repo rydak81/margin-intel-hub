@@ -27,7 +27,7 @@ export const RELATED_FEE_COMPARE = { href: FEE_BY_PRICE_PATH, label: FEE_BY_PRIC
 
 /** Short answer linked from the two eBay trading-card calculators. The shared Related block stays marketplace-wide. */
 export const EBAY_TRADING_CARD_ANSWER = {
-  href: '/answers/ebay_trading_cards',
+  href: '/answers/ebay-trading-card-fees',
   label: "What are eBay's trading card fees?",
 } as const
 
