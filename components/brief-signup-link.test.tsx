@@ -180,7 +180,7 @@ describe('brief_cta_click', () => {
       await act(async () => { root.render(element) })
       const signup = container.querySelector(`a[data-cta="brief_signup"][href="/newsletter?source=${key}#subscribe"]`) as HTMLAnchorElement
       expect(signup, slug).toBeTruthy()
-      expect(container.querySelector('#related-reading')).toBeNull()
+      expect(container.querySelector('#related-reading')?.contains(signup)).not.toBe(true)
       expect(clickLink(signup)).toBe(false)
       expect(analytics.track).toHaveBeenCalledTimes(1)
       expect(analytics.track).toHaveBeenCalledWith('brief_cta_click', { resource: key })

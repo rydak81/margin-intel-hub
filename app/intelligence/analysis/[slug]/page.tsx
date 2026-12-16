@@ -8,7 +8,7 @@ import { BriefCta, SponsorBriefLink } from '@/components/brief-cta'
 import { BriefSignupLink } from '@/components/brief-signup-link'
 import { JsonLd } from '@/components/json-ld'
 import { AnalysisInline } from '@/components/analysis-inline'
-import { AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisWorkflowLink } from '@/components/related-links'
+import { AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisPeerReading, AnalysisWorkflowLink } from '@/components/related-links'
 import { analysisDecisionBriefSource, ebayAnalysisBriefSource, etsyAnalysisBriefSource } from '@/lib/related-links'
 import { NewerCoverage } from '@/components/newer-coverage'
 import { HolidayHubBackLink } from '@/components/holiday-hub-link'
@@ -69,9 +69,14 @@ export default async function AnalysisPage({ params }: Props) {
           <AnalysisEbayReading article={a} />
           <AnalysisEtsyReading article={a} />
           <AnalysisHolidayReading article={a} />
+          <AnalysisPeerReading article={a} />
           {a.sections.map(section => <section key={section.id} id={section.id} className="mb-10 scroll-mt-48 last:mb-0">
             <h2 className="mb-5 text-2xl font-bold sm:text-3xl">{section.title}</h2>
             {section.paragraphs.map((p, i) => <p key={i} className="mb-5 leading-8 text-muted-foreground"><AnalysisInline text={p} /></p>)}
+            {section.figure && <figure className="my-6">
+              <img src={section.figure.src} alt={section.figure.alt} className="h-auto w-full rounded-xl border border-border bg-white" />
+              <figcaption className="mt-2 text-sm leading-6 text-muted-foreground">{section.figure.caption}</figcaption>
+            </figure>}
             {section.table && <div className="my-6 overflow-x-auto rounded-xl border border-border"><table className="w-full min-w-[480px] text-left text-sm"><caption className="bg-secondary px-4 py-3 text-left font-semibold">{section.table.caption}</caption><thead><tr>{section.table.headings.map(h => <th key={h} scope="col" className="border-b border-border px-4 py-3">{h}</th>)}</tr></thead><tbody>{section.table.rows.map((row, i) => <tr key={i} className="border-b border-border last:border-0 even:bg-secondary/40">{row.map((cell, j) => j === 0 ? <th key={j} scope="row" className="px-4 py-3 font-medium">{cell}</th> : <td key={j} className="px-4 py-3 tabular-nums">{cell}</td>)}</tr>)}</tbody></table></div>}
             {section.bullets && (() => {
               const faqItems = parseFaqSection(section)

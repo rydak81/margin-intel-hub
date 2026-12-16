@@ -144,6 +144,7 @@ describe('every fee and article template shows exactly one keyed Brief CTA and o
         const decisionAt = out.indexOf(`href="/newsletter?source=${decision}#subscribe"`)
         expect(out.indexOf('The decision')).toBeLessThan(decisionAt)
         expect(sponsorLinks(out)).toBe(2)
+        expect(signupKeys(out).filter(key => key === decision)).toHaveLength(1)
         decisionKeys.push(decision)
         if (isHolidayAnalysis(a)) {
           expect(out).toContain('id="related-reading"')
@@ -151,7 +152,7 @@ describe('every fee and article template shows exactly one keyed Brief CTA and o
           expect(out).toContain(`href="${HOLIDAY_HUB_PATH}"`)
           expect(out).not.toContain('campaign_holiday_bfcm')
         } else {
-          expect(out).not.toContain('id="related-reading"')
+          expect(out.match(/id="related-reading"/g)?.length ?? 0).toBeLessThanOrEqual(1)
         }
       }
     }

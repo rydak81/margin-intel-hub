@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge"
 import { getArticleImageUrl } from "@/lib/article-images"
 import { datedSummary } from '@/lib/news-freshness'
 import { getDailyOperatorBriefing } from "@/lib/news-briefing"
+import { listingMarketplaces } from "@/lib/news-marketplaces"
 
 export const metadata: Metadata = {
   title: "News | MarketplaceBeta",
@@ -218,6 +219,7 @@ export default async function NewsPage() {
 
           <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {topCoverage.map((article) => {
+              const listingTags = listingMarketplaces(article)
               const imageUrl = getArticleImageUrl(
                 article.imageUrl,
                 article.title,
@@ -244,9 +246,11 @@ export default async function NewsPage() {
                   </div>
                   <div className="p-5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200">
-                        {article.platforms?.[0] || "multi-platform"}
-                      </Badge>
+                      {listingTags.map((marketplace) => (
+                        <Badge key={marketplace.tag} className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200">
+                          {marketplace.label}
+                        </Badge>
+                      ))}
                       <span className="text-xs font-medium uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">
                         {formatRelativeTime(article.publishedAt)}
                       </span>

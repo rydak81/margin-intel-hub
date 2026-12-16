@@ -1,0 +1,829 @@
+{
+  "cutoff_exclusive_utc": "2026-12-16T00:00:00Z",
+  "unit": "eligible unique headline",
+  "archive_rows": 8297,
+  "unique_eligible": 7029,
+  "omitted": {
+    "outsideWindow": 0,
+    "notEligible": 1055,
+    "invalid": 0,
+    "duplicates": 213
+  },
+  "windows_exclusive": [
+    [
+      "2026-03-01",
+      "2026-05-30"
+    ],
+    [
+      "2026-09-01",
+      "2026-11-30"
+    ]
+  ],
+  "eligible_by_window": [
+    2122,
+    1710
+  ],
+  "matched_domains": 11,
+  "summary": [
+    {
+      "topic": "ai-agents",
+      "windows": [
+        {
+          "n": 1678,
+          "hits": 52,
+          "pooled_pct": 3.098927294398093,
+          "balanced_pct": 4.1265618666780455
+        },
+        {
+          "n": 1616,
+          "hits": 52,
+          "pooled_pct": 3.217821782178218,
+          "balanced_pct": 4.450959053935295
+        }
+      ],
+      "balanced_change_pp": 0.3243971872572491,
+      "domains_up": 4,
+      "domains_down": 5,
+      "by_domain": [
+        {
+          "domain": "aboutamazon.com",
+          "periods": [
+            {
+              "n": 81,
+              "hits": 4
+            },
+            {
+              "n": 81,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "channelx.world",
+          "periods": [
+            {
+              "n": 178,
+              "hits": 10
+            },
+            {
+              "n": 189,
+              "hits": 10
+            }
+          ]
+        },
+        {
+          "domain": "digitalcommerce360.com",
+          "periods": [
+            {
+              "n": 175,
+              "hits": 25
+            },
+            {
+              "n": 76,
+              "hits": 5
+            }
+          ]
+        },
+        {
+          "domain": "freightwaves.com",
+          "periods": [
+            {
+              "n": 562,
+              "hits": 2
+            },
+            {
+              "n": 675,
+              "hits": 3
+            }
+          ]
+        },
+        {
+          "domain": "modernretail.co",
+          "periods": [
+            {
+              "n": 172,
+              "hits": 6
+            },
+            {
+              "n": 123,
+              "hits": 3
+            }
+          ]
+        },
+        {
+          "domain": "news.google.com",
+          "periods": [
+            {
+              "n": 307,
+              "hits": 2
+            },
+            {
+              "n": 242,
+              "hits": 24
+            }
+          ]
+        },
+        {
+          "domain": "ppchero.com",
+          "periods": [
+            {
+              "n": 18,
+              "hits": 0
+            },
+            {
+              "n": 13,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "searchenginejournal.com",
+          "periods": [
+            {
+              "n": 9,
+              "hits": 1
+            },
+            {
+              "n": 22,
+              "hits": 5
+            }
+          ]
+        },
+        {
+          "domain": "sellerapp.com",
+          "periods": [
+            {
+              "n": 45,
+              "hits": 0
+            },
+            {
+              "n": 36,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "supplychaindive.com",
+          "periods": [
+            {
+              "n": 106,
+              "hits": 1
+            },
+            {
+              "n": 128,
+              "hits": 2
+            }
+          ]
+        },
+        {
+          "domain": "theverge.com",
+          "periods": [
+            {
+              "n": 25,
+              "hits": 1
+            },
+            {
+              "n": 31,
+              "hits": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "fees-margins",
+      "windows": [
+        {
+          "n": 1678,
+          "hits": 50,
+          "pooled_pct": 2.9797377830750893,
+          "balanced_pct": 1.6854518846803053
+        },
+        {
+          "n": 1616,
+          "hits": 32,
+          "pooled_pct": 1.9801980198019802,
+          "balanced_pct": 1.2440412421473026
+        }
+      ],
+      "balanced_change_pp": -0.44141064253300266,
+      "domains_up": 4,
+      "domains_down": 3,
+      "by_domain": [
+        {
+          "domain": "aboutamazon.com",
+          "periods": [
+            {
+              "n": 81,
+              "hits": 0
+            },
+            {
+              "n": 81,
+              "hits": 1
+            }
+          ]
+        },
+        {
+          "domain": "channelx.world",
+          "periods": [
+            {
+              "n": 178,
+              "hits": 2
+            },
+            {
+              "n": 189,
+              "hits": 3
+            }
+          ]
+        },
+        {
+          "domain": "digitalcommerce360.com",
+          "periods": [
+            {
+              "n": 175,
+              "hits": 2
+            },
+            {
+              "n": 76,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "freightwaves.com",
+          "periods": [
+            {
+              "n": 562,
+              "hits": 9
+            },
+            {
+              "n": 675,
+              "hits": 11
+            }
+          ]
+        },
+        {
+          "domain": "modernretail.co",
+          "periods": [
+            {
+              "n": 172,
+              "hits": 3
+            },
+            {
+              "n": 123,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "news.google.com",
+          "periods": [
+            {
+              "n": 307,
+              "hits": 31
+            },
+            {
+              "n": 242,
+              "hits": 11
+            }
+          ]
+        },
+        {
+          "domain": "ppchero.com",
+          "periods": [
+            {
+              "n": 18,
+              "hits": 0
+            },
+            {
+              "n": 13,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "searchenginejournal.com",
+          "periods": [
+            {
+              "n": 9,
+              "hits": 0
+            },
+            {
+              "n": 22,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "sellerapp.com",
+          "periods": [
+            {
+              "n": 45,
+              "hits": 0
+            },
+            {
+              "n": 36,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "supplychaindive.com",
+          "periods": [
+            {
+              "n": 106,
+              "hits": 3
+            },
+            {
+              "n": 128,
+              "hits": 6
+            }
+          ]
+        },
+        {
+          "domain": "theverge.com",
+          "periods": [
+            {
+              "n": 25,
+              "hits": 0
+            },
+            {
+              "n": 31,
+              "hits": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "fulfillment-returns",
+      "windows": [
+        {
+          "n": 1678,
+          "hits": 163,
+          "pooled_pct": 9.713945172824792,
+          "balanced_pct": 7.05848442350403
+        },
+        {
+          "n": 1616,
+          "hits": 169,
+          "pooled_pct": 10.457920792079207,
+          "balanced_pct": 7.674375867169285
+        }
+      ],
+      "balanced_change_pp": 0.6158914436652552,
+      "domains_up": 6,
+      "domains_down": 3,
+      "by_domain": [
+        {
+          "domain": "aboutamazon.com",
+          "periods": [
+            {
+              "n": 81,
+              "hits": 6
+            },
+            {
+              "n": 81,
+              "hits": 5
+            }
+          ]
+        },
+        {
+          "domain": "channelx.world",
+          "periods": [
+            {
+              "n": 178,
+              "hits": 14
+            },
+            {
+              "n": 189,
+              "hits": 14
+            }
+          ]
+        },
+        {
+          "domain": "digitalcommerce360.com",
+          "periods": [
+            {
+              "n": 175,
+              "hits": 23
+            },
+            {
+              "n": 76,
+              "hits": 7
+            }
+          ]
+        },
+        {
+          "domain": "freightwaves.com",
+          "periods": [
+            {
+              "n": 562,
+              "hits": 50
+            },
+            {
+              "n": 675,
+              "hits": 68
+            }
+          ]
+        },
+        {
+          "domain": "modernretail.co",
+          "periods": [
+            {
+              "n": 172,
+              "hits": 6
+            },
+            {
+              "n": 123,
+              "hits": 6
+            }
+          ]
+        },
+        {
+          "domain": "news.google.com",
+          "periods": [
+            {
+              "n": 307,
+              "hits": 48
+            },
+            {
+              "n": 242,
+              "hits": 45
+            }
+          ]
+        },
+        {
+          "domain": "ppchero.com",
+          "periods": [
+            {
+              "n": 18,
+              "hits": 0
+            },
+            {
+              "n": 13,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "searchenginejournal.com",
+          "periods": [
+            {
+              "n": 9,
+              "hits": 0
+            },
+            {
+              "n": 22,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "sellerapp.com",
+          "periods": [
+            {
+              "n": 45,
+              "hits": 0
+            },
+            {
+              "n": 36,
+              "hits": 1
+            }
+          ]
+        },
+        {
+          "domain": "supplychaindive.com",
+          "periods": [
+            {
+              "n": 106,
+              "hits": 14
+            },
+            {
+              "n": 128,
+              "hits": 20
+            }
+          ]
+        },
+        {
+          "domain": "theverge.com",
+          "periods": [
+            {
+              "n": 25,
+              "hits": 2
+            },
+            {
+              "n": 31,
+              "hits": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "advertising",
+      "windows": [
+        {
+          "n": 1678,
+          "hits": 76,
+          "pooled_pct": 4.529201430274136,
+          "balanced_pct": 8.621820932592984
+        },
+        {
+          "n": 1616,
+          "hits": 89,
+          "pooled_pct": 5.507425742574258,
+          "balanced_pct": 7.50160678434548
+        }
+      ],
+      "balanced_change_pp": -1.1202141482475039,
+      "domains_up": 2,
+      "domains_down": 5,
+      "by_domain": [
+        {
+          "domain": "aboutamazon.com",
+          "periods": [
+            {
+              "n": 81,
+              "hits": 1
+            },
+            {
+              "n": 81,
+              "hits": 1
+            }
+          ]
+        },
+        {
+          "domain": "channelx.world",
+          "periods": [
+            {
+              "n": 178,
+              "hits": 9
+            },
+            {
+              "n": 189,
+              "hits": 5
+            }
+          ]
+        },
+        {
+          "domain": "digitalcommerce360.com",
+          "periods": [
+            {
+              "n": 175,
+              "hits": 2
+            },
+            {
+              "n": 76,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "freightwaves.com",
+          "periods": [
+            {
+              "n": 562,
+              "hits": 0
+            },
+            {
+              "n": 675,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "modernretail.co",
+          "periods": [
+            {
+              "n": 172,
+              "hits": 10
+            },
+            {
+              "n": 123,
+              "hits": 10
+            }
+          ]
+        },
+        {
+          "domain": "news.google.com",
+          "periods": [
+            {
+              "n": 307,
+              "hits": 39
+            },
+            {
+              "n": 242,
+              "hits": 65
+            }
+          ]
+        },
+        {
+          "domain": "ppchero.com",
+          "periods": [
+            {
+              "n": 18,
+              "hits": 8
+            },
+            {
+              "n": 13,
+              "hits": 4
+            }
+          ]
+        },
+        {
+          "domain": "searchenginejournal.com",
+          "periods": [
+            {
+              "n": 9,
+              "hits": 1
+            },
+            {
+              "n": 22,
+              "hits": 1
+            }
+          ]
+        },
+        {
+          "domain": "sellerapp.com",
+          "periods": [
+            {
+              "n": 45,
+              "hits": 6
+            },
+            {
+              "n": 36,
+              "hits": 3
+            }
+          ]
+        },
+        {
+          "domain": "supplychaindive.com",
+          "periods": [
+            {
+              "n": 106,
+              "hits": 0
+            },
+            {
+              "n": 128,
+              "hits": 0
+            }
+          ]
+        },
+        {
+          "domain": "theverge.com",
+          "periods": [
+            {
+              "n": 25,
+              "hits": 0
+            },
+            {
+              "n": 31,
+              "hits": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "monthly": [
+    {
+      "period": "2026-01",
+      "archive_rows": 108,
+      "unique_eligible": 79,
+      "topic_counts": {
+        "ai-agents": 5,
+        "fees-margins": 2,
+        "fulfillment-returns": 13,
+        "advertising": 12
+      }
+    },
+    {
+      "period": "2026-02",
+      "archive_rows": 152,
+      "unique_eligible": 93,
+      "topic_counts": {
+        "ai-agents": 2,
+        "fees-margins": 3,
+        "fulfillment-returns": 9,
+        "advertising": 13
+      }
+    },
+    {
+      "period": "2026-03",
+      "archive_rows": 723,
+      "unique_eligible": 476,
+      "topic_counts": {
+        "ai-agents": 20,
+        "fees-margins": 7,
+        "fulfillment-returns": 44,
+        "advertising": 30
+      }
+    },
+    {
+      "period": "2026-04",
+      "archive_rows": 894,
+      "unique_eligible": 838,
+      "topic_counts": {
+        "ai-agents": 24,
+        "fees-margins": 43,
+        "fulfillment-returns": 75,
+        "advertising": 39
+      }
+    },
+    {
+      "period": "2026-05",
+      "archive_rows": 872,
+      "unique_eligible": 815,
+      "topic_counts": {
+        "ai-agents": 13,
+        "fees-margins": 9,
+        "fulfillment-returns": 71,
+        "advertising": 29
+      }
+    },
+    {
+      "period": "2026-06",
+      "archive_rows": 884,
+      "unique_eligible": 859,
+      "topic_counts": {
+        "ai-agents": 13,
+        "fees-margins": 8,
+        "fulfillment-returns": 74,
+        "advertising": 42
+      }
+    },
+    {
+      "period": "2026-07",
+      "archive_rows": 923,
+      "unique_eligible": 880,
+      "topic_counts": {
+        "ai-agents": 17,
+        "fees-margins": 15,
+        "fulfillment-returns": 82,
+        "advertising": 31
+      }
+    },
+    {
+      "period": "2026-08",
+      "archive_rows": 906,
+      "unique_eligible": 815,
+      "topic_counts": {
+        "ai-agents": 5,
+        "fees-margins": 9,
+        "fulfillment-returns": 70,
+        "advertising": 45
+      }
+    },
+    {
+      "period": "2026-09",
+      "archive_rows": 773,
+      "unique_eligible": 357,
+      "topic_counts": {
+        "ai-agents": 10,
+        "fees-margins": 6,
+        "fulfillment-returns": 51,
+        "advertising": 28
+      }
+    },
+    {
+      "period": "2026-10",
+      "archive_rows": 802,
+      "unique_eligible": 594,
+      "topic_counts": {
+        "ai-agents": 13,
+        "fees-margins": 10,
+        "fulfillment-returns": 52,
+        "advertising": 15
+      }
+    },
+    {
+      "period": "2026-11",
+      "archive_rows": 828,
+      "unique_eligible": 801,
+      "topic_counts": {
+        "ai-agents": 34,
+        "fees-margins": 20,
+        "fulfillment-returns": 77,
+        "advertising": 48
+      }
+    },
+    {
+      "period": "2026-12",
+      "archive_rows": 432,
+      "unique_eligible": 422,
+      "topic_counts": {
+        "ai-agents": 9,
+        "fees-margins": 10,
+        "fulfillment-returns": 43,
+        "advertising": 11
+      }
+    }
+  ],
+  "canonical_url": "https://marketplacebeta.com/intelligence/analysis/2026-ecommerce-archive-year-in-review",
+  "source": "MarketplaceBeta Research",
+  "basis": "Stored publication date, cutoff exclusive UTC. Eligibility and connected duplicate removal use the site headline-coverage-v1 rules. Topic counts may overlap.",
+  "window_unit": "90 days each",
+  "domain_minimum_in_each_window": 5,
+  "percent_units": "pooled_pct and balanced_pct are percentages; balanced_change_pp is a percentage-point difference"
+}
