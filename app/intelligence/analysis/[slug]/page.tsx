@@ -8,7 +8,7 @@ import { SponsorBriefLink } from '@/components/brief-cta'
 import { BriefSignupLink } from '@/components/brief-signup-link'
 import { JsonLd } from '@/components/json-ld'
 import { AnalysisInline } from '@/components/analysis-inline'
-import { AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisWorkflowLink } from '@/components/related-links'
+import { AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisPeerReading, AnalysisWorkflowLink } from '@/components/related-links'
 import { NewerCoverage } from '@/components/newer-coverage'
 import { HolidayHubBackLink } from '@/components/holiday-hub-link'
 import { isHolidayAnalysis } from '@/lib/holiday-hub'
@@ -66,6 +66,7 @@ export default async function AnalysisPage({ params }: Props) {
           <AnalysisEbayReading article={a} />
           <AnalysisEtsyReading article={a} />
           <AnalysisHolidayReading article={a} />
+          <AnalysisPeerReading article={a} />
           {a.sections.map(section => <section key={section.id} id={section.id} className="mb-10 scroll-mt-48 last:mb-0">
             <h2 className="mb-5 text-2xl font-bold sm:text-3xl">{section.title}</h2>
             {section.paragraphs.map((p, i) => <p key={i} className="mb-5 leading-8 text-muted-foreground"><AnalysisInline text={p} /></p>)}
