@@ -83,6 +83,19 @@ describe('backfill endpoint', () => {
     for (const body of [{ mode: 'wrong' }, { limit: 0 }, { concurrency: 1.5 }, { runId: '' }, { dryRun: 'true' }]) expect((await POST(request(body))).status).toBe(400)
     expect(mocks.client).not.toHaveBeenCalled()
   })
+  it.each(['unclassified', 'overwritten'] as const)('does not send platforms when updating an existing row in %s mode', async mode => {
+    const h = setup(['art_a'])
+    if (mode === 'overwritten') {
+      h.rows[0].ai_summary = 'Already summarized.'
+      h.rows[0].audience = ['brand_sellers', 'agencies']
+    }
+    const body = await (await POST(request({ mode }))).json()
+    expect(body.updated).toBe(1)
+    const payload = h.rpc.mock.calls[0][1].p_update
+    expect(payload).not.toHaveProperty('platforms')
+    expect(h.rows[0].platforms).toBeUndefined()
+  })
+
   it('leaves incomplete model text pending without calling the write RPC', async () => {
     const h = setup(['art_a']); mocks.classify.mockResolvedValue({ ...classification, ourTake: '', keyTakeaways: [] })
     const body = await (await POST(request())).json()

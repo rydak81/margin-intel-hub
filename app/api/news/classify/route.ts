@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { classifyArticle, evaluateOperatorValue, extractKeywords, stripHTML } from '@/lib/news-classification'
+import { buildClassifyCronUpdate, classifyArticle, evaluateOperatorValue, extractKeywords, stripHTML } from '@/lib/news-classification'
 import { generateAndStoreArticleImage } from '@/lib/article-image-generation'
 import { isGoodArticleImage } from '@/lib/article-images'
 import { budgetExhausted } from '@/lib/news-aggregation/pipeline-helpers'
@@ -226,18 +226,9 @@ export async function POST(request: NextRequest) {
             const cleanSummary = stripHTML(article.summary || '')
             const keywords = extractKeywords(`${article.title} ${classified.aiSummary} ${cleanSummary}`)
 
-            // Phase 1: Core fields
-            const updateData: any = {
-              ai_summary: classified.aiSummary,
-              category: classified.category,
-              platforms: classified.platforms,
-              audience: classified.audience,
-              impact_level: classified.impactLevel,
-              relevant: classified.relevant,
-              relevance_score: Math.round(classified.relevanceScore > 1 ? classified.relevanceScore : (classified.relevanceScore || 0) * 100),
-              rejection_reason: classified.rejectionReason,
-              classified_at: new Date().toISOString()
-            }
+            // Phase 1: Core fields. platforms is not included: this cron only
+            // updates rows that already exist.
+            const updateData: any = buildClassifyCronUpdate(classified, new Date().toISOString())
 
             if (needsFreshArticleImage(article.image_url)) {
               const generatedImage = await generateAndStoreArticleImage({

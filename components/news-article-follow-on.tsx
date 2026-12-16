@@ -7,8 +7,15 @@ import { newsMarketplaceSlugs, relatedAnalysisForNews } from '@/lib/news-article
  * End-of-article conversion: marketplace-matched analysis, then the shared
  * Daily Brief signup. Renders the signup even when no analysis matches.
  */
-export function NewsArticleFollowOn({ platforms }: { platforms?: readonly string[] | null }) {
-  const related = relatedAnalysisForNews(platforms)
+export function NewsArticleFollowOn({
+  platforms,
+  includeAnalysis = true,
+}: {
+  platforms?: readonly string[] | null
+  /** The article page lists analysis inside NewsFeesAndAnalysis instead. */
+  includeAnalysis?: boolean
+}) {
+  const related = includeAnalysis ? relatedAnalysisForNews(platforms) : []
   const marketplaceLabel = newsMarketplaceSlugs(platforms).length > 1 ? 'these marketplaces' : 'this marketplace'
   return (
     <>

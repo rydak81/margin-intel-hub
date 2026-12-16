@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js'
 import { syncMarketplaceFirstSourceStrategy } from '@/lib/news-aggregation'
 import { isGoodArticleImage, normalizeArticleImageUrl } from '@/lib/article-images'
 import { budgetExhausted, orderSourcesForFetch, runWithConcurrency, selectNewArticles } from '@/lib/news-aggregation/pipeline-helpers'
+import { newsStoredPlatforms } from '@/lib/news-marketplaces'
 
 export const maxDuration = 60 // Allow up to 60s for aggregation
 
@@ -532,7 +533,7 @@ function parseRSSXML(xml: string, source: any) {
       original_rss_image: contentImage || imageUrl || null,
       has_real_image: !!(contentImage || imageUrl),
       category: source.category || 'platform_updates',
-      platforms: source.platform || [],
+      platforms: newsStoredPlatforms({ title: cleanHTML(title), summary: stripHTML(cleanHTML(description || '').substring(0, 500)), body: fullContentText }),
       source_type: 'industry',
       relevant: true,
       relevance_score: source.priority_score || 50,
@@ -581,7 +582,11 @@ function parseRSSXML(xml: string, source: any) {
         original_rss_image: contentImage || imageUrl || null,
         has_real_image: !!(contentImage || imageUrl),
         category: source.category || 'platform_updates',
-        platforms: source.platform || [],
+        platforms: newsStoredPlatforms({
+          title: cleanHTML(title),
+          summary: stripHTML(cleanHTML(description || fullContentRaw || '').substring(0, 500)),
+          body: fullContentText,
+        }),
         source_type: 'industry',
         relevant: true,
         relevance_score: source.priority_score || 50,
