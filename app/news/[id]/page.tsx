@@ -37,7 +37,9 @@ import { getSourceIntelligence } from "@/lib/source-intelligence"
 import { LinkedInPostGenerator } from "@/components/linkedin-post-generator"
 import { latestAnalysis } from "@/lib/analysis"
 import { newsArticleJsonLd } from "@/lib/news-article-seo"
+import { marketplacesMentioned } from "@/lib/news-marketplaces"
 import { NewsArticleFollowOn } from "@/components/news-article-follow-on"
+import { NewsFeesAndAnalysis } from "@/components/news-fees-and-analysis"
 
 function formatDate(dateString: string): string {
   return new Date(dateString).toLocaleDateString("en-US", {
@@ -102,6 +104,11 @@ export default async function ArticlePage({
   const sourceIntelligence = getSourceIntelligence(article.sourceName, article.sourceType)
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://marketplacebeta.com"
   const standfirst = cleanArticleContent(article.aiSummary || article.summary, article.title)
+  const mentionedMarketplaces = marketplacesMentioned({
+    title: article.title,
+    summary: article.summary,
+    body: article.fullContent,
+  })
   const intelligenceHighlights = [
     article.whatThisMeans
       ? {
@@ -175,9 +182,9 @@ export default async function ArticlePage({
                 {article.sourceName}
               </span>
               <span>{formatTimeAgo(article.publishedAt)}</span>
-              {article.platforms?.slice(0, 3).map((platform) => (
-                <Badge key={platform} variant="outline" className="capitalize">
-                  {platform.replace(/_/g, " ")}
+              {mentionedMarketplaces.map((marketplace) => (
+                <Badge key={marketplace.tag} variant="outline">
+                  {marketplace.label}
                 </Badge>
               ))}
             </div>
@@ -348,6 +355,8 @@ export default async function ArticlePage({
               </div>
             </section>
 
+            <NewsFeesAndAnalysis mentions={mentionedMarketplaces} />
+
             {article.keyTakeaways && article.keyTakeaways.length > 0 ? (
               <Card className="mt-8 border-0 shadow-sm">
                 <CardHeader>
@@ -402,7 +411,7 @@ export default async function ArticlePage({
               />
             </div>
 
-            <NewsArticleFollowOn platforms={article.platforms} />
+            <NewsArticleFollowOn includeAnalysis={false} />
           </article>
 
           <aside className="space-y-6">

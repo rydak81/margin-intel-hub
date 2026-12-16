@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { AnalysisArticle } from '@/lib/analysis'
 import type { Marketplace } from '@/lib/marketplace-fees'
 import { BriefCta } from '@/components/brief-cta'
-import { RELATED_FEE_COMPARE, analysisMarketplaces, ebayAnalysisBriefSource, ebayAnalysisRelated, etsyAnalysisBriefSource, etsyAnalysisRelated, holidayAnalysisReading, type AnalysisReadingLink, relatedAnalysisForMarketplace } from '@/lib/related-links'
+import { RELATED_FEE_COMPARE, analysisMarketplaces, ebayAnalysisBriefSource, ebayAnalysisRelated, etsyAnalysisBriefSource, etsyAnalysisRelated, holidayAnalysisReading, peerAnalysisReading, visiblePeerReading, type AnalysisReadingLink, relatedAnalysisForMarketplace } from '@/lib/related-links'
 import { workflowForAnalysis, type AiRelatedLink } from '@/lib/ai-related'
 
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })
@@ -71,9 +71,18 @@ export function AnalysisEtsyReading({ article }: { article: AnalysisArticle }) {
   return <AnalysisReadingBlock links={etsyAnalysisRelated(article)} source={etsyAnalysisBriefSource(article)} />
 }
 
-/** Related reading for holiday analysis that is not already an eBay or Etsy piece. Links the Black Friday and Cyber Monday hub. */
+/** Related reading for holiday analysis that is not already an eBay or Etsy piece. Links the Black Friday and Cyber Monday hub, then peer analyses. */
 export function AnalysisHolidayReading({ article }: { article: AnalysisArticle }) {
-  return <AnalysisReadingBlock links={holidayAnalysisReading(article)} />
+  const holiday = holidayAnalysisReading(article)
+  if (!holiday) return null
+  const seen = new Set(holiday.map(link => link.href))
+  const peers = (peerAnalysisReading(article) ?? []).filter(link => !seen.has(link.href))
+  return <AnalysisReadingBlock links={[...holiday, ...peers]} />
+}
+
+/** Related analysis for a piece that is not already an eBay, Etsy or holiday article. */
+export function AnalysisPeerReading({ article }: { article: AnalysisArticle }) {
+  return <AnalysisReadingBlock links={visiblePeerReading(article)} />
 }
 
 /** Server-rendered links from an analysis article back to the fee pages it covers. */

@@ -35,6 +35,8 @@ const nextConfig = {
         permanent: true,
       },
       { source: '/desktop-manufacturing', destination: '/ai', permanent: true },
+      // #206 used an underscore slug. No query on the destination, so Next forwards ?source=.
+      { source: '/answers/ebay_trading_cards', destination: '/answers/ebay-trading-card-fees', permanent: true },
       { source: '/fees/walmart/cell-phones', destination: '/fees/walmart', permanent: true },
       { source: '/solutions/:path*', destination: '/tools', permanent: true },
       { source: '/tools/repricer/:path*', destination: '/tools', permanent: true },

@@ -2,6 +2,7 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { z } from 'zod'
 import crypto from 'crypto'
 import { aiComplete, parseAIJson } from '@/lib/ai-providers'
+import { newsStoredPlatforms } from '@/lib/news-marketplaces'
 
 // Types
 export interface NewsSource {
@@ -426,8 +427,8 @@ function cleanHtml(html: string): string {
 export async function classifyArticle(
   title: string,
   content: string,
-  sourcePlatforms: string[]
 ): Promise<z.infer<typeof articleClassificationSchema>> {
+  const platforms = newsStoredPlatforms({ title, summary: content, body: content })
   const defaultResult: z.infer<typeof articleClassificationSchema> = {
     category: 'general',
     categoryConfidence: 0.5,
@@ -436,7 +437,7 @@ export async function classifyArticle(
     keywords: [],
     summary: content.substring(0, 200),
     isBreaking: false,
-    platforms: sourcePlatforms,
+    platforms,
   }
 
   const systemPrompt = `You are an e-commerce news classifier and analyst. Analyze articles for an Amazon/Walmart/marketplace seller audience.
@@ -452,7 +453,7 @@ Return ONLY valid JSON.`
         { role: 'system', content: systemPrompt },
         {
           role: 'user',
-          content: `Title: ${title}\n\nContent: ${content.substring(0, 2000)}\n\nSource platforms: ${sourcePlatforms.join(', ')}\n\nReturn JSON with: category, categoryConfidence (0-1), relevanceScore (0-1), sentiment, keywords (array, max 10), summary (max 300 chars), isBreaking (boolean), platforms (array)`
+          content: `Title: ${title}\n\nContent: ${content.substring(0, 2000)}\n\nReturn JSON with: category, categoryConfidence (0-1), relevanceScore (0-1), sentiment, keywords (array, max 10), summary (max 300 chars), isBreaking (boolean), platforms (array of marketplaces named in the article; empty if none)`
         }
       ],
       maxTokens: 1000,
@@ -464,7 +465,7 @@ Return ONLY valid JSON.`
       throw new Error('Could not parse AI response as JSON')
     }
 
-    return articleClassificationSchema.parse(parsed)
+    return { ...articleClassificationSchema.parse(parsed), platforms }
   } catch (error) {
     const msg = error instanceof Error ? error.message : String(error)
     if (msg !== 'NO_AI_PROVIDER') {
@@ -507,11 +508,7 @@ export async function fetchFromSource(source: NewsSource): Promise<Article[]> {
     }
 
     // AI classification
-    const classification = await classifyArticle(
-      item.title,
-      content,
-      source.platform
-    )
+    const classification = await classifyArticle(item.title, content)
 
     const article: Article = {
       external_id: externalId,

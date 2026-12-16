@@ -1,8 +1,34 @@
 import { callAIForJSON } from '@/lib/ai-client'
+import { newsStoredPlatforms } from '@/lib/news-marketplaces'
 
 // Shared by the /api/news/classify cron and the one-off archive backfill
 // (/api/news/backfill-classify). Moved verbatim from the classify route so both use the
 // exact same prompt and operator-value rules.
+
+/**
+ * Columns the classify cron writes on a row it already selected. `platforms`
+ * is omitted so an enrichment or image refresh cannot replace the archive value.
+ */
+export function buildClassifyCronUpdate(classified: {
+  aiSummary: string
+  category: string
+  audience: string[]
+  impactLevel: string
+  relevant: boolean
+  relevanceScore: number
+  rejectionReason: string | null
+}, now: string): Record<string, unknown> {
+  return {
+    ai_summary: classified.aiSummary,
+    category: classified.category,
+    audience: classified.audience,
+    impact_level: classified.impactLevel,
+    relevant: classified.relevant,
+    relevance_score: Math.round(classified.relevanceScore > 1 ? classified.relevanceScore : (classified.relevanceScore || 0) * 100),
+    rejection_reason: classified.rejectionReason,
+    classified_at: now,
+  }
+}
 
 /**
  * Strip HTML tags from text
@@ -232,7 +258,13 @@ RULES:
     bottomLine: parsed.bottomLine || '',
     whatThisMeans: parsed.whatThisMeans || null,
     category: parsed.category || 'market_metrics',
-    platforms: parsed.platforms || [],
+    // Mention list for callers that insert a new row. Updates of existing rows
+    // must not copy this onto articles.platforms.
+    platforms: newsStoredPlatforms({
+      title: article.title,
+      summary: article.summary,
+      body: article.full_content,
+    }),
     audience: parsed.audience || [],
     impactLevel: parsed.impactLevel || 'medium',
     keyStat: parsed.keyStat || null,
