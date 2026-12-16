@@ -94,9 +94,10 @@ export function buildBackfillUpdate(mode: BackfillMode, c: ClassifiedResult, now
     throw new Error('Incomplete classification text; article left pending')
   }
   const audience = (c.audience || []).filter(a => a !== FEED_DEFAULT_AUDIENCE_MARKER)
+  // platforms is validated above and then dropped. Existing archive rows keep
+  // the value they were inserted with; this update never writes that column.
   const structured = {
     category: c.category || 'market_metrics',
-    platforms: c.platforms || [],
     // Never leave the marker in place, or the row would be selected again forever.
     audience,
     impact_level: IMPACT_LEVELS.has(c.impactLevel) ? c.impactLevel : 'medium',

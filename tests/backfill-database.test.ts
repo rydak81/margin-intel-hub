@@ -41,6 +41,15 @@ beforeEach(async () => {
     INSERT INTO public.articles(id,title,summary,source_name,published_at,ai_summary,our_take,category,platforms,audience,impact_level,relevant,relevance_score,classified_at,updated_at,image_url)
     VALUES ('art_a','Original title','Original summary','Source','2026-10-01T00:00:00Z','Original AI','Original take','ecommerce',NULL,ARRAY['brand_sellers'],'medium',true,50,'2026-10-01T01:00:00Z','2026-10-01T02:00:00Z','keep.jpg');`)
 })
+test('backfill leaves stored platforms untouched in both modes', async () => {
+  await db.exec("UPDATE public.articles SET platforms=ARRAY['ebay','walmart'] WHERE id='art_a'")
+  const expected = await row()
+  assert.equal(await apply(expected), true)
+  assert.deepEqual((await row()).platforms, ['ebay', 'walmart'])
+  await db.exec("UPDATE public.articles SET ai_summary=NULL,our_take=NULL,key_takeaways=NULL,classified_at=NULL WHERE id='art_a'")
+  assert.equal(await apply(await row(), unclassified, 'unclassified'), true)
+  assert.deepEqual((await row()).platforms, ['ebay', 'walmart'])
+})
 test('atomic update captures exact committed values and preserves untouched fields', async () => {
   const before = await row(); assert.equal(await apply(before), true)
   const a = (await audit())[0], current = await row()
