@@ -1,0 +1,19 @@
+MarketplaceBeta (margin-intel-hub)
+Copyright 2026 Ryan Dacus
+
+The independently runnable core in this repository — the site, the news
+pipeline, the analyst agent and other project-owned core software that runs as the
+MarketplaceBeta service — is licensed under the GNU Affero General
+Public License v3.0 (see LICENSE).
+
+Licensing structure for the wider platform:
+- AGPL-3.0 for the independently runnable core (this repository).
+- Apache-2.0 for independently usable SDKs, MCP client/server tooling
+  and the CLI, each subject to ownership and dependency review before
+  that license is applied.
+- MIT remains an alternative for small independent libraries.
+
+The MarketplaceBeta database — the classified news archive, fee tables,
+forecast ledger, index readings and analyst memory served at
+marketplacebeta.com — is provided
+under its own access terms (see docs/data-access.md).

@@ -161,4 +161,7 @@ scripts/              # SQL migration scripts
 
 ## License
 
-Private repository. All rights reserved.
+MarketplaceBeta’s independently runnable core software is licensed under the
+[GNU Affero General Public License v3.0](LICENSE). See [NOTICE](NOTICE) for
+attribution and [code and data access](docs/data-access.md) for hosted data,
+third-party material and the licensing plan for standalone tools.
