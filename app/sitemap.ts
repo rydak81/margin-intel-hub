@@ -60,16 +60,6 @@ const staticRoutes: MetadataRoute.Sitemap = [
     changeFrequency: 'weekly',
     priority: 0.8,
   },
-  ...([
-    ['tools/repricer', 'app/tools/repricer/page.tsx'],
-    ['tools/repricer/history', 'app/tools/repricer/history/page.tsx'],
-    ['tools/repricer/sourcing', 'app/tools/repricer/sourcing/page.tsx'],
-  ] as const).map(([path, file]) => ({
-    url: `${siteUrl}/${path}`,
-    lastModified: pageDate(file, SITE_SECTIONS_UPDATED),
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
-  })),
   {
     url: `${siteUrl}/pricing`,
     lastModified: pageDate('app/pricing/page.tsx', PRICING_UPDATED),

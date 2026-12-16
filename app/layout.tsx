@@ -66,6 +66,10 @@ export default function RootLayout({
       {/* Written as a plain <link>, not metadata.alternates: pages that set their own canonical would replace a metadata-level feed link. */}
       <head>
         <link rel="alternate" type="application/rss+xml" title="MarketplaceBeta: analysis and fee changes" href="/feed.xml" />
+        {/* Impact (impact.com) site verification for the affiliate program. Impact's
+            checker looks for its non-standard `value` attribute, so the tag is
+            rendered verbatim instead of via metadata.other, which emits `content`. */}
+        <meta name="impact-site-verification" {...{ value: 'a5ef816f-f15c-4f7f-b895-f689d328c182' }} />
       </head>
       <body className="font-sans antialiased text-base">
         {/* The one Organization entity; Articles and Datasets reference it by @id. */}

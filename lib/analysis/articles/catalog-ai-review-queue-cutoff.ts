@@ -87,7 +87,7 @@ export const article = {
       "title": "Replay one real upload window",
       "paragraphs": [
         "Run the [SQLite queue worksheet](/research/catalog-review-queue-2026-12-16.sql). For each interval enter submitted changes, new holds and the number a reviewer could finish. Carry unfinished cases forward. Leave a missing staffing record unknown and rerun with explicit capacity assumptions. Counting missing capacity as available silently clears cases.",
-        "Use shorter intervals if most holds arrive near the end of an hour. Log arrival, first review, resolution and upload cutoff by listing revision. Count reopened cases separately and split long investigations from quick checks. For proposed price changes surfaced by the [MarketplaceBeta repricer](/tools/repricer), the same ledger can track which recommendations still need approval."
+        "Use shorter intervals if most holds arrive near the end of an hour. Log arrival, first review, resolution and upload cutoff by listing revision. Count reopened cases separately and split long investigations from quick checks. Use the same ledger for proposed price changes that still need approval."
       ]
     },
     {

@@ -120,6 +120,7 @@ test('apex and preview hosts are not redirected by the www rule', async () => {
       { source: '/answers/ebay_trading_cards', destination: '/answers/ebay-trading-card-fees', permanent: true },
       { source: '/fees/walmart/cell-phones', destination: '/fees/walmart', permanent: true },
       { source: '/solutions/:path*', destination: '/tools', permanent: true },
+      { source: '/tools/repricer/:path*', destination: '/tools', permanent: true },
       { source: '/partners/:path*', destination: '/articles', permanent: true },
       { source: '/community/:path*', destination: '/articles', permanent: true },
     ],
