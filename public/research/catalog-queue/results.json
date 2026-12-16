@@ -1,0 +1,28 @@
+{
+  "basis": "exhaustive synthetic allocations, no probability weights",
+  "submitted_per_hour": [
+    10,
+    10,
+    10,
+    10
+  ],
+  "slots_per_hour": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "total_held": 8,
+  "opening_pending": 0,
+  "allocations_by_pending_at_cutoff": {
+    "0": 55,
+    "1": 33,
+    "2": 42,
+    "3": 19,
+    "4": 12,
+    "5": 3,
+    "6": 1
+  },
+  "schedules_tested": 165,
+  "independent_sql_agreement": "all four interval balances for every schedule"
+}
