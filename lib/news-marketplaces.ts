@@ -2,9 +2,9 @@
  * Marketplaces a news article actually names.
  *
  * `articles.platforms` is often the feed's default list (`news_sources.platform`),
- * copied onto every item at ingest. Tags and fee links on /news/[id] use this
- * helper instead, and ingest/classify write the same result back. No mention
- * means no tags — not Amazon, eBay, and Walmart.
+ * copied onto every item at ingest. Tags and fee links use this helper instead.
+ * Only a new aggregate insert stores the mention list. Updates of existing rows
+ * do not. No mention means no tags — not Amazon, eBay, and Walmart.
  *
  * A name matches as a whole word, case-insensitive, the same way
  * `countMentions` does in lib/related-links.ts. URLs are removed first so
@@ -78,6 +78,24 @@ export function marketplacesMentioned(input: NewsMentionInput): MentionedMarketp
 /** Platform tags to store. Ignores any feed default; an article that names none stores []. */
 export function newsStoredPlatforms(input: NewsMentionInput): string[] {
   return marketplacesMentioned(input).map(marketplace => marketplace.tag)
+}
+
+export interface ListingArticleText {
+  title?: string | null
+  summary?: string | null
+  aiSummary?: string | null
+  fullContent?: string | null
+  body?: string | null
+}
+
+/** Tags for /news cards. Read from title, summary, and body. Does not use stored platforms. */
+export function listingMarketplaces(article: ListingArticleText): MentionedMarketplace[] {
+  const summary = [article.summary, article.aiSummary].filter((part): part is string => typeof part === 'string' && part.trim() !== '').join('\n')
+  return marketplacesMentioned({
+    title: article.title,
+    summary,
+    body: article.fullContent ?? article.body,
+  })
 }
 
 export interface NewsFeeLink {

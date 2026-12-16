@@ -6,6 +6,31 @@ import { newsStoredPlatforms } from '@/lib/news-marketplaces'
 // exact same prompt and operator-value rules.
 
 /**
+ * Columns the classify cron writes on a row it already selected. `platforms`
+ * is omitted so an enrichment or image refresh cannot replace the archive value.
+ */
+export function buildClassifyCronUpdate(classified: {
+  aiSummary: string
+  category: string
+  audience: string[]
+  impactLevel: string
+  relevant: boolean
+  relevanceScore: number
+  rejectionReason: string | null
+}, now: string): Record<string, unknown> {
+  return {
+    ai_summary: classified.aiSummary,
+    category: classified.category,
+    audience: classified.audience,
+    impact_level: classified.impactLevel,
+    relevant: classified.relevant,
+    relevance_score: Math.round(classified.relevanceScore > 1 ? classified.relevanceScore : (classified.relevanceScore || 0) * 100),
+    rejection_reason: classified.rejectionReason,
+    classified_at: now,
+  }
+}
+
+/**
  * Strip HTML tags from text
  */
 export function stripHTML(html: string): string {
@@ -233,8 +258,8 @@ RULES:
     bottomLine: parsed.bottomLine || '',
     whatThisMeans: parsed.whatThisMeans || null,
     category: parsed.category || 'market_metrics',
-    // The model is asked for platforms, but a feed default or the example list
-    // in the prompt is not a mention. Store only names that appear in the text.
+    // Mention list for callers that insert a new row. Updates of existing rows
+    // must not copy this onto articles.platforms.
     platforms: newsStoredPlatforms({
       title: article.title,
       summary: article.summary,

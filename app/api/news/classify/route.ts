@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
-import { classifyArticle, evaluateOperatorValue, extractKeywords, stripHTML } from '@/lib/news-classification'
-import { newsStoredPlatforms } from '@/lib/news-marketplaces'
+import { buildClassifyCronUpdate, classifyArticle, evaluateOperatorValue, extractKeywords, stripHTML } from '@/lib/news-classification'
 import { generateAndStoreArticleImage } from '@/lib/article-image-generation'
 import { isGoodArticleImage } from '@/lib/article-images'
 import { budgetExhausted } from '@/lib/news-aggregation/pipeline-helpers'
@@ -215,7 +214,7 @@ export async function POST(request: NextRequest) {
                   bottomLine: article.bottom_line || '',
                   whatThisMeans: article.what_this_means || null,
                   category: article.category || 'market_metrics',
-                  platforms: newsStoredPlatforms({ title: article.title, summary: article.summary, body: article.full_content }),
+                  platforms: article.platforms || [],
                   audience: article.audience || [],
                   impactLevel: article.impact_level || 'medium',
                   keyStat: article.key_stat || null,
@@ -227,23 +226,9 @@ export async function POST(request: NextRequest) {
             const cleanSummary = stripHTML(article.summary || '')
             const keywords = extractKeywords(`${article.title} ${classified.aiSummary} ${cleanSummary}`)
 
-            // Phase 1: Core fields
-            const mentionedPlatforms = newsStoredPlatforms({
-              title: article.title,
-              summary: article.summary,
-              body: article.full_content,
-            })
-            const updateData: any = {
-              ai_summary: classified.aiSummary,
-              category: classified.category,
-              platforms: mentionedPlatforms,
-              audience: classified.audience,
-              impact_level: classified.impactLevel,
-              relevant: classified.relevant,
-              relevance_score: Math.round(classified.relevanceScore > 1 ? classified.relevanceScore : (classified.relevanceScore || 0) * 100),
-              rejection_reason: classified.rejectionReason,
-              classified_at: new Date().toISOString()
-            }
+            // Phase 1: Core fields. platforms is not included: this cron only
+            // updates rows that already exist.
+            const updateData: any = buildClassifyCronUpdate(classified, new Date().toISOString())
 
             if (needsFreshArticleImage(article.image_url)) {
               const generatedImage = await generateAndStoreArticleImage({

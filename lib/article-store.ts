@@ -49,7 +49,7 @@ export async function saveArticles(articles: ClassifiedArticle[]): Promise<void>
       relevant: a.relevant,
       relevance_score: a.relevanceScore,
       category: a.category,
-      platforms: a.platforms || [],
+      // platforms is left off the payload so this upsert cannot replace the insert value.
       is_breaking: a.isBreaking || false,
       audience: a.audience || [],
       impact_level: a.impactLevel || 'medium',

@@ -3,7 +3,9 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { NewsFeesAndAnalysis } from '@/components/news-fees-and-analysis'
 import { MARKETPLACES } from '@/lib/marketplace-fees'
-import { marketplacesMentioned, newsFeeLinks, newsStoredPlatforms } from '@/lib/news-marketplaces'
+import { listingMarketplaces, marketplacesMentioned, newsFeeLinks, newsStoredPlatforms } from '@/lib/news-marketplaces'
+import { buildOperatorBriefing } from '@/lib/operator-briefing'
+import type { ClassifiedArticle } from '@/lib/ai-classifier'
 import { relatedAnalysisForNews } from '@/lib/news-article-seo'
 import { countMentions } from '@/lib/related-links'
 
@@ -93,5 +95,56 @@ describe('NewsFeesAndAnalysis', () => {
     expect(html).toContain('Fees and analysis for these marketplaces')
     expect(html.indexOf('href="/fees/amazon"')).toBeLessThan(html.indexOf('href="/fees/ebay"'))
     expect(html).not.toMatch(FORBIDDEN)
+  })
+})
+
+describe('news listing tags', () => {
+  const now = Date.parse('2026-12-16T12:00:00Z')
+  const feed = ['amazon', 'ebay', 'walmart']
+  function article(partial: Partial<ClassifiedArticle> & Pick<ClassifiedArticle, 'id' | 'title'>): ClassifiedArticle {
+    return {
+      summary: '', fullContent: '', aiSummary: '', publishedAt: '2026-12-15T12:00:00Z', sourceName: 'Tamebay',
+      sourceUrl: 'https://example.com/story', category: 'ecommerce', platforms: feed, relevant: true, relevanceScore: 50,
+      isBreaking: false, audience: [], impactLevel: 'medium', impactDetail: '', actionItem: '', keyStat: null,
+      rejectionReason: null, tier: 2, sourceType: 'industry', ...partial,
+    }
+  }
+
+  it('shows marketplaces named in the story, not the stored feed list', () => {
+    const tiktok = article({
+      id: 'art_cgfpgl',
+      title: 'TikTok Shop Account Health Rating update',
+      summary: 'All TikTok Shop sellers need to know about the Account Health Rating change.',
+      fullContent: 'Review your score in Seller Center and follow TikTok Shop policies.',
+    })
+    const toys = article({
+      id: 'art_he7l2z',
+      title: "Santa's workshop 2026 Toys Secrets Revealed",
+      summary: 'OutdoorToys ranked the toys attracting the most searches.',
+      fullContent: 'Collectable cards and social posts are driving wish lists.',
+    })
+    const amazon = article({
+      id: 'art_about',
+      title: 'Amazon opens a new grocery format',
+      summary: 'Amazon said the format reaches more shoppers.',
+      platforms: ['amazon'],
+      sourceName: 'About Amazon',
+    })
+    const social = article({
+      id: 'art_j96ogg',
+      title: 'Google adds new Gemini options for price monitoring',
+      summary: 'Google Pay checkout is part of the Gemini update.',
+      fullContent: 'Follow us on LinkedIn, TikTok, X (formerly Twitter), Facebook and YouTube.',
+      platforms: ['amazon', 'walmart', 'shopify'],
+      sourceName: 'Digital Commerce 360',
+    })
+
+    expect(listingMarketplaces(tiktok).map(item => item.label)).toEqual(['TikTok Shop'])
+    expect(listingMarketplaces(toys)).toEqual([])
+    expect(listingMarketplaces(amazon).map(item => item.tag)).toEqual(['amazon'])
+    expect(listingMarketplaces(social)).toEqual([])
+
+    const { briefing } = buildOperatorBriefing([tiktok, toys], now)
+    expect(briefing.signals.map(signal => signal.platforms)).toEqual([['TikTok Shop'], []])
   })
 })

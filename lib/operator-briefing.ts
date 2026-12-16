@@ -1,5 +1,6 @@
 import type { ClassifiedArticle } from '@/lib/ai-classifier'
 import { datedSummary, recentArticles } from '@/lib/news-freshness'
+import { listingMarketplaces } from '@/lib/news-marketplaces'
 
 export function buildOperatorBriefing(input: ClassifiedArticle[], now = Date.now()) {
   const articles = recentArticles(input, 7, now).slice(0, 120)
@@ -31,7 +32,7 @@ export function buildOperatorBriefing(input: ClassifiedArticle[], now = Date.now
         articleId: a.id, title: a.title,
         summary: datedSummary(clean(a.aiSummary || a.summary), a.publishedAt, now),
         whyItMatters: 'Decision prompt: confirm which of your channels, products, costs, or workflows this report affects before acting.',
-        source: a.sourceName, publishedAt: a.publishedAt, platforms: a.platforms || [], impactLevel: a.impactLevel,
+        source: a.sourceName, publishedAt: a.publishedAt, platforms: listingMarketplaces(a).map(marketplace => marketplace.label), impactLevel: a.impactLevel,
       })),
       categoryMix: [...counts.entries()].sort((a,b) => b[1]-a[1]).slice(0,5).map(([label,count]) => ({ label: label.replace(/_/g, ' '), count })),
     },
