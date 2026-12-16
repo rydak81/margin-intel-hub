@@ -40,7 +40,8 @@ DECLARE
   expected_row public.articles;
   next_row public.articles;
   changed_row public.articles;
-  write_keys TEXT[] := ARRAY['category', 'platforms', 'audience', 'impact_level', 'relevant', 'relevance_score', 'rejection_reason']::text[];
+  -- platforms is not a write key. Existing archive rows keep the value from insert.
+  write_keys TEXT[] := ARRAY['category', 'audience', 'impact_level', 'relevant', 'relevance_score', 'rejection_reason']::text[];
   before_values JSONB;
   after_values JSONB;
 BEGIN
@@ -83,7 +84,6 @@ BEGIN
   -- the UPDATE or INSERT rolls back both; zero affected rows never creates an audit.
   UPDATE public.articles SET
     category = next_row.category,
-    platforms = next_row.platforms,
     audience = next_row.audience,
     impact_level = next_row.impact_level,
     relevant = next_row.relevant,
@@ -117,7 +117,8 @@ DECLARE
   current_row public.articles;
   next_row public.articles;
   changed_row public.articles;
-  write_keys TEXT[] := ARRAY['category', 'platforms', 'audience', 'impact_level', 'relevant', 'relevance_score', 'rejection_reason']::text[];
+  -- platforms is not a write key. Existing archive rows keep the value from insert.
+  write_keys TEXT[] := ARRAY['category', 'audience', 'impact_level', 'relevant', 'relevance_score', 'rejection_reason']::text[];
 BEGIN
   SELECT * INTO audit_row FROM public.article_classification_audit WHERE id = p_audit_id;
   IF NOT FOUND THEN RETURN 'not_found'; END IF;
@@ -135,13 +136,13 @@ BEGIN
     RETURN 'conflict';
   END IF;
   IF audit_row.mode = 'unclassified' THEN write_keys := write_keys || ARRAY['ai_summary', 'our_take', 'key_takeaways', 'bottom_line', 'what_this_means', 'key_stat', 'classified_at']::text[]; END IF;
-  IF NOT (audit_row.before ?& write_keys) OR (audit_row.before - write_keys) <> '{}'::jsonb THEN
+  -- Historical audits may still carry platforms. It is ignored, not restored.
+  IF NOT (audit_row.before ?& write_keys) OR (audit_row.before - write_keys - 'platforms') <> '{}'::jsonb THEN
     RAISE EXCEPTION 'Incomplete restoration snapshot';
   END IF;
   next_row := jsonb_populate_record(current_row, audit_row.before);
   UPDATE public.articles SET
     category = next_row.category,
-    platforms = next_row.platforms,
     audience = next_row.audience,
     impact_level = next_row.impact_level,
     relevant = next_row.relevant,

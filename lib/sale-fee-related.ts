@@ -34,7 +34,7 @@ export function saleFeeRelatedAnalysis(
   slug: MarketplaceSlug,
   articles?: AnalysisArticle[],
 ): AnalysisArticle[] {
-  return relatedAnalysisForMarketplace(slug, SALE_FEE_RELATED_ANALYSIS_LIMIT, articles)
+  return relatedAnalysisForMarketplace(slug, SALE_FEE_RELATED_ANALYSIS_LIMIT, articles).slice(0, SALE_FEE_RELATED_ANALYSIS_LIMIT)
 }
 
 /**

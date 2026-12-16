@@ -64,3 +64,9 @@ Rollback: pause the external task to stop future releases; revert the specific c
 ## Signal AI evidence handoff
 
 Signal adds a separate, private AI evidence library in the existing MarketplaceBeta database: schema `ai_research`, with its versioned runbook under `research/ai-observatory/`. Before choosing an AI article, inspect recent `reports`, `report_claims`, `claim_evidence`, `document_versions` and `documents` from that schema through the authorized connector. Treat these as research inputs, not publication approval. Reopen primary sources behind material claims, preserve the report cutoff and method, and apply every existing privacy, content, testing and publication gate above. Do not expose private tables directly through the public website. Signal runs daily around 7am America/New_York; this publishing desk retains its existing cadence. If a new Signal run is unavailable or partial, use the latest adequate verified evidence or record a hold.
+
+## Turning a finding into an operator test
+
+Start with a decision a named operator can make. Put an accessible figure beside the claim it explains, with units, dates, a caption and inspectable aggregate values. Test a proposed workflow on a synthetic fixture or a permitted observed cohort. Report the actual result and the boundary of the inference once in the methods. Use the existing editorial attribution.
+
+For an automation story, give the reader a copyable prompt, the minimum input fields, a known-answer test, and a concrete first pilot. Include an example of missing or conflicting data and what the agent should do with it. Link machine-readable results to the canonical report and retain an executable reference when it makes the result reproducible. Evaluate operational performance before drawing conclusions about profit.

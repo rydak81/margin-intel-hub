@@ -1,0 +1,32 @@
+{
+  "basis": "synthetic",
+  "opening_pending": 0,
+  "interval_unit": "hour",
+  "cutoff": "end of interval 4",
+  "intervals": [
+    {
+      "interval": 1,
+      "submitted": 10,
+      "held": 0,
+      "slots": 2
+    },
+    {
+      "interval": 2,
+      "submitted": 10,
+      "held": 0,
+      "slots": 2
+    },
+    {
+      "interval": 3,
+      "submitted": 10,
+      "held": 0,
+      "slots": 2
+    },
+    {
+      "interval": 4,
+      "submitted": 10,
+      "held": 8,
+      "slots": 2
+    }
+  ]
+}

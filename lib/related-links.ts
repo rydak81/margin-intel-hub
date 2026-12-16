@@ -27,7 +27,7 @@ export const RELATED_FEE_COMPARE = { href: FEE_BY_PRICE_PATH, label: FEE_BY_PRIC
 
 /** Short answer linked from the two eBay trading-card calculators. The shared Related block stays marketplace-wide. */
 export const EBAY_TRADING_CARD_ANSWER = {
-  href: '/answers/ebay_trading_cards',
+  href: '/answers/ebay-trading-card-fees',
   label: "What are eBay's trading card fees?",
 } as const
 
@@ -82,9 +82,64 @@ export function analysisMarketplaces(a: ArticleText, marketplaces: readonly Mark
   )
 }
 
+/**
+ * Analyses published on or after this day stay linked from a fee hub even
+ * when the newest-match cap would drop them. Shipping and customs pieces
+ * that never name a marketplace are included too.
+ */
+export const RECENT_ANALYSIS_SINCE = '2026-12-01'
+
+const SHIPPING_TOPIC = /(?<![A-Za-z0-9])(?:usps|parcel|shipping)(?![A-Za-z0-9])/i
+const CUSTOMS_TOPIC = /(?<![A-Za-z0-9])(?:customs|tariffs?|import(?:ing|er)?|de minimis|duties|duty|ctpat)(?![A-Za-z0-9])/i
+
+/**
+ * Shipping and customs pieces that do not name a marketplace still need one
+ * fee hub. Amazon is that hub: postage, mail entry and import duty are landed
+ * cost beside the Amazon fee table.
+ */
+const UNMATCHED_TOPIC_HUB = { shipping: 'amazon', customs: 'amazon' } as const satisfies Record<string, MarketplaceSlug>
+
+function topicText(article: Pick<AnalysisArticle, 'slug' | 'tags'>): string {
+  return [article.slug.replace(/-/g, ' '), ...article.tags].join('\n')
+}
+
+/** Shipping or customs, from the slug and tags only. A marketplace name in the body is not a topic. */
+export function unmatchedAnalysisTopic(article: Pick<AnalysisArticle, 'slug' | 'tags'>): 'shipping' | 'customs' | null {
+  const text = topicText(article)
+  if (SHIPPING_TOPIC.test(text)) return 'shipping'
+  if (CUSTOMS_TOPIC.test(text)) return 'customs'
+  return null
+}
+
+const peerGroupCache = new WeakMap<AnalysisArticle, string>()
+
+/**
+ * Peer group for analysis-to-analysis links. A marketplace the piece covers
+ * wins (fee-table order). Otherwise shipping, customs, or research.
+ */
+export function analysisPeerGroup(article: AnalysisArticle): string {
+  const cached = peerGroupCache.get(article)
+  if (cached) return cached
+  const markets = analysisMarketplaces(article)
+  const group = markets.length > 0 ? markets[0].slug : (unmatchedAnalysisTopic(article) ?? 'research')
+  peerGroupCache.set(article, group)
+  return group
+}
+
 /** Up to `limit` most recent analysis articles covering a marketplace (newest first). */
 export function relatedAnalysisForMarketplace(slug: MarketplaceSlug, limit = RELATED_ANALYSIS_LIMIT, articles: AnalysisArticle[] = latestAnalysis()): AnalysisArticle[] {
-  return articles.filter(a => analysisMarketplaces(a).some(m => m.slug === slug)).slice(0, limit)
+  const ordered = latestAnalysis(articles.length, articles)
+  const matching = ordered.filter(a => analysisMarketplaces(a).some(m => m.slug === slug))
+  const head = matching.slice(0, limit)
+  const seen = new Set(head.map(a => a.slug))
+  const recentCovered = matching.filter(a => !seen.has(a.slug) && a.publishedOn >= RECENT_ANALYSIS_SINCE)
+  for (const article of recentCovered) seen.add(article.slug)
+  const landedCost = ordered.filter(a => {
+    if (seen.has(a.slug) || a.publishedOn < RECENT_ANALYSIS_SINCE || analysisMarketplaces(a).length > 0) return false
+    const topic = unmatchedAnalysisTopic(a)
+    return topic !== null && UNMATCHED_TOPIC_HUB[topic] === slug
+  })
+  return [...head, ...recentCovered, ...landedCost]
 }
 
 /**
@@ -259,6 +314,37 @@ function withHolidayHub(article: Pick<AnalysisArticle, 'tags' | 'publishedOn'>, 
 export function holidayAnalysisReading(article: AnalysisArticle): AnalysisReadingLink[] | null {
   if (!isHolidayAnalysis(article) || isEbayAnalysis(article) || isEtsyAnalysis(article)) return null
   return [holidayHubReadingLink()]
+}
+
+/**
+ * Other analysis in the same peer group. Recent pieces are listed newest first,
+ * and a recent piece also links the newest older one in the group so a topic
+ * with a single new article still has a sibling. Null for eBay and Etsy
+ * analysis, which already list every sibling. Null when there is nothing to add.
+ */
+export function peerAnalysisReading(
+  article: AnalysisArticle,
+  articles: readonly AnalysisArticle[] = latestAnalysis(),
+): AnalysisReadingLink[] | null {
+  if (isEbayAnalysis(article) || isEtsyAnalysis(article)) return null
+  const group = analysisPeerGroup(article)
+  const others = latestAnalysis(articles.length, articles).filter(a => a.slug !== article.slug && analysisPeerGroup(a) === group)
+  const recent = others.filter(a => a.publishedOn >= RECENT_ANALYSIS_SINCE)
+  const anchor = article.publishedOn >= RECENT_ANALYSIS_SINCE
+    ? others.find(a => a.publishedOn < RECENT_ANALYSIS_SINCE)
+    : undefined
+  const picked = anchor ? [...recent, anchor] : recent
+  if (picked.length === 0) return null
+  return picked.map(analysisReadingLink)
+}
+
+/** Peer links on a page that does not already render an eBay, Etsy or holiday related-reading block. */
+export function visiblePeerReading(
+  article: AnalysisArticle,
+  articles: readonly AnalysisArticle[] = latestAnalysis(),
+): AnalysisReadingLink[] | null {
+  if (isHolidayAnalysis(article)) return null
+  return peerAnalysisReading(article, articles)
 }
 
 function feeReadingLinks(article: AnalysisArticle, marketplace: FeeMarketplace, hrefs: string[]): AnalysisReadingLink[] {
