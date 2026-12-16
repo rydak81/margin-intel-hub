@@ -41,6 +41,8 @@ import { article as a23 } from '@/lib/analysis/articles/ai-product-gallery-relea
 
 import { article as a24 } from '@/lib/analysis/articles/catalog-ai-review-queue-cutoff'
 
+import { article as a25 } from '@/lib/analysis/articles/2026-ecommerce-archive-year-in-review'
+
 /** Research reports, in their published order. New reports are appended. See CONTRIBUTING.md. */
 export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a0,
@@ -68,4 +70,5 @@ export const RESEARCH_ARTICLES: AnalysisArticle[] = [
   a22,
   a23,
   a24,
+  a25,
 ]

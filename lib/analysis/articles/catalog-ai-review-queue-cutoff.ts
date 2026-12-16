@@ -3,14 +3,14 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 export const article = {
   "slug": "catalog-ai-review-queue-cutoff",
   "seoTitle": "Can your catalog review queue clear before cutoff?",
-  "metaDescription": "Replay two catalog queues with the same automation rate. A SQLite worksheet shows which listing decisions are still waiting when the upload closes.",
+  "metaDescription": "Explore 165 tested catalog schedules, then give your AI assistant a working replay, example input and acceptance tests for your own upload cutoff.",
   "headline": "Your listing agent routes 80% automatically. Will the catalog make cutoff?",
-  "dek": "A catalog team can budget enough review slots for the day and still miss its upload. Replay the arrival times of the exceptions to see why.",
+  "dek": "We replayed every way eight exceptions could arrive across four supplier batches. The same staff and automation rate cleared the queue in 55 of 165 schedules. Here is how to run the test on your next upload.",
   "publishedOn": "2026-12-16",
   "updatedOn": "2026-12-16",
   "author": "MarketplaceBeta Research",
   "reviewMode": "automated",
-  "readTime": "4 min",
+  "readTime": "6 min",
   "tags": [
     "Ecommerce AI",
     "Catalog operations",
@@ -62,10 +62,23 @@ export const article = {
       }
     },
     {
+      "id": "experiment",
+      "title": "What happens between the two extremes?",
+      "paragraphs": [
+        "Imagine the supplier changes a drill listing from a single tool to a two-pack. The carton manifest still says one. Your agent holds the revision. That is the right call, but the catalog lead still needs to know whether someone can check the carton before the upload closes.",
+        "We kept the forty submissions, eight holds and four two-slot review periods fixed, then ran every possible allocation of those holds across the four hours. A Python implementation and the original SQLite replay agreed on all 660 end-of-hour balances. Fifty-five schedules closed with an empty queue. In the other 110, at least one listing missed cutoff. These are counts of possible schedules. Your supplier’s delivery pattern determines which ones matter in practice."
+      ],
+      "figure": {
+        "src": "/research/catalog-queue/cutoff.svg",
+        "alt": "Schedules by cases pending at cutoff: zero, 55 schedules; one, 33; two, 42; three, 19; four, 12; five, 3; six, 1.",
+        "caption": "Each schedule appears once. Every schedule has the same 80% automatic routing rate and eight review slots."
+      }
+    },
+    {
       "id": "decision",
       "title": "Choose the intervention from the queue",
       "paragraphs": [
-        "In the late case, adding a third slot in every hour clears just one additional case by cutoff. Moving the supplier file earlier can make existing slots usable, provided the file is complete and earlier review results stay valid. If timing is fixed, compare staffing the final hour with carrying the six unresolved changes into the next upload. Keep the prior approved pack count in place until the conflict is resolved.",
+        "Suppose the late supplier file is the one you actually receive. Moving two early slots into the last hour leaves four cases pending instead of six, at the same total capacity. Having the supplier submit the eight exceptions one hour earlier also leaves four pending. Adding a third reviewer slot in every hour costs four extra slots and still leaves five pending. Ask the supplier about file timing before buying another shift.",
         "Track two different failures. A correctly held listing can miss its deadline, and an automatically routed listing can carry a wrong pack count. Clearing the queue by loosening the rule can hide the second failure. Sample the automatic decisions against the source record and record the reviewer’s correction separately."
       ]
     },
@@ -78,11 +91,19 @@ export const article = {
       ]
     },
     {
+      "id": "agent",
+      "title": "Build a cutoff assistant for your next upload",
+      "paragraphs": [
+        "Give a code-capable assistant the [build prompt](/research/catalog-queue/build-prompt.txt), [example input](/research/catalog-queue/example.json) and [Python replay](/research/catalog-queue/replay.py). Start with the example. The assistant should return six pending cases, identify three hours of unused capacity, and reproduce both four-pending interventions. An assistant that carries idle capacity into a later hour fails the test.",
+        "For a pilot, the catalog lead exports timestamps and outcomes for one completed upload. The staffing owner supplies capacity by interval, including breaks. Use anonymous revision keys to remove retries. Choose intervals short enough to preserve the order of arrivals and reviews. Run the assistant beside the next upload and compare its predicted backlog with the actual unresolved revisions. If the gap concentrates in one hour, check task duration and within-hour arrival times before changing the routing rule.",
+        "For a spending decision, enter the incremental staffing cost and count the extra revisions actually cleared. Compare cost per additional on-time revision across options. Attach gross margin only when an order can be linked to the affected revision and you have a defensible baseline. A cleared revision alone earns no dollar credit."
+      ]
+    },
+    {
       "id": "method",
       "title": "Scope and reuse",
       "paragraphs": [
-        "The December 16 MarketplaceBeta research brief (12:05 UTC cutoff) prompted this scheduling test. The SQLite replay uses two complete synthetic schedules with known inputs for every hour. No model, seller records or reviewer performance were tested. The example measures pending work at cutoff and supplies no estimate of routing accuracy or labor savings.",
-        "To reuse the worksheet, cite MarketplaceBeta Research, December 16, 2026 and this article’s canonical URL. Preserve the synthetic label until you substitute observed arrivals and capacity."
+        "The synthetic experiment starts empty, gives each case the same review time and ends after four hours. Reopened cases and varying review times belong in a separate replay. The December 16 research brief supplied the question. The [distribution in JSON](/research/catalog-queue/results.json) and [cross-check script](/research/catalog-queue/check.py) reproduce the figure with the original SQL. Cite MarketplaceBeta Research, December 16, 2026 and the canonical article URL when reusing it."
       ]
     }
   ],
