@@ -1,4 +1,5 @@
 import { callAIForJSON } from '@/lib/ai-client'
+import { newsStoredPlatforms } from '@/lib/news-marketplaces'
 
 // Shared by the /api/news/classify cron and the one-off archive backfill
 // (/api/news/backfill-classify). Moved verbatim from the classify route so both use the
@@ -232,7 +233,13 @@ RULES:
     bottomLine: parsed.bottomLine || '',
     whatThisMeans: parsed.whatThisMeans || null,
     category: parsed.category || 'market_metrics',
-    platforms: parsed.platforms || [],
+    // The model is asked for platforms, but a feed default or the example list
+    // in the prompt is not a mention. Store only names that appear in the text.
+    platforms: newsStoredPlatforms({
+      title: article.title,
+      summary: article.summary,
+      body: article.full_content,
+    }),
     audience: parsed.audience || [],
     impactLevel: parsed.impactLevel || 'medium',
     keyStat: parsed.keyStat || null,

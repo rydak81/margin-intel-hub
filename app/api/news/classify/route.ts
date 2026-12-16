@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { classifyArticle, evaluateOperatorValue, extractKeywords, stripHTML } from '@/lib/news-classification'
+import { newsStoredPlatforms } from '@/lib/news-marketplaces'
 import { generateAndStoreArticleImage } from '@/lib/article-image-generation'
 import { isGoodArticleImage } from '@/lib/article-images'
 import { budgetExhausted } from '@/lib/news-aggregation/pipeline-helpers'
@@ -214,7 +215,7 @@ export async function POST(request: NextRequest) {
                   bottomLine: article.bottom_line || '',
                   whatThisMeans: article.what_this_means || null,
                   category: article.category || 'market_metrics',
-                  platforms: article.platforms || [],
+                  platforms: newsStoredPlatforms({ title: article.title, summary: article.summary, body: article.full_content }),
                   audience: article.audience || [],
                   impactLevel: article.impact_level || 'medium',
                   keyStat: article.key_stat || null,
@@ -227,10 +228,15 @@ export async function POST(request: NextRequest) {
             const keywords = extractKeywords(`${article.title} ${classified.aiSummary} ${cleanSummary}`)
 
             // Phase 1: Core fields
+            const mentionedPlatforms = newsStoredPlatforms({
+              title: article.title,
+              summary: article.summary,
+              body: article.full_content,
+            })
             const updateData: any = {
               ai_summary: classified.aiSummary,
               category: classified.category,
-              platforms: classified.platforms,
+              platforms: mentionedPlatforms,
               audience: classified.audience,
               impact_level: classified.impactLevel,
               relevant: classified.relevant,
