@@ -1,0 +1,11 @@
+{
+  "month": "2026-11",
+  "store_plan": "none",
+  "allowance": 250,
+  "rate_usd": 0.35,
+  "allowance_events": 260,
+  "events_over_allowance": 10,
+  "simple_insertion_fee_estimate_usd": 3.5,
+  "separate_review_events": 0,
+  "scope": "Ordinary eligible fixed-price listing events only. Exclusions, upgrades, second categories, promotions, auction credits and select-category allowances require separate review."
+}

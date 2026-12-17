@@ -1,0 +1,33 @@
+Build a private listing-event audit assistant around the supplied audit.py contract.
+
+Goal
+Estimate ordinary fixed-price insertion fees from listing events for one completed calendar month, then reconcile the estimate to the seller's own eBay Payments fee lines. Do not infer fees from the number of live listings.
+
+Inputs
+1. A seller-provided export with one row per listing event. Minimum fields: anonymous listing_id, event_at, event_type, format, category, store_plan, and insertion_fee_from_statement when available.
+2. example.json and expected.json from this package.
+3. audit.py unchanged as the deterministic arithmetic layer.
+
+Rules for the first pilot
+- Map only new_listing, relist, renewal, and early_ended into eligible_event_counts.
+- Preserve every unrecognized event type in unknown_events with its anonymous listing_id.
+- Keep excluded categories, second categories, optional upgrades, promotion credits, auction-style credits, and select-category allowances out of the simple estimate. Report them in separate_review.
+- Never upload buyer names, addresses, messages, order details, or other customer data.
+- Never replace a missing value with zero. Mark it unknown.
+- The model may map rows and explain discrepancies. audit.py owns the arithmetic.
+
+Acceptance test
+Run: python3 audit.py example.json --expect expected.json
+It must report PASS and return 260 allowance events, 10 events over the allowance, and a $3.50 simple estimate. Reject the build if it changes those results.
+
+Pilot output
+Return:
+1. the normalized event ledger;
+2. the audit.py JSON result;
+3. unknown_events and separate_review with listing IDs;
+4. statement insertion-fee total;
+5. the dollar and event-count difference;
+6. the first five listing IDs that explain the difference;
+7. an explicit recommendation: keep manual, investigate, or advance to a second-month shadow test.
+
+Do not recommend a Store plan from insertion fees alone. A Store comparison also needs subscription cost, final value fees, category mix, listing format, and any seller-specific terms.
