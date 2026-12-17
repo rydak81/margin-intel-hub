@@ -187,6 +187,18 @@ describe('eBay analysis related reading', () => {
     expect(renderToStaticMarkup(createElement(AnalysisEbayReading, { article: other }))).toBe('')
   })
 
+  it('links the insertion-fee answer from that analysis page', () => {
+    const insertion = ANALYSIS_ARTICLES.find(a => a.slug === 'ebay-insertion-fee-250-listings-2026')!
+    const links = ebayAnalysisRelated(insertion)!
+    const answer = links.find(link => link.href === '/answers/ebay-insertion-fee')
+    expect(answer).toEqual({ href: '/answers/ebay-insertion-fee', label: 'What is the eBay insertion fee?', note: 'Answer' })
+    expect(links.filter(link => link.href === '/answers/ebay-insertion-fee')).toHaveLength(1)
+    expect(links.map(link => link.href)).toContain('/fees/ebay')
+    const html = renderToStaticMarkup(createElement(AnalysisEbayReading, { article: insertion }))
+    expect(html).toContain('href="/answers/ebay-insertion-fee"')
+    expect(html).toContain('What is the eBay insertion fee?')
+  })
+
   it('picks up a later eBay article without a hand-maintained list', () => {
     const fixture = article({
       slug: 'ebay-fixture-fees',

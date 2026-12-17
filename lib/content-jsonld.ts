@@ -85,7 +85,7 @@ export function answerCanonicalUrl(slug: string): string {
  * The accepted answer text is `directAnswer`, the paragraph rendered on the page.
  * Breadcrumb: Home > Answers > this page.
  */
-export function answerPageJsonLd(page: { slug: string; question: string; directAnswer: string }) {
+export function answerPageJsonLd(page: { slug: string; question: string; directAnswer: string; faqs?: { question: string; answer: string }[] }) {
   const url = answerCanonicalUrl(page.slug)
   return [
     breadcrumbJsonLd([
@@ -102,6 +102,11 @@ export function answerPageJsonLd(page: { slug: string; question: string; directA
           name: page.question,
           acceptedAnswer: { '@type': 'Answer' as const, text: page.directAnswer },
         },
+        ...(page.faqs ?? []).map(item => ({
+          '@type': 'Question' as const,
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer' as const, text: item.answer },
+        })),
       ],
     },
   ]

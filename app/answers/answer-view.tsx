@@ -73,6 +73,20 @@ export function AnswerView({ page }: { page: AnswerPage }) {
             ))}
           </p>
 
+          {page.faqs && page.faqs.length > 0 ? (
+            <section id="faq" className="mt-10">
+              <h2 className="text-2xl font-bold text-slate-900 dark:text-white">FAQ</h2>
+              <dl className="mt-4 space-y-5">
+                {page.faqs.map(item => (
+                  <div key={item.question}>
+                    <dt className="font-semibold text-slate-900 dark:text-white">{item.question}</dt>
+                    <dd className="mt-1 leading-relaxed text-slate-600 dark:text-slate-300">{item.answer}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          ) : null}
+
           {page.examples.map(example => (
             <section key={example.heading} className="mt-10">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Hypothetical worked example: {example.heading}</h2>

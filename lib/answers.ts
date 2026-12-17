@@ -21,6 +21,8 @@ export const CHECKED_ON_2026_11_25 = '2026-11-25'
 export const CHECKED_ON_2026_12_07 = '2026-12-07'
 /** Sitemap date for the eBay sale answer. The basic selling-fees page was re-read on this day. */
 export const CHECKED_ON_2026_12_11 = '2026-12-11'
+/** Sitemap date for the insertion-fee answer. The analysis re-read eBay's listing-fee pages on this day. */
+export const CHECKED_ON_2026_12_17 = '2026-12-17'
 /** Seller Central rate card transcription date. The logged-out help page did not return the table on CHECKED_ON. */
 export const FBA_TIER_READ_ON = '2026-10-21'
 
@@ -30,6 +32,8 @@ export const ETSY_FEES_POLICY = 'https://www.etsy.com/legal/fees/'
 export const ETSY_PROCESSING_HELP = 'https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy'
 export const EBAY_FEES_HELP = 'https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822'
 export const EBAY_STORE_FEES_HELP = 'https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809'
+export const EBAY_SELLER_CENTER_FEES = 'https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees'
+export const EBAY_FREE_LISTINGS_HELP = 'https://www.ebay.com/help/selling/listings/listing-tips/free-listings?id=4163'
 export const AMAZON_PRICING = 'https://sell.amazon.com/pricing'
 export const AMAZON_2027_UPDATE = 'https://sellingpartners.aboutamazon.com/update-to-us-referral-and-fulfillment-by-amazon-fees-for-2027'
 export const AMAZON_FBA_RATE_CARD = 'https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW?locale=en-US'
@@ -45,6 +49,7 @@ export const TIKTOK_SELLER_HOME_URL = 'https://seller.tiktok.com/'
  * The TikTok Shop referral fee table was re-read on CHECKED_ON_2026_12_07.
  * The Amazon 2027 FBA slug returned 200 on marketplacebeta.com on 2026-11-20 at 9:40 PM ET.
  * The trading-card slug returned 200 on marketplacebeta.com on 2026-11-25.
+ * The insertion-fee analysis is published in this build (2026-12-17).
  */
 export const LIVE_ANALYSIS_SLUGS = [
   'etsy-offsite-ads-fees-2026',
@@ -57,6 +62,7 @@ export const LIVE_ANALYSIS_SLUGS = [
   'tiktok-shop-referral-fee-6-or-8-percent',
   'amazon-2027-fba-fee-changes-storage-low-inventory',
   'ebay-trading-card-fees-2026-store-break-even',
+  'ebay-insertion-fee-250-listings-2026',
 ] as const
 
 export type AnswerMarketplace = 'etsy' | 'amazon' | 'ebay' | 'walmart' | 'tiktok-shop'
@@ -99,6 +105,13 @@ export interface AnswerPage {
   checks: string[]
   feeLinks: AnswerLink[]
   analysisSlugs: string[]
+  /** Extra questions after the direct answer. The direct answer stays the first FAQPage entity. */
+  faqs?: AnswerFaq[]
+}
+
+export interface AnswerFaq {
+  question: string
+  answer: string
 }
 
 const cents = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100
@@ -125,6 +138,30 @@ export const EBAY_ORDER_FEE_SMALL_UP_TO = ebay.smallOrderFee!.upTo
 export const EBAY_ORDER_FEE_STANDARD = ebay.perOrderFee!
 /** Most-categories marginal tail: 2.35% on the portion of one item over $7,500. */
 export const EBAY_MOST_TAIL_PCT = ebayMost.tiers![1].pct
+/**
+ * No-Store zero insertion fee allowance and the per-listing rate after it.
+ * Seller Center and the selling fees page, as quoted in the Dec 17, 2026 insertion-fee analysis.
+ * Starter and Basic rates are from that analysis's Store table.
+ */
+export const EBAY_INSERTION_FREE_ALLOWANCE = 250
+export const EBAY_INSERTION_FEE_NO_STORE = 0.35
+export const EBAY_INSERTION_FEE_STARTER = 0.3
+export const EBAY_INSERTION_FEE_BASIC = 0.25
+export const EBAY_BASIC_FIXED_PRICE_ALLOWANCE = 1000
+
+function insertionCharge(events: number, allowance: number, rate: number) {
+  const over = Math.max(0, events - allowance)
+  return { events, allowance, over, rate, fee: cents(over * rate) }
+}
+
+const insertionRenewals = insertionCharge(300, EBAY_INSERTION_FREE_ALLOWANCE, EBAY_INSERTION_FEE_NO_STORE)
+const insertionMixed = insertionCharge(260, EBAY_INSERTION_FREE_ALLOWANCE, EBAY_INSERTION_FEE_NO_STORE)
+const insertion400NoStore = insertionCharge(400, EBAY_INSERTION_FREE_ALLOWANCE, EBAY_INSERTION_FEE_NO_STORE)
+const insertion400Starter = insertionCharge(400, EBAY_INSERTION_FREE_ALLOWANCE, EBAY_INSERTION_FEE_STARTER)
+const insertion400Basic = insertionCharge(400, EBAY_BASIC_FIXED_PRICE_ALLOWANCE, EBAY_INSERTION_FEE_BASIC)
+const INSERTION_STALE_RENEWALS = 100
+const insertionStaleMonth = cents(INSERTION_STALE_RENEWALS * EBAY_INSERTION_FEE_NO_STORE)
+const insertionStaleYear = cents(insertionStaleMonth * 12)
 
 const FBA_ROW = STANDARD_ROWS.find(r => r.tier === 'Small standard' && r.weight === '6+ to 8 oz')!
 
@@ -885,6 +922,87 @@ export const ANSWER_PAGES: AnswerPage[] = [
     ],
     analysisSlugs: ['ebay-per-order-fee-2026-under-10', 'etsy-vs-ebay-fees-2026-20-50-100'],
   },
+  {
+    slug: 'ebay-insertion-fee',
+    question: 'What is the eBay insertion fee?',
+    description: 'Without a Store, eBay gives 250 free listings a month, then charges $0.35 per listing. Relists and renewals count.',
+    directAnswer: "Without a Store, eBay gives up to 250 zero insertion fee listings each month. After that allowance, the insertion fee is $0.35 per listing, charged whether or not the item sells. New listings, relists, and each monthly Good 'Til Cancelled renewal all count toward the 250.",
+    marketplace: 'ebay',
+    jobs: ['fees'],
+    sources: [
+      { name: "eBay's Seller Center fees page", url: EBAY_SELLER_CENTER_FEES, checkedOn: CHECKED_ON_2026_12_17 },
+      { name: "eBay's selling fees page", url: EBAY_FEES_HELP, checkedOn: CHECKED_ON_2026_12_17 },
+      { name: "eBay's zero insertion fee listings page", url: EBAY_FREE_LISTINGS_HELP, checkedOn: CHECKED_ON_2026_12_17 },
+      { name: "eBay's Store selling fees page", url: EBAY_STORE_FEES_HELP, checkedOn: CHECKED_ON_2026_12_17 },
+    ],
+    examples: [
+      {
+        heading: "300 Good 'Til Cancelled renewals, no Store",
+        caption: "Hypothetical no-Store month in which 300 Good 'Til Cancelled listings renew and no new listing is created. eBay's zero insertion fee page counts each monthly renewal. Our arithmetic on the $0.35 rate: 50 events past the 250 allowance. This is not an eBay invoice figure.",
+        lines: [
+          line('Monthly renewals', String(insertionRenewals.events), "Good 'Til Cancelled listings that renew once in the month."),
+          line('Zero insertion fee allowance', String(insertionRenewals.allowance), 'No Store. Auction-style and fixed price share this allowance.'),
+          line('Events over the allowance', String(insertionRenewals.over), `${insertionRenewals.events} − ${insertionRenewals.allowance}. Ending a listing early does not give any of these back.`),
+          line('Insertion fee', usd(insertionRenewals.fee), `${insertionRenewals.over} × ${usd(EBAY_INSERTION_FEE_NO_STORE)}. Charged per listing whether or not the item sells.`),
+        ],
+      },
+      {
+        heading: '200 renewals and 60 new listings',
+        caption: "Hypothetical no-Store month: 200 Good 'Til Cancelled renewals, then 60 new fixed-price listings in a category that qualifies for the allowance. Our arithmetic, the same case as the insertion-fee analysis: 260 events, 10 past the allowance.",
+        lines: [
+          line("Good 'Til Cancelled renewals", '200', 'Each renewal counts toward the monthly allocation.'),
+          line('New fixed-price listings', '60', 'New auction-style or fixed-price listings also count.'),
+          line('Listing events', String(insertionMixed.events), '200 + 60. The live-listing count can be lower than this.'),
+          line('Events over the allowance', String(insertionMixed.over), `${insertionMixed.events} − ${insertionMixed.allowance}.`),
+          line('Insertion fee', usd(insertionMixed.fee), `${insertionMixed.over} × ${usd(EBAY_INSERTION_FEE_NO_STORE)}.`),
+        ],
+      },
+      {
+        heading: '400 listing events',
+        caption: 'Hypothetical 400 listing events in a month, fixed price, in a category that is not excluded and is not a select category. The subscription is not included. Rates are the no-Store, Starter, and Basic rows in the insertion-fee analysis.',
+        lines: [
+          line('No Store', usd(insertion400NoStore.fee), `${usd(EBAY_INSERTION_FEE_NO_STORE)} after ${EBAY_INSERTION_FREE_ALLOWANCE}. ${insertion400NoStore.over} × ${usd(EBAY_INSERTION_FEE_NO_STORE)}.`),
+          line('Starter', usd(insertion400Starter.fee), `${usd(EBAY_INSERTION_FEE_STARTER)} after ${EBAY_INSERTION_FREE_ALLOWANCE}. ${insertion400Starter.over} × ${usd(EBAY_INSERTION_FEE_STARTER)}.`),
+          line('Basic', usd(insertion400Basic.fee), `${usd(EBAY_INSERTION_FEE_BASIC)} after ${EBAY_BASIC_FIXED_PRICE_ALLOWANCE.toLocaleString('en-US')} fixed-price listings in all categories. ${insertion400Basic.events} events are inside that allowance.`),
+        ],
+      },
+    ],
+    checks: [
+      "Add last month's new listings, manual and automatic relists, and each Good 'Til Cancelled renewal. Do not subtract listings ended early. If that count is under 250 and you bought no optional upgrades, the insertion fee is $0.",
+      'In Seller Hub or My eBay, open the Payments tab and filter to Fees. Compare the insertion fee lines for the last full month with that event count.',
+      `A Good 'Til Cancelled renewal past the allowance costs ${usd(EBAY_INSERTION_FEE_NO_STORE)} without a Store. ${INSERTION_STALE_RENEWALS} of those renewals are ${usd(insertionStaleMonth)} a month, ${usd(insertionStaleYear)} a year.`,
+      `If the count is over ${EBAY_INSERTION_FREE_ALLOWANCE} in most months, compare Store rates. Starter is ${usd(EBAY_INSERTION_FEE_STARTER)} after ${EBAY_INSERTION_FREE_ALLOWANCE}. Basic is ${usd(EBAY_INSERTION_FEE_BASIC)} after ${EBAY_BASIC_FIXED_PRICE_ALLOWANCE.toLocaleString('en-US')} fixed-price listings in all categories. The subscription is separate.`,
+      "Free listings do not apply in Real Estate, the Motors categories Boats, Cars & Trucks, Motorcycles, Other Vehicles & Trailers, and Powersports, or the Business & Industrial categories Heavy Equipment, Food Trucks, Trailers & Carts, and Commercial Printing Presses. Those three Business & Industrial categories are a $20 insertion fee. Guitars & Basses are free, and men's and women's Athletic Shoes are free when the starting price is $150 or more.",
+    ],
+    feeLinks: [
+      { href: '/fees/ebay', label: 'eBay fees by category', note: 'Final value fees and the per-order fee. The calculator leaves insertion fees out.' },
+      { href: '/answers/how-much-does-ebay-take-from-a-sale', label: 'How much does eBay take from a sale?', note: 'The final value fee and the per-order fee on a completed sale. Separate from the insertion fee.' },
+      { href: '/answers/ebay-per-order-fee', label: 'What is the eBay per-order fee?', note: `The ${usd(EBAY_ORDER_FEE_SMALL)} and ${usd(EBAY_ORDER_FEE_STANDARD)} lines, once per checkout.` },
+    ],
+    analysisSlugs: ['ebay-insertion-fee-250-listings-2026'],
+    faqs: [
+      {
+        question: 'How many free listings does eBay give?',
+        answer: "Up to 250 zero insertion fee listings a month without a Store or with a Starter Store, per eBay's zero insertion fee help page. Basic and higher Store packages get more.",
+      },
+      {
+        question: 'How much is the eBay insertion fee after 250 listings?',
+        answer: "Without a Store, $0.35 per listing, per eBay's selling fees page and Seller Center. With a Store, the Store selling fees page lists $0.30 for Starter and $0.25 to $0.05 for higher packages, depending on package and format.",
+      },
+      {
+        question: 'Do I pay the insertion fee if the item does not sell?',
+        answer: "Yes. Once the allowance is used, eBay's selling fees page says insertion fees are non-refundable if the item does not sell. The Store selling fees page credits that fee back for auction-style listings that end in a sale on Basic, Premium, Anchor, and Enterprise Stores, and exclusions apply.",
+      },
+      {
+        question: "Do relists and Good 'Til Cancelled renewals count toward the 250?",
+        answer: "Yes. eBay's zero insertion fee page counts manual and automatic relists, each monthly Good 'Til Cancelled renewal, and listings ended early.",
+      },
+      {
+        question: 'Which categories do not get free eBay listings?',
+        answer: 'Real Estate, the Motors categories Boats, Cars & Trucks, Motorcycles, Other Vehicles & Trailers, and Powersports, and the Business & Industrial categories Heavy Equipment, Food Trucks, Trailers & Carts, and Commercial Printing Presses, per the zero insertion fee page.',
+      },
+    ],
+  },
 ]
 
 export function wordCount(text: string): number {
@@ -1007,3 +1125,9 @@ export const TIKTOK_EXAMPLES = {
 }
 export const ETSY_SALE_EXAMPLES = { plain: etsySale }
 export const TRADING_CARD_EXAMPLES = { at20: cardAt20, at100: cardAt100, at10000: cardAt10000, at10070: cardAt10070 }
+export const EBAY_INSERTION_EXAMPLES = {
+  renewals: insertionRenewals,
+  mixed: insertionMixed,
+  at400: { noStore: insertion400NoStore, starter: insertion400Starter, basic: insertion400Basic },
+  stale: { renewals: INSERTION_STALE_RENEWALS, month: insertionStaleMonth, year: insertionStaleYear },
+}
