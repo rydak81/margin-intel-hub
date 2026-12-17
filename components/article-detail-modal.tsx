@@ -351,7 +351,7 @@ export function ArticleDetailModal({
               <a
                 href={article.sourceUrl}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer nofollow"
                 className="text-primary hover:underline inline-flex items-center gap-0.5"
               >
                 View original
