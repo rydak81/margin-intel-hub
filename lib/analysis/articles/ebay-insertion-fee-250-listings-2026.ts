@@ -10,7 +10,7 @@ export const article = {
   "updatedOn": "2026-12-17",
   "author": "MarketplaceBeta Intelligence",
   "reviewMode": "automated",
-  "readTime": "6 min",
+  "readTime": "8 min",
   "tags": [
     "eBay",
     "insertion fees",
@@ -39,6 +39,11 @@ export const article = {
         "We haven't found a new eBay announcement on insertion fees, and we don't claim the rate changed. What we did is re-read every official page today, and they don't say the same thing in the same words. The Seller Center FAQ says sellers \"get up to 250 zero insertion fee listings each month; so, if you have fewer than 250 live listings and do not want any optional upgrades for your listing, you won't be charged any insertion fees when you create a listing.\" The detailed [zero insertion fee help page](https://www.ebay.com/help/selling/listings/listing-tips/free-listings?id=4163) counts listing events instead, and that is the stricter rule. We use it.",
         "The table lists what that page says counts toward the monthly allocation, plus the per-category and duplicate rules from the [selling fees page](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822) and the [Store selling fees page](https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809)."
       ],
+      "figure": {
+        "src": "/research/ebay-insertion-fee/listing-event-flow.svg",
+        "alt": "A listing-event ledger sends new listings, relists, monthly renewals and early-ended listings into the monthly allowance, then sends events over the allowance to the plan rate while keeping exclusions and upgrades in a separate review lane.",
+        "caption": "The operating model: count listing events first, apply the plan allowance second, and keep category exclusions, second categories, upgrades and promotions out of the simple estimate until a person verifies them."
+      },
       "table": {
         "caption": "What uses up eBay zero insertion fee listings. Source: eBay zero insertion fee listings, selling fees and Store selling fees help pages, re-read Dec 17, 2026",
         "headings": [
@@ -205,6 +210,45 @@ export const article = {
       ]
     },
     {
+      "id": "ai-ledger",
+      "title": "Give an AI assistant an event ledger, not a screenshot",
+      "paragraphs": [
+        "A useful assistant should not guess from the number of listings currently live. Give it a dated export or a deliberately small sample with one row per listing event: listing ID, event time, event type, format, category, Store plan and the insertion-fee line from Payments when one exists. Remove buyer and customer data. Ask it to preserve unknown event types instead of forcing them into a known bucket.",
+        "Start with the [copyable build prompt](/research/ebay-insertion-fee/build-prompt.txt), [synthetic input](/research/ebay-insertion-fee/example.json) and [deterministic checker](/research/ebay-insertion-fee/audit.py). The known-answer case has 200 monthly renewals and 60 new eligible fixed-price listings on a no-Store account. The checker returns 260 allowance events, 10 events over the 250 allowance and a $3.50 simple insertion-fee estimate. We ran the checker against the [expected output](/research/ebay-insertion-fee/expected.json); it passed. That validates the arithmetic and file contract, not eBay billing or an AI model's extraction accuracy.",
+        "For a real pilot, reconcile one completed calendar month against Payments before automating anything. Review every event the assistant marks excluded, upgraded, second-category or unknown. Then compare its event count, billable count and estimated insertion fees with the account statement. If the totals differ, stop at the first listing ID where the ledger and statement disagree; do not hide the difference by adjusting the rate."
+      ],
+      "table": {
+        "caption": "Minimum acceptance checks for a listing-event audit assistant",
+        "headings": [
+          "Check",
+          "Pass condition",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "Known-answer fixture",
+            "260 events; 10 over allowance; $3.50 estimate",
+            "Catches arithmetic and schema drift"
+          ],
+          [
+            "Unknown event type",
+            "Preserved for review, never counted silently",
+            "Prevents confident misclassification"
+          ],
+          [
+            "Excluded category or upgrade",
+            "Removed from simple estimate and listed separately",
+            "These can follow different fee rules"
+          ],
+          [
+            "Statement reconciliation",
+            "Every difference points to listing IDs and fee lines",
+            "Turns a plausible estimate into an auditable workflow"
+          ]
+        ]
+      }
+    },
+    {
       "id": "watching",
       "title": "What we're watching next",
       "paragraphs": [],
@@ -249,6 +293,11 @@ export const article = {
       "label": "eBay Help: Store selling fees",
       "href": "https://www.ebay.com/help/selling/fees-credits-invoices/store-selling-fees?id=4809",
       "context": "Store subscription prices on yearly and monthly renewal; allowance and per-listing fee after allowance for Starter ($0.30), Basic ($0.25), Premium ($0.10 to $0.15), Anchor and Enterprise ($0.05 to $0.10); auction insertion fee credit for Basic and higher; Enterprise add-on bundles. Re-read Dec 17, 2026."
+    },
+    {
+      "label": "MarketplaceBeta: insertion-fee audit kit",
+      "href": "/research/ebay-insertion-fee/build-prompt.txt",
+      "context": "Copyable assistant prompt, synthetic fixture and deterministic checker for a listing-event ledger. Published Dec 17, 2026."
     },
     {
       "label": "MarketplaceBeta: eBay trading card fees and Store break-even",
