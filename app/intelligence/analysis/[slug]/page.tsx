@@ -11,6 +11,7 @@ import { AnalysisInline } from '@/components/analysis-inline'
 import { AnalysisEbayReading, AnalysisEtsyReading, AnalysisFeeLinks, AnalysisHolidayReading, AnalysisPeerReading, AnalysisWorkflowLink } from '@/components/related-links'
 import { analysisDecisionBriefSource, ebayAnalysisBriefSource, etsyAnalysisBriefSource } from '@/lib/related-links'
 import { NewerCoverage } from '@/components/newer-coverage'
+import { ShareButtons } from '@/components/share-buttons'
 import { HolidayHubBackLink } from '@/components/holiday-hub-link'
 import { isHolidayAnalysis } from '@/lib/holiday-hub'
 import { ANALYSIS_ARTICLES, getAnalysis } from '@/lib/analysis'
@@ -61,6 +62,7 @@ export default async function AnalysisPage({ params }: Props) {
         <p className="mt-5 text-sm text-muted-foreground">By {a.author} · <time dateTime={a.publishedOn}>{fmtDate(a.publishedOn)}</time>{a.updatedOn !== a.publishedOn && <> · Updated <time dateTime={a.updatedOn}>{fmtDate(a.updatedOn)}</time></>} · {a.readTime} read</p>
         <NewerCoverage article={a} />
         <p className="mt-3 text-sm text-muted-foreground">{a.reviewMode === 'automated' ? 'AI-assisted research and review.' : 'AI-assisted, human-reviewed analysis.'} <Link href="/editorial-policy" className="underline">Our editorial method</Link>.</p>
+        <ShareButtons className="mt-5" url={`https://marketplacebeta.com/intelligence/analysis/${a.slug}`} placement={`analysis-${a.slug}`} text={a.headline} />
       </header>
       <div className="mt-10 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article className="guide-copy rounded-2xl border border-border bg-card p-6 sm:p-10 editorial-elevated">

@@ -33,10 +33,10 @@ import { cleanArticleContent, paragraphizeArticleContent } from "@/lib/article-c
 import type { ClassifiedArticle } from "@/lib/ai-classifier"
 import { getArticleById, getRelatedArticles } from "@/lib/article-store"
 import { getSourceIntelligence } from "@/lib/source-intelligence"
-import { LinkedInPostGenerator } from "@/components/linkedin-post-generator"
 import { latestAnalysis } from "@/lib/analysis"
 import { newsArticleJsonLd } from "@/lib/news-article-seo"
 import { marketplacesMentioned } from "@/lib/news-marketplaces"
+import { ShareButtons } from "@/components/share-buttons"
 import { NewsArticleFollowOn } from "@/components/news-article-follow-on"
 import { NewsFeesAndAnalysis } from "@/components/news-fees-and-analysis"
 
@@ -367,21 +367,7 @@ export default async function ArticlePage({
               </p>
             ) : null}
 
-            <div className="mt-8">
-              <LinkedInPostGenerator
-                article={{
-                  id: article.id,
-                  title: article.title,
-                  aiSummary: article.aiSummary,
-                  ourTake: article.ourTake,
-                  keyTakeaways: article.keyTakeaways,
-                  bottomLine: article.bottomLine,
-                  keyStat: article.keyStat,
-                  category: article.category,
-                  platforms: article.platforms,
-                }}
-              />
-            </div>
+            <ShareButtons className="mt-8" url={`${siteUrl}/news/${article.id}`} placement={`news-${article.id}`} text={article.title} />
 
             <NewsArticleFollowOn includeAnalysis={false} />
           </article>

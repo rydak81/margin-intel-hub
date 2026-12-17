@@ -3,6 +3,7 @@
 import { useMemo } from "react"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
+import { ShareButtons } from "@/components/share-buttons"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
@@ -17,10 +18,6 @@ import {
   ExternalLink,
   Clock,
   Globe,
-  Share2,
-  Twitter,
-  Linkedin,
-  Link as LinkIcon,
   X,
   ArrowRight,
   Sparkles,
@@ -30,7 +27,6 @@ import {
   Lightbulb,
 } from "lucide-react"
 import { getArticleFallbackImage } from "@/lib/article-images"
-import { LinkedInPostGenerator } from "@/components/linkedin-post-generator"
 
 interface NewsArticle {
   id: string
@@ -89,32 +85,6 @@ export function ArticleDetailModal({
       hour: 'numeric',
       minute: '2-digit'
     })
-  }
-
-  const handleShare = (platform: 'twitter' | 'linkedin' | 'copy') => {
-    if (!article) return
-
-    // Share the on-site article URL, not the source
-    const url = `${window.location.origin}/news/${article.id}`
-    const text = article.title
-
-    switch (platform) {
-      case 'twitter':
-        window.open(
-          `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
-          '_blank'
-        )
-        break
-      case 'linkedin':
-        window.open(
-          `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
-          '_blank'
-        )
-        break
-      case 'copy':
-        navigator.clipboard.writeText(url)
-        break
-    }
   }
 
   if (!article) return null
@@ -363,52 +333,9 @@ export function ArticleDetailModal({
           {/* Share Buttons */}
           <div className="mb-8">
             <h4 className="text-sm font-medium mb-3">Share this article</h4>
-            <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleShare('twitter')}
-                className="gap-2"
-              >
-                <Twitter className="h-4 w-4" />
-                Twitter
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleShare('linkedin')}
-                className="gap-2"
-              >
-                <Linkedin className="h-4 w-4" />
-                LinkedIn
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleShare('copy')}
-                className="gap-2"
-              >
-                <LinkIcon className="h-4 w-4" />
-                Copy Link
-              </Button>
-            </div>
+            <ShareButtons url={`${process.env.NEXT_PUBLIC_SITE_URL || "https://marketplacebeta.com"}/news/${article.id}`} placement={`modal-${article.id}`} text={article.title} />
           </div>
 
-          <div className="mb-8">
-            <LinkedInPostGenerator
-              article={{
-                id: article.id,
-                title: article.title,
-                aiSummary: article.aiSummary,
-                ourTake: article.ourTake,
-                keyTakeaways: article.keyTakeaways,
-                bottomLine: article.bottomLine,
-                keyStat: article.keyStat,
-                category: article.category,
-                platforms: article.platforms,
-              }}
-            />
-          </div>
 
           <Separator className="my-8" />
 
