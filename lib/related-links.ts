@@ -16,6 +16,7 @@
  * matching, so a URL like ebay.com/help in an inline link never counts on its own.
  */
 import { latestAnalysis, parseInlineLinks, type AnalysisArticle } from '@/lib/analysis'
+import { getAnswer } from '@/lib/answers'
 import { briefCtaSource } from '@/lib/brief-cta'
 import { HOLIDAY_HUB_LINK_LABEL, HOLIDAY_HUB_PATH, isHolidayAnalysis } from '@/lib/holiday-hub'
 import { FEE_BY_PRICE_PATH, FEE_BY_PRICE_TITLE } from '@/lib/fee-by-price'
@@ -366,6 +367,25 @@ export function visiblePeerReading(
   return peerAnalysisReading(article, articles)
 }
 
+const ANSWER_HREF = /^\/answers\/([a-z0-9]+(?:-[a-z0-9]+)*)$/
+
+/** Answer pages this article already cites, in citation order. Skips a path that is not published. */
+function citedAnswerLinks(article: Pick<AnalysisArticle, 'sections' | 'sources'>): AnalysisReadingLink[] {
+  const chunks = article.sections.flatMap(s => [...s.paragraphs, ...(s.bullets ?? [])])
+  const hrefs = [...chunks.flatMap(linkHrefs), ...article.sources.map(s => s.href)]
+  const seen = new Set<string>()
+  const links: AnalysisReadingLink[] = []
+  for (const href of hrefs) {
+    const match = ANSWER_HREF.exec(href)
+    if (!match || seen.has(href)) continue
+    const page = getAnswer(match[1])
+    if (!page) continue
+    seen.add(href)
+    links.push({ href, label: page.question, note: 'Answer' })
+  }
+  return links
+}
+
 function feeReadingLinks(article: AnalysisArticle, marketplace: FeeMarketplace, hrefs: string[]): AnalysisReadingLink[] {
   return hrefs.map(href => ({
     href,
@@ -395,6 +415,7 @@ export function ebayAnalysisRelated(
     ...siblings.map(analysisReadingLink),
     ...comparisons.map(analysisReadingLink),
     ...feeReadingLinks(article, 'ebay', citedFeeHrefs(article, 'ebay', false)),
+    ...citedAnswerLinks(article),
   ])
 }
 

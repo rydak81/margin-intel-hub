@@ -29,7 +29,8 @@ export const article = {
       "paragraphs": [
         "eBay's [Seller Center fees page](https://www.ebay.com/sellercenter/selling/start-selling-on-ebay/seller-fees), re-read December 17, 2026, says: \"For most casual sellers, it's free to list on eBay. If you list more than 250 items per month, you'll start paying a $0.35 insertion fee per listing. Category exclusions apply.\" Its fee chart adds that the 250 free listings \"can be used for auction or fixed-price items.\"",
         "eBay's [selling fees help page](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822), re-read the same day, sets out the terms. After you've used your zero insertion fee allowance, insertion fees are \"Non-refundable if your item doesn't sell,\" \"Charged per listing and per category,\" and \"Charged for the original listing and each time you choose to relist your item.\" Good 'Til Cancelled listings \"renew automatically once per calendar month,\" and eBay charges an insertion fee \"when you list your item for the first time, and each time it renews.\"",
-        "Our reading, not an eBay statement: a seller without a Store who keeps 300 Good 'Til Cancelled listings running uses 300 of the month's events on renewals alone, so 50 of them pay $0.35 each, or $17.50 a month, before a single new listing goes up."
+        "Our reading, not an eBay statement: a seller without a Store who keeps 300 Good 'Til Cancelled listings running uses 300 of the month's events on renewals alone, so 50 of them pay $0.35 each, or $17.50 a month, before a single new listing goes up.",
+        "The short version of this piece is [What is the eBay insertion fee?](/answers/ebay-insertion-fee)."
       ]
     },
     {
@@ -338,6 +339,11 @@ export const article = {
       "label": "MarketplaceBeta: eBay fee calculator",
       "href": "/fees/ebay",
       "context": "Final value and per-order fees; insertion fees not included."
+    },
+    {
+      "label": "MarketplaceBeta: What is the eBay insertion fee?",
+      "href": "/answers/ebay-insertion-fee",
+      "context": "Short answer: up to 250 zero insertion fee listings a month without a Store, then $0.35 per listing."
     },
     {
       "label": "MarketplaceBeta: Fee change log",
