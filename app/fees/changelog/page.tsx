@@ -41,6 +41,7 @@ export default function FeeChangelogPage() {
           <p className="text-xs font-bold uppercase tracking-[.22em] text-blue-700 dark:text-blue-300">Fee history</p>
           <h1 className="mt-4 text-4xl font-bold tracking-tight">Marketplace fee change log</h1>
           <p className="mt-4 text-lg leading-8 text-muted-foreground">Every update to our <Link href="/fees" className="text-primary underline underline-offset-4">fee tables</Link>, dated, with the exact old and new figures. Fees are seasonal variables now; this is the record of when they moved.</p>
+          <p className="mt-3 text-lg leading-8 text-muted-foreground">Announced dates on or after December 1, 2026 are on the <Link href="/fees/upcoming" className="text-primary underline underline-offset-4">upcoming fee and shipping calendar</Link>.</p>
         </section>
         <ol className="mt-10 space-y-10">
           {entries.map((entry, i) => (

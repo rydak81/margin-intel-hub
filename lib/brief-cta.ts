@@ -45,6 +45,7 @@ export const SPONSOR_CTA_LABEL = `Sponsor the Brief from ${sponsorFromPrice()}`
 export const BRIEF_CTA_KEYS = {
   feeHub: briefCtaSource('fee_hub'),
   feeChangelog: briefCtaSource('fee_changelog'),
+  feeUpcoming: briefCtaSource('fee_upcoming'),
   feeMarketplace: (marketplace: string) => briefCtaSource('fee', marketplace),
   feeCategory: (marketplace: string) => briefCtaSource('fee_cat', marketplace),
   feeSale: (marketplace: string) => briefCtaSource('fee_sale', marketplace),
