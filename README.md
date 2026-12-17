@@ -161,4 +161,17 @@ scripts/              # SQL migration scripts
 
 ## License
 
-Private repository. All rights reserved.
+The independently runnable core in this repository is licensed under the
+[GNU Affero General Public License v3.0](LICENSE): run it, modify it, build on
+it — and if you run a modified version as a network service, share your
+modifications with its users.
+
+Independently usable SDKs, MCP client/server tooling and the CLI are licensed
+under Apache-2.0 as they are split out, each subject to ownership and
+dependency review; MIT remains an alternative for small independent libraries.
+
+The MarketplaceBeta database (the classified news archive, fee tables, forecast
+ledger, index readings and analyst memory) is a service, not part of this
+repository: it is served through marketplacebeta.com and its public API under
+its own terms. See [docs/data-access.md](docs/data-access.md) for the split and
+the API design rules that keep public read access open.

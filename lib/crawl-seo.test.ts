@@ -1,15 +1,13 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { createRequire } from 'node:module'
-import { createElement, type ReactElement } from 'react'
+import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import nextConfig from '@/next.config.mjs'
 import { ALL_SPONSORS } from '@/lib/sponsors'
 import { OPERATOR_GUIDES } from '@/lib/operator-guides'
 import { MARKETPLACES } from '@/lib/marketplace-fees'
-import { newsletterSource } from '@/lib/newsletter-source'
-import { REPRICER_BRIEF_HREF, RepricerReference } from '@/components/repricer/repricer-reference'
 import { SITE_URL } from '@/lib/site-jsonld'
 
 vi.mock('next/navigation', () => ({
@@ -181,38 +179,6 @@ describe('section JSON-LD', () => {
   })
 })
 
-describe('repricer history and sourcing pages', () => {
-  it('stay indexable and explain the tool from the repo, with the brief CTA', async () => {
-    const historyMeta = (await import('@/app/tools/repricer/history/page')).metadata
-    const sourcingMeta = (await import('@/app/tools/repricer/sourcing/page')).metadata
-    expect(historyMeta.robots).toBeUndefined()
-    expect(sourcingMeta.robots).toBeUndefined()
-    expect(newsletterSource('?source=tools_repricer')).toBe('newsletter_tools_repricer')
-
-    const { default: History } = await import('@/app/tools/repricer/history/page')
-    const { default: Sourcing } = await import('@/app/tools/repricer/sourcing/page')
-    const history = html(History())
-    const sourcing = html(Sourcing())
-    for (const page of [history, sourcing]) {
-      expect(page).toContain(`href="${REPRICER_BRIEF_HREF}"`)
-      expect(page).toContain('href="/tools/repricer"')
-      expect(page).toContain('href="/intelligence"')
-      expect(page).toContain('href="/fees"')
-      expect(page).toContain('href="/fees/changelog"')
-      expect(page).toContain('Marketplace Pressure Index')
-      expect(page).not.toMatch(FORBIDDEN)
-      expect(page).not.toMatch(/helium10|a2x|rel="sponsored"|affiliate/i)
-      expect(page).not.toMatch(/noindex/i)
-    }
-    expect(history).toContain('Sample data')
-    expect(history).toContain('last 18 months')
-    expect(history).toContain('August 5, 2026')
-    expect(sourcing).toContain('maximum landed cost')
-    expect(sourcing).toContain('Back Market')
-    expect(html(createElement(RepricerReference, { page: 'history' }))).toContain('profitability floor')
-  })
-})
-
 describe('about and guides expansion', () => {
   it('describes coverage, fee checks, and the guide index without new claims', async () => {
     const { default: About } = await import('@/app/about/page')
@@ -226,7 +192,7 @@ describe('about and guides expansion', () => {
       expect(page).not.toMatch(FORBIDDEN)
       expect(page).not.toMatch(/mailto:/i)
     }
-    expect(about).toContain('Repricer (price-floor tool)')
+    expect(about).not.toContain('href="/tools/repricer"')
     expect(about).not.toMatch(/ProfitTygr/)
     expect(about).toContain('Marketplace Pressure Index')
     expect(about).toContain('href="/intelligence/pressure-index"')

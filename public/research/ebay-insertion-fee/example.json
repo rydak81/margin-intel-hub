@@ -1,0 +1,18 @@
+{
+  "month": "2026-11",
+  "store_plan": "none",
+  "eligible_event_counts": {
+    "new_listing": 60,
+    "relist": 0,
+    "renewal": 200,
+    "early_ended": 0
+  },
+  "separate_review": {
+    "excluded_category": 0,
+    "second_category": 0,
+    "optional_upgrade": 0,
+    "promotion_or_credit": 0,
+    "unknown": 0
+  },
+  "note": "Synthetic known-answer fixture. Counts are not seller observations."
+}

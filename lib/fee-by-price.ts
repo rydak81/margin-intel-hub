@@ -186,7 +186,7 @@ export function feeByPriceFaq(rows: MarketplaceRow[] = buildRows()): FaqItem[] {
     },
     {
       question: 'Why does TikTok Shop show the lowest fees here?',
-      answer: `The TikTok Shop figures use Apparel & Accessories at the published 6% commission, which also covers payment processing. Pre-Owned is 5%, and Collectibles and Pre-Owned pay 3% on the portion of a sale over $10,000.`,
+      answer: `The TikTok Shop figures use Apparel & Accessories at the published 6% commission, which also covers payment processing. Pre-Owned is 5%, and Collectibles are a flat 6%.`,
     },
   ]
 }
