@@ -47,6 +47,7 @@ export interface UpcomingFeeChange {
 const AMAZON = '/intelligence/analysis/amazon-2027-fba-fee-changes-storage-low-inventory'
 const UPS_FEDEX = '/intelligence/analysis/ups-fedex-2027-rate-increase-small-sellers'
 const USPS = '/intelligence/analysis/usps-january-2027-price-change-fuel-surcharge'
+const USPS_FILING = '/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee'
 const Q4 = '/intelligence/analysis/q4-2026-parcel-surcharge-calendar'
 
 export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
@@ -250,15 +251,17 @@ export const UPCOMING_FEE_CHANGES: readonly UpcomingFeeChange[] = [
     ],
   },
   {
-    id: 'usps-temporary-prices-end-2027-01-17',
+    id: 'usps-filed-changes-2027-01-17',
     effectiveDate: '2027-01-17',
     party: 'USPS',
-    change: 'The temporary increase set at 8.0% on average and the holiday pricing set at 6.0% on average both end at 12:00 a.m. Central on January 17, 2027.',
-    sourcePath: USPS,
+    change: 'The temporary 8% does not go away: it becomes part of a flat 11% fuel surcharge, base prices rise 5.9% on average for the four main package products, and a 20% repricing fee applies when a label\'s weight or dimensions are wrong. Scheduled for January 17, 2027, still subject to PRC review.',
+    sourcePath: USPS_FILING,
     excerpts: [
-      'Both end at 12:00 a.m. Central on January 17, 2027.',
-      'which USPS\'s Governors set at 8.0% on average',
-      'which the Governors set at 6.0% on average',
+      'effective at 12:01 a.m. on January 17, 2027.',
+      'The 8% does not go away. It becomes part of an 11% fuel surcharge that starts the same day the new base prices do.',
+      'base prices rise 5.9% on average for its four main package products',
+      'a new repricing fee takes 20% when USPS finds a label\'s weight or dimensions wrong',
+      'The changes are scheduled for 12:01 a.m. on January 17 and are still subject to PRC review.',
     ],
   },
   {

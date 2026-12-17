@@ -199,6 +199,12 @@ describe('/fees/upcoming page', () => {
     expect(existsSync('app/fees/tiktok-shop/fee-change-2026/page.tsx')).toBe(true)
     expect(ANSWER_PAGES.some(page => page.slug === 'amazon-fba-fees-2027')).toBe(true)
     expect(UPCOMING_FEE_CHANGES.every(entry => !entry.sourcePath.includes('tiktok'))).toBe(true)
-    expect(UPCOMING_FEE_CHANGES.some(entry => entry.party === 'USPS' && /fuel surcharge/i.test(entry.change))).toBe(false)
+    // The Oct 27 piece had no date for the fuel surcharge; the Dec 8 filing piece dates it.
+    // Any USPS fuel-surcharge line must cite the filing and keep its PRC-review caveat.
+    for (const entry of UPCOMING_FEE_CHANGES.filter(e => e.party === 'USPS' && /fuel surcharge/i.test(e.change))) {
+      expect(entry.sourcePath, entry.id).toBe('/intelligence/analysis/usps-january-2027-price-filing-fuel-surcharge-repricing-fee')
+      expect(entry.change, entry.id).toMatch(/subject to PRC review/)
+    }
+    expect(UPCOMING_FEE_CHANGES.some(entry => entry.party === 'USPS' && /temporary .* end/i.test(entry.change))).toBe(false)
   })
 })
