@@ -37,6 +37,7 @@ import { getSourceIntelligence } from "@/lib/source-intelligence"
 import { latestAnalysis } from "@/lib/analysis"
 import { newsArticleJsonLd } from "@/lib/news-article-seo"
 import { marketplacesMentioned } from "@/lib/news-marketplaces"
+import { ShareButtons } from "@/components/share-buttons"
 import { NewsArticleFollowOn } from "@/components/news-article-follow-on"
 import { NewsFeesAndAnalysis } from "@/components/news-fees-and-analysis"
 
@@ -394,6 +395,7 @@ export default async function ArticlePage({
               </Card>
             ) : null}
 
+            <ShareButtons className="mt-8" url={`${siteUrl}/news/${article.id}`} placement={`news-${article.id}`} text={article.title} />
 
             <NewsArticleFollowOn includeAnalysis={false} />
           </article>
