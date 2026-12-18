@@ -1,0 +1,49 @@
+{
+  "currency": "USD",
+  "minimum_contribution_margin_pct": 12,
+  "agentic_channel_fee_rate": 0.03,
+  "skus": [
+    {
+      "sku": "SKU-ALPHA",
+      "price": 100,
+      "cogs": 45,
+      "fulfillment": 12,
+      "base_channel_fees": 15,
+      "ad_reserve": 10,
+      "returns_reserve": 5,
+      "storefront_compare_at": 120,
+      "feed_compare_at": 120,
+      "store_inventory": 10,
+      "feed_inventory": 10,
+      "required_attributes_complete": true
+    },
+    {
+      "sku": "SKU-BRAVO",
+      "price": 60,
+      "cogs": 22,
+      "fulfillment": 8,
+      "base_channel_fees": 9,
+      "ad_reserve": 6,
+      "returns_reserve": 4,
+      "storefront_compare_at": 90,
+      "feed_compare_at": 80,
+      "store_inventory": 5,
+      "feed_inventory": 2,
+      "required_attributes_complete": false
+    },
+    {
+      "sku": "SKU-CHARLIE",
+      "price": 150,
+      "cogs": 55,
+      "fulfillment": 15,
+      "base_channel_fees": 22.5,
+      "ad_reserve": 15,
+      "returns_reserve": 7.5,
+      "storefront_compare_at": 180,
+      "feed_compare_at": 180,
+      "store_inventory": 8,
+      "feed_inventory": 8,
+      "required_attributes_complete": true
+    }
+  ]
+}

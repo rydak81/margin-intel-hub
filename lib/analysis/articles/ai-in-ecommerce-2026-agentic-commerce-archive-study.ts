@@ -2,20 +2,20 @@ import type { AnalysisArticle } from '@/lib/analysis/types'
 
 export const article: AnalysisArticle = {
   slug: 'ai-in-ecommerce-2026-agentic-commerce-archive-study',
-  seoTitle: 'AI in ecommerce 2026: agentic checkout',
+  seoTitle: 'Agentic commerce 2026: source-mix audit',
   metaDescription:
-    '2026 archive study of 7,624 articles (860 AI, 161 agentic) paired with Adobe Cyber Monday telemetry, Shopify agentic checkout, and Google UCP updates.',
+    'A matched-domain audit finds a 2026 source-mix reversal in agentic-commerce coverage, then turns four Q4 platform changes into an operator workflow.',
   headline:
-    'AI in ecommerce 2026: 860 archive articles, equal-weighted domain share, and four agentic checkout shifts',
-  dek: 'Raw agentic-commerce coverage looked like it dropped by half in summer 2026, yet equal-weighted domain share held flat near 4.1% to 4.3% all year while Shopify and Google shipped default-on checkout, chargeback evidence, and YouTube Ads UCP buying.',
+    'Agentic commerce in 2026: the summer source-mix reversal and an operator readiness audit',
+  dek: 'Across 11 publishing domains present in every full quarter, raw agentic-title share fell from 2.94% to 1.41% in summer while equal-weighted domain share rose from 4.09% to 6.78%. The reversal changes how operators should read the news—and how they should prepare product feeds for Shopify and Google checkout.',
   publishedOn: '2026-12-18',
   updatedOn: '2026-12-18',
   author: 'MarketplaceBeta Research',
   reviewMode: 'automated',
-  readTime: '8 min',
+  readTime: '11 min',
   tags: ['Original research', 'Ecommerce AI', '2026 in review'],
   takeaway:
-    'Do not read headline volume as verified merchant demand: equal-weighted domain share shows steady 2026 coverage (~4.1% to 4.3% for agentic commerce) while real operator exposure shifted to default-on ChatGPT checkout, compare-at markdown feeds, and Google UCP on YouTube Ads. Audit your Shopify Agentic Storefronts toggles, Google Merchant Center feed accuracy, and SKU margin floors before Q1 2027 fee resets layer on top.',
+    'Do not read headline volume as verified merchant demand. In the matched-domain cohort, the raw and source-balanced measures moved in opposite directions in summer 2026. Use the archive as a monitoring signal, then base action on current platform controls: audit Shopify Agentic Storefronts, Google Merchant Center feed accuracy and SKU contribution floors before Q1 2027 fee resets layer on top.',
   forecastIds: ['F3', 'F7', 'F12'],
   newsletterSource: 'campaign_kw_ai_ecom_2026',
   sections: [
@@ -23,7 +23,7 @@ export const article: AnalysisArticle = {
       id: 'decision-first',
       title: 'Decision First: bottom-line operator call',
       paragraphs: [
-        '[Observed] Across 7,624 deduplicated eligible articles in MarketplaceBeta\'s 2026 classified archive through 2026-12-18T10:00Z, AI appeared in 860 articles across 21 unique domains (11.28% raw share; 11.40% equal-weighted domain share), while agentic checkout and shopping-agent coverage held a flat 4.10% to 4.34% equal-weighted domain share across Spring, Summer, and Fall even as raw summer counts fell. [Hypothesis] The immediate margin risk for operators is not hype—it is default-on agentic checkout settings, compare-at price visibility, and feed-driven UCP checkout landing right before January 2027 marketplace and carrier fee resets.',
+        '[Observed] Across 8,378 archive rows through 2026-12-18T10:00Z, the current eligibility, relevance-score, deduplication and operator-policy gates left 7,312 eligible titles across 30 domains. The stable title rules found 716 AI titles and 170 agentic-commerce titles. For the quarter comparison, 11 domains contributed at least five eligible titles in Spring, Summer and Fall. Raw agentic share fell 1.53 percentage points from Spring to Summer, while the equal-weighted domain share rose 2.69 points. [Hypothesis] The immediate operator risk is not headline volume; it is default-on checkout settings, compare-at visibility and feed-driven UCP checkout landing before January 2027 fee resets.',
         'Audit your Shopify Agentic Storefronts ChatGPT toggle, verify compare-at markdowns and inventory accuracy in Shopify Catalog and Google Merchant Center, and stress-test SKU margin floors for AI-channel fees before January 2027. This deep dive follows our [2026 archive year-in-review](/intelligence/analysis/2026-ecommerce-archive-year-in-review) and pairs with our live [Shopify ChatGPT checkout fee breakdown](/intelligence/analysis/shopify-ai-channel-fees-chatgpt-checkout-2026), [Intelligence hub](/intelligence), and [Intelligence Dossier](/intelligence/dossier).',
       ],
     },
@@ -38,15 +38,15 @@ export const article: AnalysisArticle = {
         headings: ['Claim', 'Label', 'Evidence / Sources', 'Cutoff'],
         rows: [
           [
-            'AI appeared in 860 of 7,624 net eligible 2026 archive articles across 21 unique domains (11.28% raw; 11.40% eq-wt); agentic commerce accounted for 161 articles across 18 domains (2.11% raw; 3.07% eq-wt).',
+            'After the current eligibility and operator-policy gates, 7,312 of 8,378 archive rows remained across 30 domains. A title-only, whole-word classifier found 716 AI titles (9.79%) and 170 agentic titles (2.32%).',
             '[Observed]',
-            'MarketplaceBeta 2026 classified archive audit (dedupe: exact source_url; 746 ineligible, 0 duplicate URLs, 8 editorial-policy domain exclusions removed from 8,378 raw rows).',
+            'MarketplaceBeta 2026 archive audit. Rules and aggregate result: [/research/agentic-commerce-archive-2026/aggregate.json](/research/agentic-commerce-archive-2026/aggregate.json).',
             '2026-12-18T10:00Z',
           ],
           [
-            'Equal-weighted agentic domain share stayed flat across three full quarters (4.16% Spring, 4.34% Summer, 4.10% Fall) even though raw summer share fell from 2.94% to 1.32%.',
+            'Among 11 domains with at least five eligible titles in every full quarter, Spring-to-Summer raw share fell from 2.94% to 1.41% while equal-weighted domain share rose from 4.09% to 6.78%. Fall moved the other way: 3.31% raw and 4.59% equal-weighted.',
             '[Observed]',
-            'MarketplaceBeta 2026 archive quarterly domain-share audit (Spring Mar–May: 23 domains; Summer Jun–Aug: 15 domains; Fall Sep–Nov: 18 domains).',
+            'Matched-domain audit; every included domain appears in all three periods and clears the same five-title minimum.',
             '2026-12-18T10:00Z',
           ],
           [
@@ -72,36 +72,31 @@ export const article: AnalysisArticle = {
     },
     {
       id: 'archive-quarterly',
-      title: 'Raw coverage vs. equal-weighted domain share across 2026',
+      title: 'The summer source-mix reversal',
       paragraphs: [
-        '[Observed] Headline volume alone is a misleading indicator of merchant demand, ad spend, or sales. When a handful of high-frequency trade publishers post heavily in one quarter, raw article share swings even if the broader editorial field has not moved. Pairing raw article counts with unique domain count and equal-weighted domain share separates broad market shifts from single-source volume.',
-        '[Observed] Across Spring (Mar–May), Summer (Jun–Aug), and Fall (Sep–Nov) 2026, raw agentic-commerce share dropped from 2.94% to 1.32% and rebounded to 2.31%. On an equal-weighted domain basis, however, agentic share stayed almost flat at 4.16%, 4.34%, and 4.10%. Broad AI coverage followed a similar pattern: raw share dipped to 9.89% in Summer while equal-weighted domain share rose to 15.84% across 14 active AI domains.',
+        '[Observed] Headline volume alone is a misleading indicator of merchant demand, ad spend or sales. It is also vulnerable to source mix: one high-output publisher contributes more rows than a lower-frequency specialist. The matched-domain view holds the source cohort constant, then averages each domain\'s agentic-title share so every outlet receives the same weight.',
+        '[Observed] The two measures reversed direction twice. From Spring to Summer, raw share fell from 52 of 1,766 titles (2.94%) to 35 of 2,480 (1.41%), while equal-weighted share rose from 4.09% to 6.78%. From Summer to Fall, raw share rose to 56 of 1,692 titles (3.31%), while equal-weighted share fell to 4.59%. The archive therefore supports a source-composition warning, not a claim that merchant adoption rose or fell.',
       ],
+      figure: {
+        src: '/research/agentic-commerce-archive-2026/source-mix-reversal.svg',
+        alt: 'Grouped bars show raw agentic-title share falling from 2.94% in Spring to 1.41% in Summer while equal-weighted domain share rises from 4.09% to 6.78%, before the directions reverse in Fall.',
+        caption: 'Matched cohort: 11 domains with at least five eligible titles in Spring, Summer and Fall 2026. Equal weighting prevents a high-volume publisher from dominating the direction.',
+      },
       table: {
-        caption: '2026 archive AI and agentic coverage by period: raw share vs. equal-weighted domain share (cutoff 2026-12-18T10:00Z)',
-        headings: [
-          'Period (2026)',
-          'Net articles (domains)',
-          'AI articles (domains)',
-          'AI raw % / eq-wt %',
-          'Agentic articles (domains)',
-          'Agentic raw % / eq-wt %',
-        ],
+        caption: 'Agentic-commerce title coverage in the fixed 11-domain cohort (cutoff 2026-12-18T10:00Z)',
+        headings: ['Period', 'Eligible titles', 'Agentic titles', 'Raw share', 'Equal-weighted domain share'],
         rows: [
-          ['Jan–Feb (ramp-up)', '233 (8)', '31 (7)', '13.30% / 32.81%', '8 (2)', '3.43% / 7.40%'],
-          ['Spring (Mar–May)', '2,411 (23)', '291 (18)', '12.07% / 11.33%', '71 (15)', '2.94% / 4.16%'],
-          ['Summer (Jun–Aug)', '2,650 (15)', '262 (14)', '9.89% / 15.84%', '35 (7)', '1.32% / 4.34%'],
-          ['Fall (Sep–Nov)', '1,821 (18)', '219 (13)', '12.03% / 12.02%', '42 (10)', '2.31% / 4.10%'],
-          ['Dec 1–18 (partial)', '509 (12)', '57 (8)', '11.20% / 14.61%', '5 (4)', '0.98% / 1.55%'],
-          ['Full YTD (Jan 1–Dec 18)', '7,624 (30)', '860 (21)', '11.28% / 11.40%', '161 (18)', '2.11% / 3.07%'],
+          ['Spring (Mar–May)', '1,766', '52', '2.94%', '4.09%'],
+          ['Summer (Jun–Aug)', '2,480', '35', '1.41%', '6.78%'],
+          ['Fall (Sep–Nov)', '1,692', '56', '3.31%', '4.59%'],
         ],
       },
     },
     {
       id: 'platform-concentration',
-      title: 'No platform split of the 860 AI articles',
+      title: 'No platform split from stored feed tags',
       paragraphs: [
-        '[Observed] This piece does not split the 860 AI articles into Amazon, Walmart, Shopify, eBay, TikTok Shop, or Etsy counts. Stored feed tags on archive rows are not a reading of title, summary, or body, so they are not used as platform totals.',
+        '[Observed] This piece does not split the 716 AI-title matches into Amazon, Walmart, Shopify, eBay, TikTok Shop or Etsy counts. Stored feed tags on archive rows are source defaults rather than a reading of each title, summary or body, so they are not used as platform totals.',
         '[Hypothesis] Until TikTok Shop and Etsy ship formal external agent-checkout integrations, operator AI-checkout work in Q1 2027 remains centered on Shopify, Google Merchant Center (UCP), Amazon catalog hygiene, and Walmart listing readiness—see our [Amazon fee hub](/fees/amazon), [Walmart fee hub](/fees/walmart), and [fee changelog](/fees/changelog) for the underlying margin baselines.',
       ],
     },
@@ -109,7 +104,7 @@ export const article: AnalysisArticle = {
       id: 'checkout-shifts',
       title: 'Four operational agentic-checkout changes verified in Q4 2026',
       paragraphs: [
-        '[Observed] While archive domain share stayed flat, the operational plumbing behind agentic orders changed four times in ten weeks. On October 9, 2026, Shopify began sharing compare-at prices with AI shopping agents through Shopify Catalog, meaning agents can now compare markdowns directly rather than seeing only current price. On November 23, 2026, Shopify renamed direct checkout to agentic checkout across AI channels and turned ChatGPT checkout on by default for eligible stores with auto-enable settings active.',
+        '[Observed] While the archive measures publishing attention, the operational plumbing behind agentic orders changed four times in ten weeks. On October 9, 2026, Shopify began sharing compare-at prices with AI shopping agents through Shopify Catalog, meaning agents can compare markdowns directly rather than seeing only current price. On November 23, 2026, Shopify renamed direct checkout to agentic checkout across AI channels and turned ChatGPT checkout on by default for eligible stores with auto-enable settings active.',
         '[Observed] Two days later, on November 25, 2026, Shopify began automatically attaching a Payment authorization record—including the customer\'s assistant spending limit, checkout approval, and assistant name when known—to chargeback responses on agentic orders. Then on December 10, 2026, Google rolled out Universal Commerce Protocol (UCP) direct checkout via Google Pay on U.S. YouTube Ads (mobile and living-room TV) through Demand Gen and Performance Max, with merchants remaining merchant of record and onboarding expanding across Shopify (U.S., Canada, Australia), BigCommerce, Salesforce, and Stripe.',
         '[Hypothesis] Together, these four updates turn agentic commerce from a passive discovery channel into an active order-entry and dispute workflow. If your store leaves auto-enable on without checking fee impact, stale compare-at prices, or missing product facts, agents can either misprice your margin or drop your SKU before checkout—a failure mode we documented in our [Shopify AI knowledge-base audit](/intelligence/analysis/shopify-ai-knowledge-base-published-facts-audit) and [shopping-agent missing-requirement test](/intelligence/analysis/shopping-agent-missing-requirement-test).',
       ],
@@ -123,7 +118,7 @@ export const article: AnalysisArticle = {
       bullets: [
         '[Forecast] F3 (resolve by 2027-01-31): "AI-referred retail traffic at least doubles YoY during Cyber Week, and its conversion premium stays ≥25%." Status: Mixed watch. [Reported] Adobe\'s Dec 1 Cyber Monday release (1 primary analytics source) showed AI traffic converting 72% better than non-AI traffic (clearing the ≥25% confirm bar by a wide margin), but Cyber Monday AI traffic grew 91% YoY—below the 100% doubling threshold. Confirm trigger: full 5-day Cyber Week Adobe telemetry showing ≥100% YoY AI traffic growth alongside ≥25% conversion premium. Kill trigger: full Cyber Week AI traffic below 100% YoY or conversion premium compressing below 25%.',
         '[Forecast] F7 (resolve by 2027-04-30): "At least one additional top-10 US marketplace (Amazon excluded) signs a formal agent-access integration (UCP, ACP successor, or equivalent)." Status: Open, constructive direction. [Observed] Google\'s Dec 10 UCP expansion added storefront and payment platforms (BigCommerce, Salesforce, Stripe, broader Shopify) rather than a new top-10 U.S. marketplace signing an agent-access integration. Confirm trigger: formal UCP/ACP or equivalent announcement by a top-10 non-Amazon U.S. marketplace (e.g., Walmart, Target, eBay, Etsy). Kill trigger: industry-wide agent blocking following Amazon\'s lead.',
-        '[Forecast] F12 (resolve by 2027-10-31): "Agentic commerce exceeds 2% of US e-commerce sessions by October 2027." Status: Unchanged. [Observed] Archive domain share (4.10%–4.34% equal-weighted) measures publisher attention, not session share, and Adobe\'s Dec 1 release did not publish total U.S. session share. Confirm trigger: Adobe or Contentsquare session-share data exceeding 2% by October 2027. Kill trigger: platform-wide agent blocking or stagnant session share below 2%.',
+        '[Forecast] F12 (resolve by 2027-10-31): "Agentic commerce exceeds 2% of US e-commerce sessions by October 2027." Status: Unchanged. [Observed] Archive domain share measures publisher attention, not session share, and Adobe\'s Dec 1 release did not publish total U.S. session share. Confirm trigger: Adobe or Contentsquare session-share data exceeding 2% by October 2027. Kill trigger: platform-wide agent blocking or stagnant session share below 2%.',
       ],
     },
     {
@@ -140,12 +135,27 @@ export const article: AnalysisArticle = {
       ],
     },
     {
+      id: 'ai-implementation-kit',
+      title: 'Turn the finding into a private SKU exception queue',
+      paragraphs: [
+        '[Hypothesis] The useful automation is not an agent that predicts sales from headlines. It is an exception agent that reconciles current SKU economics and feed facts before an AI channel can quote or sell the item. Download the [AI build prompt](/research/agentic-commerce-archive-2026/build-prompt.txt), the [hypothetical operator input](/research/agentic-commerce-archive-2026/operator-example.json), the deterministic [readiness checker](/research/agentic-commerce-archive-2026/readiness.py) and its [known-answer output](/research/agentic-commerce-archive-2026/expected.json). Keep real catalog exports private.',
+        '[Observed] The generic test checks three hypothetical SKUs. It flags two: SKU-ALPHA falls below the supplied 12% contribution floor after a hypothetical 3% agentic-channel fee; SKU-BRAVO clears the floor but has compare-at, inventory and required-attribute mismatches; SKU-CHARLIE clears all five checks. This verifies the arithmetic and routing logic only. It is not a test of traffic, conversion or revenue.',
+      ],
+      bullets: [
+        'Use merchant-supplied fee scenarios, not an assumed universal agentic-commerce rate.',
+        'Order the queue by negative contribution, below-floor contribution, feed mismatches and missing product facts.',
+        'Require a human or authorized business rule to approve price, inventory or channel-setting changes.',
+        'Save the input snapshot, result and decision so the next run can identify what changed.',
+      ],
+    },
+    {
       id: 'method-limits',
       title: 'Method limits & exclusions',
       paragraphs: [
-        '[Observed] Archive cutoff: 2026-12-18T10:00:00Z (covering publication timestamps from 2026-01-01T00:00:00Z through cutoff). Deduplication key: exact source_url, retaining the earliest published_at row. From 8,378 raw 2026 rows, we excluded 746 ineligible records, 0 duplicate URLs, and 8 records from domains excluded under MarketplaceBeta editorial policy, leaving 7,624 net eligible articles across 30 unique domains.',
-        '[Observed] Ingestion baseline caveats: January (97 articles, 2 domains) and February (136 articles, 8 domains) reflect early-year archive ramp-up and should not be compared to Spring–Fall totals. September (368 articles vs. 854 in August and 627 in October) reflects an ingestion dip, and October 12–18, 2026 (98 eligible articles) is a known ingestion anomaly window; no trend claims are drawn from Oct 12–18 volume. December 2026 (509 articles) is a partial month through 10:00Z on Dec 18.',
-        '[Observed] Measurement limit: Archive counts and equal-weighted domain shares measure trade and platform publishing attention, not verified merchant revenue, ad spend, or session share. Adobe\'s Dec 1 release is a single primary analytics source and reports Cyber Monday AI traffic growth (+91% YoY) rather than full 5-day Cyber Week AI traffic growth. Platform-by-platform article counts are omitted. Stored feed tags do not show whether title, summary, or body names Amazon, Walmart, Shopify, eBay, TikTok Shop, or Etsy, and no text-match tally is substituted. AI-assisted research and review.',
+        '[Observed] Archive cutoff: 2026-12-18T10:00:00Z (covering publication timestamps from 2026-01-01T00:00:00Z through cutoff). The fixed cohort requires relevant=true, relevance score at least 40, the current operator-editorial-policy gate, exact-source-URL deduplication and the existing Marketplace Pulse archive exclusion. From 8,378 raw rows, 7,312 eligible unique titles remained across 30 domains. The AI title rule matches the whole word AI or the phrase artificial intelligence. The agentic rule matches the whole word agentic, AI agent(s), shopping agent(s) or agent commerce.',
+        '[Observed] Ingestion baseline caveats: January and February reflect archive ramp-up and December is incomplete at the cutoff, so none is included in the matched-quarter comparison. The article makes no month-to-month volume claim. The quarter table is restricted to the same 11 domains and the same five-title minimum in every period.',
+        '[Observed] Measurement limit: Archive counts and equal-weighted domain shares measure trade and platform publishing attention, not verified merchant revenue, ad spend or session share. Adobe\'s Dec 1 release is a single primary analytics source and reports Cyber Monday AI traffic growth (+91% YoY), not full five-day Cyber Week AI traffic growth. Platform-by-platform article counts are omitted. AI-assisted research and review.',
+        'Citation and reuse: cite MarketplaceBeta, the article title, the 2026-12-18 cutoff, the [aggregate evidence file](/research/agentic-commerce-archive-2026/aggregate.json) and the public-safe [aggregate SQL](/research/agentic-commerce-archive-2026/method.sql). Reuse the aggregate and prompt with attribution; do not republish third-party source text. The chart is a public-safe rendering of the aggregate, not a copy of a source graphic.',
       ],
     },
     {
@@ -153,7 +163,7 @@ export const article: AnalysisArticle = {
       title: 'Frequently asked questions',
       paragraphs: [],
       bullets: [
-        'Did AI and agentic-commerce coverage actually drop in the second half of 2026? [Observed] No. While raw agentic article share fell from 2.94% in Spring to 1.32% in Summer, equal-weighted domain share stayed flat at 4.16% in Spring, 4.34% in Summer, and 4.10% in Fall, showing steady attention across outlets.',
+        'Did agentic-commerce coverage drop in Summer 2026? [Observed] The answer depends on weighting. In the fixed 11-domain cohort, raw share fell from 2.94% to 1.41%, while equal-weighted domain share rose from 4.09% to 6.78%. That reversal is evidence of source-mix sensitivity, not merchant adoption.',
         'Does Adobe\'s Cyber Monday 2026 report confirm MarketplaceBeta Forecast F3? [Reported] Not yet. Adobe reported a 72% conversion premium for AI-referred traffic on Cyber Monday (well above F3\'s 25% bar), but Cyber Monday AI traffic rose 91% YoY—below the 100% doubling threshold—leaving full Cyber Week telemetry to decide F3 by 2027-01-31.',
         'Is ChatGPT agentic checkout turned on automatically for Shopify stores? [Observed] Per Shopify\'s Nov 23, 2026 changelog, agentic checkout for ChatGPT is enabled by default for eligible stores that have "Manage for me" or "Automatically enable new channels" turned on; merchants can opt out under Agentic Storefronts in Shopify Admin.',
         'Who is the merchant of record on Google UCP YouTube Ads checkout? [Observed] Per Google\'s Dec 10, 2026 UCP announcement, retailers remain the merchant of record on UCP-powered checkout and keep direct customer relationships.',

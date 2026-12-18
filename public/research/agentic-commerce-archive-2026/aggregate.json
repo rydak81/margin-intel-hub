@@ -1,0 +1,60 @@
+{
+  "cutoff_exclusive_utc": "2026-12-18T10:00:00Z",
+  "unit": "eligible unique article title",
+  "archive_rows": 8378,
+  "eligible_rows": 7312,
+  "eligible_domains": 30,
+  "title_classifiers": {
+    "ai": "whole-word match for AI or artificial intelligence",
+    "agentic": "whole-word match for agentic, AI agent(s), shopping agent(s), or agent commerce"
+  },
+  "full_archive_title_hits": {
+    "ai": 716,
+    "agentic": 170
+  },
+  "matched_quarter_cohort": {
+    "rule": "domain contributed at least 5 eligible titles in Spring, Summer, and Fall 2026",
+    "domains": 11,
+    "periods": [
+      {
+        "period": "Spring 2026",
+        "start_utc": "2026-03-01T00:00:00Z",
+        "end_exclusive_utc": "2026-06-01T00:00:00Z",
+        "eligible_titles": 1766,
+        "agentic_titles": 52,
+        "raw_share_pct": 2.94,
+        "equal_weighted_domain_share_pct": 4.09
+      },
+      {
+        "period": "Summer 2026",
+        "start_utc": "2026-06-01T00:00:00Z",
+        "end_exclusive_utc": "2026-09-01T00:00:00Z",
+        "eligible_titles": 2480,
+        "agentic_titles": 35,
+        "raw_share_pct": 1.41,
+        "equal_weighted_domain_share_pct": 6.78
+      },
+      {
+        "period": "Fall 2026",
+        "start_utc": "2026-09-01T00:00:00Z",
+        "end_exclusive_utc": "2026-12-01T00:00:00Z",
+        "eligible_titles": 1692,
+        "agentic_titles": 56,
+        "raw_share_pct": 3.31,
+        "equal_weighted_domain_share_pct": 4.59
+      }
+    ]
+  },
+  "exclusions": [
+    "relevant was not true",
+    "relevance score below 40",
+    "duplicate exact source URL after the earliest row",
+    "MarketplaceBeta operator-editorial-policy exclusions",
+    "Marketplace Pulse rows under the existing archive editorial policy"
+  ],
+  "limits": [
+    "Headline coverage is not adoption, merchant demand, sales, sessions, or revenue.",
+    "Equal weighting gives every matched domain the same influence regardless of publishing volume.",
+    "December is excluded from the quarter comparison because the month is incomplete at the cutoff."
+  ]
+}

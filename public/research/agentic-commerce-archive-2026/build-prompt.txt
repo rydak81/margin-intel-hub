@@ -1,0 +1,23 @@
+Build an agentic-commerce readiness audit from the supplied files and the merchant's own current exports.
+
+Inputs
+1. aggregate.json: MarketplaceBeta's dated archive result. Treat it as publishing-attention evidence, never adoption or demand.
+2. The merchant's current SKU export with price, COGS, fulfillment cost, existing channel fees, ad reserve, returns reserve, compare-at price, inventory and required product attributes.
+3. The merchant's chosen scenario fee rate and minimum contribution-margin floor.
+4. Current Shopify Agentic Storefronts and Google Merchant Center settings, supplied by the merchant. Do not infer settings.
+
+Validation
+- Run readiness.py against a private JSON copy of the merchant data.
+- Reconcile every flagged SKU to the source export before recommending a change.
+- Keep missing fields as unknown. Do not replace them with industry averages.
+- Label fee rates as merchant-supplied scenarios unless an official current schedule is attached.
+- Do not claim that archive coverage predicts traffic, conversion, sales or revenue.
+
+Output
+1. A SKU exception queue ordered by: negative contribution, below-floor contribution, price/feed mismatch, inventory mismatch, missing required facts.
+2. For each exception: the exact input fields, arithmetic, uncertainty and one reversible action.
+3. A channel-controls checklist covering Shopify agentic checkout, compare-at sharing, Google Merchant Center feed freshness and chargeback-record handling.
+4. A seven-day validation plan with owner, evidence to capture and pass/fail criteria.
+5. A short list of facts that remain unknown and must not be represented to a shopping agent.
+
+Never upload private catalog or customer data to a public model without the merchant's authorization. The included operator-example.json is hypothetical and exists only to test the workflow.
