@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Raw and equal-weighted agentic-commerce title share by 2026 quarter</title>
+  <desc id="desc">Across eleven matched publishing domains, raw agentic title share fell from 2.94 percent in spring to 1.41 percent in summer while equal-weighted domain share rose from 4.09 percent to 6.78 percent, then raw share rose to 3.31 percent in fall while equal-weighted share fell to 4.59 percent.</desc>
+  <rect width="1200" height="675" rx="28" fill="#07111f"/>
+  <text x="72" y="70" fill="#f8fafc" font-family="Arial, sans-serif" font-size="34" font-weight="700">The source-mix reversal</text>
+  <text x="72" y="108" fill="#94a3b8" font-family="Arial, sans-serif" font-size="20">Agentic-commerce title share · 11 matched domains · cutoff Dec. 18, 2026</text>
+  <line x1="110" y1="555" x2="1120" y2="555" stroke="#334155" stroke-width="2"/>
+  <line x1="110" y1="180" x2="110" y2="555" stroke="#334155" stroke-width="2"/>
+  <g fill="#94a3b8" font-family="Arial, sans-serif" font-size="16">
+    <text x="73" y="560">0%</text><text x="73" y="454">2%</text><text x="73" y="347">4%</text><text x="73" y="240">6%</text>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <rect x="220" y="398" width="84" height="157" rx="8" fill="#22d3ee"/>
+    <rect x="314" y="337" width="84" height="218" rx="8" fill="#a78bfa"/>
+    <text x="262" y="385" text-anchor="middle" fill="#67e8f9" font-size="20" font-weight="700">2.94%</text>
+    <text x="356" y="324" text-anchor="middle" fill="#c4b5fd" font-size="20" font-weight="700">4.09%</text>
+    <rect x="518" y="480" width="84" height="75" rx="8" fill="#22d3ee"/>
+    <rect x="612" y="193" width="84" height="362" rx="8" fill="#a78bfa"/>
+    <text x="560" y="467" text-anchor="middle" fill="#67e8f9" font-size="20" font-weight="700">1.41%</text>
+    <text x="654" y="180" text-anchor="middle" fill="#c4b5fd" font-size="20" font-weight="700">6.78%</text>
+    <rect x="816" y="378" width="84" height="177" rx="8" fill="#22d3ee"/>
+    <rect x="910" y="310" width="84" height="245" rx="8" fill="#a78bfa"/>
+    <text x="858" y="365" text-anchor="middle" fill="#67e8f9" font-size="20" font-weight="700">3.31%</text>
+    <text x="952" y="297" text-anchor="middle" fill="#c4b5fd" font-size="20" font-weight="700">4.59%</text>
+    <g fill="#e2e8f0" font-size="20" font-weight="700">
+      <text x="309" y="598" text-anchor="middle">Spring</text>
+      <text x="607" y="598" text-anchor="middle">Summer</text>
+      <text x="905" y="598" text-anchor="middle">Fall</text>
+    </g>
+    <rect x="354" y="630" width="22" height="14" rx="3" fill="#22d3ee"/><text x="386" y="643" fill="#cbd5e1" font-size="16">Raw article share</text>
+    <rect x="602" y="630" width="22" height="14" rx="3" fill="#a78bfa"/><text x="634" y="643" fill="#cbd5e1" font-size="16">Equal-weighted domain share</text>
+  </g>
+</svg>

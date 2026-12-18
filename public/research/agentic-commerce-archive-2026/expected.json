@@ -1,0 +1,35 @@
+{
+  "currency": "USD",
+  "minimum_contribution_margin_pct": 12.0,
+  "results": [
+    {
+      "agentic_fee": 3.0,
+      "contribution": 10.0,
+      "contribution_margin_pct": 10.0,
+      "flags": [
+        "below_margin_floor"
+      ],
+      "sku": "SKU-ALPHA"
+    },
+    {
+      "agentic_fee": 1.8,
+      "contribution": 9.2,
+      "contribution_margin_pct": 15.33,
+      "flags": [
+        "compare_at_mismatch",
+        "inventory_mismatch",
+        "required_attributes_incomplete"
+      ],
+      "sku": "SKU-BRAVO"
+    },
+    {
+      "agentic_fee": 4.5,
+      "contribution": 30.5,
+      "contribution_margin_pct": 20.33,
+      "flags": [],
+      "sku": "SKU-CHARLIE"
+    }
+  ],
+  "skus_checked": 3,
+  "skus_flagged": 2
+}
