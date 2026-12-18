@@ -111,7 +111,7 @@ export const article: AnalysisArticle = {
         '[Observed] By contrast, eBay\'s 100 AI articles (27 agentic) came from just 4 unique domains (2 for agentic), illustrating why raw counts without domain breadth can overstate consensus. TikTok Shop (16 AI articles across 4 domains; 0 agentic) and Etsy (7 AI articles across 3 domains; 1 agentic) saw minimal agentic-checkout coverage in 2026. [Hypothesis] Until TikTok Shop and Etsy ship formal external agent-checkout integrations, operator AI-checkout work in Q1 2027 remains centered on Shopify, Google Merchant Center (UCP), Amazon catalog hygiene, and Walmart listing readiness—see our [Amazon fee hub](/fees/amazon), [Walmart fee hub](/fees/walmart), and [fee changelog](/fees/changelog) for the underlying margin baselines.',
       ],
       table: {
-        caption: 'Platform distribution inside the 860 AI-tagged 2026 archive articles (multi-label platform tags)',
+        caption: 'Platform distribution inside the 860 AI-tagged 2026 archive articles (multi-label, feed-level platform tags; can overstate)',
         headings: ['Platform', 'AI articles', 'AI unique domains', 'Agentic articles', 'Agentic unique domains'],
         rows: [
           ['Amazon', '588', '19', '129', '16'],
@@ -164,7 +164,7 @@ export const article: AnalysisArticle = {
       paragraphs: [
         '[Observed] Archive cutoff: 2026-12-18T10:00:00Z (covering publication timestamps from 2026-01-01T00:00:00Z through cutoff). Deduplication key: exact source_url, retaining the earliest published_at row. From 8,378 raw 2026 rows, we excluded 746 ineligible records, 0 duplicate URLs, and 8 records from domains excluded under MarketplaceBeta editorial policy, leaving 7,624 net eligible articles across 30 unique domains.',
         '[Observed] Ingestion baseline caveats: January (97 articles, 2 domains) and February (136 articles, 8 domains) reflect early-year archive ramp-up and should not be compared to Spring–Fall totals. September (368 articles vs. 854 in August and 627 in October) reflects an ingestion dip, and October 12–18, 2026 (98 eligible articles) is a known ingestion anomaly window; no trend claims are drawn from Oct 12–18 volume. December 2026 (509 articles) is a partial month through 10:00Z on Dec 18.',
-        '[Observed] Measurement limit: Archive counts and equal-weighted domain shares measure trade and platform publishing attention, not verified merchant revenue, ad spend, or session share. Adobe\'s Dec 1 release is a single primary analytics source and reports Cyber Monday AI traffic growth (+91% YoY) rather than full 5-day Cyber Week AI traffic growth. AI-assisted research and review.',
+        '[Observed] Measurement limit: Archive counts and equal-weighted domain shares measure trade and platform publishing attention, not verified merchant revenue, ad spend, or session share. Adobe\'s Dec 1 release is a single primary analytics source and reports Cyber Monday AI traffic growth (+91% YoY) rather than full 5-day Cyber Week AI traffic growth. Platform counts (Amazon, Walmart, Shopify, eBay, TikTok Shop, Etsy) come from feed-level platform tags rather than a recount of article text, so they can overstate how many articles are actually about each platform; read them as relative attention, not exact totals. AI-assisted research and review.',
       ],
     },
     {
