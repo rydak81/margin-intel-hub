@@ -50,12 +50,6 @@ export const article: AnalysisArticle = {
             '2026-12-18T10:00Z',
           ],
           [
-            'Platform AI coverage concentrated in Amazon (588 articles, 19 domains), Walmart (421, 11 domains), and Shopify (316, 10 domains); eBay had 100 AI articles from only 4 domains.',
-            '[Observed]',
-            'MarketplaceBeta 2026 archive platform-tag breakdown across the 860 AI-tagged articles (TikTok Shop: 16 articles / 4 domains, 0 agentic; Etsy: 7 / 3 domains, 1 agentic).',
-            '2026-12-18T10:00Z',
-          ],
-          [
             'Shopify renamed direct checkout to agentic checkout across AI channels and enabled ChatGPT checkout by default for eligible stores with auto-enable on (Nov 23, 2026), added automatic chargeback authorization records (Nov 25, 2026), and exposed compare-at prices to agents (Oct 9, 2026).',
             '[Observed]',
             'Shopify Changelog: [Manage agentic checkout for ChatGPT](https://changelog.shopify.com/posts/manage-whether-ai-agents-can-buy-your-products-for-shoppers-through-chatgpt), [Agentic chargeback evidence](https://changelog.shopify.com/posts/get-more-evidence-for-chargebacks-on-agentic-orders), [Compare-at prices](https://changelog.shopify.com/posts/compare-at-prices-now-displayed-to-agentic-channels).',
@@ -105,24 +99,11 @@ export const article: AnalysisArticle = {
     },
     {
       id: 'platform-concentration',
-      title: 'Where platform AI coverage concentrated—and where domain count is thin',
+      title: 'No platform split of the 860 AI articles',
       paragraphs: [
-        '[Observed] Within the 860 AI-tagged articles (multi-platform tagging allowed), Amazon led in both volume and breadth with 588 articles across 19 unique domains (129 agentic articles across 16 domains). Walmart followed with 421 AI articles across 11 domains (99 agentic across 10 domains), and Shopify recorded 316 AI articles across 10 domains (78 agentic across 8 domains).',
-        '[Observed] By contrast, eBay\'s 100 AI articles (27 agentic) came from just 4 unique domains (2 for agentic), illustrating why raw counts without domain breadth can overstate consensus. TikTok Shop (16 AI articles across 4 domains; 0 agentic) and Etsy (7 AI articles across 3 domains; 1 agentic) saw minimal agentic-checkout coverage in 2026. [Hypothesis] Until TikTok Shop and Etsy ship formal external agent-checkout integrations, operator AI-checkout work in Q1 2027 remains centered on Shopify, Google Merchant Center (UCP), Amazon catalog hygiene, and Walmart listing readiness—see our [Amazon fee hub](/fees/amazon), [Walmart fee hub](/fees/walmart), and [fee changelog](/fees/changelog) for the underlying margin baselines.',
+        '[Observed] This piece does not split the 860 AI articles into Amazon, Walmart, Shopify, eBay, TikTok Shop, or Etsy counts. Stored feed tags on archive rows are not a reading of title, summary, or body, so they are not used as platform totals.',
+        '[Hypothesis] Until TikTok Shop and Etsy ship formal external agent-checkout integrations, operator AI-checkout work in Q1 2027 remains centered on Shopify, Google Merchant Center (UCP), Amazon catalog hygiene, and Walmart listing readiness—see our [Amazon fee hub](/fees/amazon), [Walmart fee hub](/fees/walmart), and [fee changelog](/fees/changelog) for the underlying margin baselines.',
       ],
-      table: {
-        caption: 'Platform distribution inside the 860 AI-tagged 2026 archive articles (multi-label, feed-level platform tags; can overstate)',
-        headings: ['Platform', 'AI articles', 'AI unique domains', 'Agentic articles', 'Agentic unique domains'],
-        rows: [
-          ['Amazon', '588', '19', '129', '16'],
-          ['Walmart', '421', '11', '99', '10'],
-          ['Shopify', '316', '10', '78', '8'],
-          ['eBay', '100', '4', '27', '2'],
-          ['Target', '88', '7', '19', '5'],
-          ['TikTok Shop', '16', '4', '0', '0'],
-          ['Etsy', '7', '3', '1', '1'],
-        ],
-      },
     },
     {
       id: 'checkout-shifts',
@@ -155,7 +136,7 @@ export const article: AnalysisArticle = {
         'Margin protection: Open Shopify Admin → Agentic Storefronts → ChatGPT and verify whether agentic checkout was enabled by default on Nov 23. Model channel fee impact per SKU using our [Shopify ChatGPT checkout fee analysis](/intelligence/analysis/shopify-ai-channel-fees-chatgpt-checkout-2026) and exclude thin-margin SKUs where an added AI checkout fee breaks your floor.',
         'Bids & retail media: If you run Google Demand Gen or Performance Max campaigns on YouTube Ads, audit whether UCP direct checkout is active via Google Merchant Center and separate UCP-assisted conversions from standard web clicks before raising bids.',
         'Fulfillment & disputes: Confirm your Shopify Catalog compare-at prices match live storefront markdowns so agents do not quote stale discounts, and verify your operations team knows Shopify now auto-attaches agent authorization records to chargeback responses (Nov 25 update).',
-        'Launch & parity checklist: Audit structured product facts (dimensions, compatibility, warranty, return window) across Amazon, Walmart, Shopify, eBay, Etsy, and TikTok Shop so both human buyers and shopping agents see consistent terms—prioritizing Amazon, Walmart, and Shopify where 2026 agentic coverage and tooling concentrated.',
+        'Launch & parity checklist: Audit structured product facts (dimensions, compatibility, warranty, return window) across Amazon, Walmart, Shopify, eBay, Etsy, and TikTok Shop so both human buyers and shopping agents see consistent terms, with extra attention on Shopify agentic checkout and Google Merchant Center feeds, where the Q4 2026 tooling changes landed.',
       ],
     },
     {
@@ -164,7 +145,7 @@ export const article: AnalysisArticle = {
       paragraphs: [
         '[Observed] Archive cutoff: 2026-12-18T10:00:00Z (covering publication timestamps from 2026-01-01T00:00:00Z through cutoff). Deduplication key: exact source_url, retaining the earliest published_at row. From 8,378 raw 2026 rows, we excluded 746 ineligible records, 0 duplicate URLs, and 8 records from domains excluded under MarketplaceBeta editorial policy, leaving 7,624 net eligible articles across 30 unique domains.',
         '[Observed] Ingestion baseline caveats: January (97 articles, 2 domains) and February (136 articles, 8 domains) reflect early-year archive ramp-up and should not be compared to Spring–Fall totals. September (368 articles vs. 854 in August and 627 in October) reflects an ingestion dip, and October 12–18, 2026 (98 eligible articles) is a known ingestion anomaly window; no trend claims are drawn from Oct 12–18 volume. December 2026 (509 articles) is a partial month through 10:00Z on Dec 18.',
-        '[Observed] Measurement limit: Archive counts and equal-weighted domain shares measure trade and platform publishing attention, not verified merchant revenue, ad spend, or session share. Adobe\'s Dec 1 release is a single primary analytics source and reports Cyber Monday AI traffic growth (+91% YoY) rather than full 5-day Cyber Week AI traffic growth. Platform counts (Amazon, Walmart, Shopify, eBay, TikTok Shop, Etsy) come from feed-level platform tags rather than a recount of article text, so they can overstate how many articles are actually about each platform; read them as relative attention, not exact totals. AI-assisted research and review.',
+        '[Observed] Measurement limit: Archive counts and equal-weighted domain shares measure trade and platform publishing attention, not verified merchant revenue, ad spend, or session share. Adobe\'s Dec 1 release is a single primary analytics source and reports Cyber Monday AI traffic growth (+91% YoY) rather than full 5-day Cyber Week AI traffic growth. Platform-by-platform article counts are omitted. Stored feed tags do not show whether title, summary, or body names Amazon, Walmart, Shopify, eBay, TikTok Shop, or Etsy, and no text-match tally is substituted. AI-assisted research and review.',
       ],
     },
     {
