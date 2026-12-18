@@ -31,7 +31,8 @@ export const article = {
       "paragraphs": [
         "Amazon's [2027 US Referral and Fulfillment by Amazon fees summary](https://sellercentral.amazon.com/help/hub/reference/external/G201411300), re-read December 16, 2026, says: \"We'll update the returns processing fee to align with new 2027 product size tiers. This change goes into effect for Apparel and Shoes units shipped starting January 15, 2027. For all other product categories with a high return rate, this change will apply to units shipped starting February 1, 2027.\" Amazon's [Korean-language summary of the US changes](https://sell.amazon.co.kr/update/amazon-new-updates/us-fee-changes-2027), an official Amazon page re-read the same day, gives the same two dates.",
         "What changes is the row you look up, not the dollar amounts in it. Amazon's [returns processing fee page](https://sellercentral.amazon.com/help/hub/reference/external/GZGEQLTM3RZXUV6T), re-read December 16, prints the current rate card and the 2027 rate card one after the other. For small standard and large standard items, every rate is identical on both, from $1.65 for apparel of 4 oz or less to $5.00 plus $0.05 per 4 oz above 3 lb for other large standard items. The bulky and oversize formulas are also the same dollar amounts. They are now attached to the new 2027 tier names, and the new oversize tiers are defined by length as well as weight.",
-        "That last part is where a fee can go up. Our reading of the two cards, not an Amazon statement: an item of 50 lb or less that sits in today's Extra-large 0 to 50 lb row and becomes large oversize, long oversize or special oversize light in 2027 moves from $26.33 plus $0.38 a pound above the first pound to a flat $52.45 below 71 lb. That is $7.50 to $26.12 more on each charged return, depending on weight."
+        "That last part is where a fee can go up. Our reading of the two cards, not an Amazon statement: an item of 50 lb or less that sits in today's Extra-large 0 to 50 lb row and becomes large oversize, long oversize or special oversize light in 2027 moves from $26.33 plus $0.38 a pound above the first pound to a flat $52.45 below 71 lb. That is $7.50 to $26.12 more on each charged return, depending on weight.",
+        "The short version of this piece is [What is the Amazon returns processing fee in 2027?](/answers/amazon-returns-processing-fee-2027)."
       ]
     },
     {
@@ -249,6 +250,11 @@ export const article = {
       "label": "MarketplaceBeta: Amazon fee calculator",
       "href": "/fees/amazon",
       "context": "Referral and fulfillment fees; returns fees not included."
+    },
+    {
+      "label": "MarketplaceBeta: What is the Amazon returns processing fee in 2027?",
+      "href": "/answers/amazon-returns-processing-fee-2027",
+      "context": "Short answer: standard-size and bulky returns rates stay the same. Apparel and shoes change for units shipped from January 15, 2027, and other high-return categories from February 1. Some oversize items of 50 lb or less move to a $52.45 base."
     },
     {
       "label": "MarketplaceBeta: Fee change log",

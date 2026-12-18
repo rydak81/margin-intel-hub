@@ -339,8 +339,10 @@ export function holidayAnalysisReading(article: AnalysisArticle): AnalysisReadin
 /**
  * Other analysis in the same peer group. Recent pieces are listed newest first,
  * and a recent piece also links the newest older one in the group so a topic
- * with a single new article still has a sibling. Null for eBay and Etsy
- * analysis, which already list every sibling. Null when there is nothing to add.
+ * with a single new article still has a sibling. A published /answers/ page
+ * the piece already cites is appended, the same way eBay related reading
+ * lists a cited answer. Null for eBay and Etsy analysis, which already list
+ * every sibling. Null when there is no sibling and no cited answer.
  */
 export function peerAnalysisReading(
   article: AnalysisArticle,
@@ -354,8 +356,9 @@ export function peerAnalysisReading(
     ? others.find(a => a.publishedOn < RECENT_ANALYSIS_SINCE)
     : undefined
   const picked = anchor ? [...recent, anchor] : recent
-  if (picked.length === 0) return null
-  return picked.map(analysisReadingLink)
+  const answers = citedAnswerLinks(article)
+  if (picked.length === 0 && answers.length === 0) return null
+  return [...picked.map(analysisReadingLink), ...answers]
 }
 
 /** Peer links on a page that does not already render an eBay, Etsy or holiday related-reading block. */

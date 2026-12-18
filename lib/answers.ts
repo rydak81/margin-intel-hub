@@ -3,9 +3,11 @@
  *
  * Every dollar figure is either computed here from a marketplace's own page
  * (constants below, checked on CHECKED_ON) or read from lib/marketplace-fees.ts
- * / lib/amazon-holiday-peak-2026.ts. The size-tier FBA dollars live only in the
- * holiday-peak module, which transcribes Amazon's 2026 rate card (read
- * 2026-10-21). This file does not invent a 2027 per-SKU rate.
+ * / lib/amazon-holiday-peak-2026.ts. The size-tier FBA fulfillment dollars live
+ * only in the holiday-peak module, which transcribes Amazon's 2026 rate card
+ * (read 2026-10-21). Returns processing dollars are transcribed from the
+ * December 16, 2026 analysis of Amazon's current and 2027 returns cards.
+ * This file does not invent a 2027 per-SKU fulfillment rate.
  */
 import { getAnalysis } from '@/lib/analysis'
 import { PEAK_END, PEAK_START, STANDARD_ROWS, SURCHARGE_PCT, priceBand, withSurcharge, BAND_INDEX } from '@/lib/amazon-holiday-peak-2026'
@@ -21,6 +23,8 @@ export const CHECKED_ON_2026_11_25 = '2026-11-25'
 export const CHECKED_ON_2026_12_07 = '2026-12-07'
 /** Sitemap date for the eBay sale answer. The basic selling-fees page was re-read on this day. */
 export const CHECKED_ON_2026_12_11 = '2026-12-11'
+/** Sitemap date for the returns processing fee answer. The analysis re-read Amazon's returns and size-tier pages on this day. */
+export const CHECKED_ON_2026_12_16 = '2026-12-16'
 /** Sitemap date for the insertion-fee answer. The analysis re-read eBay's listing-fee pages on this day. */
 export const CHECKED_ON_2026_12_17 = '2026-12-17'
 /** Seller Central rate card transcription date. The logged-out help page did not return the table on CHECKED_ON. */
@@ -37,6 +41,10 @@ export const EBAY_FREE_LISTINGS_HELP = 'https://www.ebay.com/help/selling/listin
 export const AMAZON_PRICING = 'https://sell.amazon.com/pricing'
 export const AMAZON_2027_UPDATE = 'https://sellingpartners.aboutamazon.com/update-to-us-referral-and-fulfillment-by-amazon-fees-for-2027'
 export const AMAZON_FBA_RATE_CARD = 'https://sellercentral.amazon.com/help/hub/reference/external/GABBX6GZPA8MSZGW?locale=en-US'
+export const AMAZON_RETURNS_FEE_HELP = 'https://sellercentral.amazon.com/help/hub/reference/external/GZGEQLTM3RZXUV6T'
+export const AMAZON_2027_FEE_SUMMARY = 'https://sellercentral.amazon.com/help/hub/reference/external/G201411300'
+export const AMAZON_SIZE_TIERS = 'https://sellercentral.amazon.com/help/hub/reference/external/GG5KW835AHDJCH8W'
+export const AMAZON_2027_KR_SUMMARY = 'https://sell.amazon.co.kr/update/amazon-new-updates/us-fee-changes-2027'
 export const AMAZON_PEAK_ANNOUNCEMENT = 'https://sellercentral.amazon.com/seller-forums/discussions/t/3e31fbb7-04e0-4ed4-873e-f74b1052e2ff'
 export const WALMART_PRICING_URL = 'https://marketplace.walmart.com/pricing/'
 export const TIKTOK_REFERRAL_URL = 'https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en'
@@ -50,6 +58,7 @@ export const TIKTOK_SELLER_HOME_URL = 'https://seller.tiktok.com/'
  * The Amazon 2027 FBA slug returned 200 on marketplacebeta.com on 2026-11-20 at 9:40 PM ET.
  * The trading-card slug returned 200 on marketplacebeta.com on 2026-11-25.
  * The insertion-fee analysis is published in this build (2026-12-17).
+ * The returns-processing-fee analysis is published in this build (2026-12-16).
  */
 export const LIVE_ANALYSIS_SLUGS = [
   'etsy-offsite-ads-fees-2026',
@@ -63,6 +72,7 @@ export const LIVE_ANALYSIS_SLUGS = [
   'amazon-2027-fba-fee-changes-storage-low-inventory',
   'ebay-trading-card-fees-2026-store-break-even',
   'ebay-insertion-fee-250-listings-2026',
+  'amazon-returns-processing-fee-2027-size-tiers',
 ] as const
 
 export type AnswerMarketplace = 'etsy' | 'amazon' | 'ebay' | 'walmart' | 'tiktok-shop'
@@ -162,6 +172,66 @@ const insertion400Basic = insertionCharge(400, EBAY_BASIC_FIXED_PRICE_ALLOWANCE,
 const INSERTION_STALE_RENEWALS = 100
 const insertionStaleMonth = cents(INSERTION_STALE_RENEWALS * EBAY_INSERTION_FEE_NO_STORE)
 const insertionStaleYear = cents(insertionStaleMonth * 12)
+
+/**
+ * FBA returns processing fee rates from Amazon's current and 2027 cards, as
+ * transcribed in the December 16, 2026 size-tier analysis. Dollars are integer
+ * cents so the worked examples match that article's arithmetic.
+ */
+export const AMAZON_RETURNS_XL_0_50_BASE = 26.33
+export const AMAZON_RETURNS_XL_0_50_PER_LB = 0.38
+export const AMAZON_RETURNS_MEDIUM_OVERSIZE_FLAT = 40.12
+export const AMAZON_RETURNS_LONG_TIER_FLAT = 52.45
+export const AMAZON_RETURNS_XL_50_70_BASE = 40.12
+export const AMAZON_RETURNS_XL_50_70_PER_LB = 0.75
+export const AMAZON_RETURNS_APPAREL_SMALL_MIN = 1.65
+export const AMAZON_RETURNS_APPAREL_EXAMPLE = 2.19
+export const AMAZON_RETURNS_BULKY_BASE = 6.74
+export const AMAZON_RETURNS_BULKY_PER_LB = 0.32
+
+const RETURNS_XL_BASE_CENTS = 2633
+const RETURNS_XL_PER_LB_CENTS = 38
+const RETURNS_MEDIUM_FLAT_CENTS = 4012
+const RETURNS_LONG_FLAT_CENTS = 5245
+const RETURNS_BAND_50_BASE_CENTS = 4012
+const RETURNS_BAND_50_PER_LB_CENTS = 75
+
+/** Current Extra-large 0 to 50 lb row: $26.33 plus $0.38 per pound above the first pound. */
+export function amazonReturnsExtraLarge0to50Cents(pounds: number): number {
+  return RETURNS_XL_BASE_CENTS + RETURNS_XL_PER_LB_CENTS * (pounds - 1)
+}
+
+/** Current Extra-large 50+ to 70 lb row, and 2027 medium oversize above 51 lb: $40.12 plus $0.75 per pound above 51 lb. */
+export function amazonReturnsAbove51Cents(pounds: number): number {
+  return RETURNS_BAND_50_BASE_CENTS + RETURNS_BAND_50_PER_LB_CENTS * (pounds - 51)
+}
+
+export function amazonReturnsExtraLarge0to50(pounds: number): number {
+  return amazonReturnsExtraLarge0to50Cents(pounds) / 100
+}
+
+function returnsDelta(currentCents: number, nextCents: number) {
+  return {
+    current: currentCents / 100,
+    next: nextCents / 100,
+    change: (nextCents - currentCents) / 100,
+  }
+}
+
+const returnsAt1 = returnsDelta(RETURNS_XL_BASE_CENTS, RETURNS_LONG_FLAT_CENTS)
+const returnsAt20 = returnsDelta(amazonReturnsExtraLarge0to50Cents(20), amazonReturnsExtraLarge0to50Cents(20))
+const returnsAt25 = returnsDelta(amazonReturnsExtraLarge0to50Cents(25), RETURNS_LONG_FLAT_CENTS)
+const returnsAt30 = returnsDelta(amazonReturnsExtraLarge0to50Cents(30), RETURNS_MEDIUM_FLAT_CENTS)
+const returnsAt40 = returnsDelta(amazonReturnsExtraLarge0to50Cents(40), RETURNS_LONG_FLAT_CENTS)
+const returnsAt45 = returnsDelta(amazonReturnsExtraLarge0to50Cents(45), RETURNS_MEDIUM_FLAT_CENTS)
+const returnsAt50 = returnsDelta(amazonReturnsExtraLarge0to50Cents(50), RETURNS_LONG_FLAT_CENTS)
+const returnsAt60 = returnsDelta(amazonReturnsAbove51Cents(60), amazonReturnsAbove51Cents(60))
+
+function signedUsd(delta: number): string {
+  if (delta === 0) return usd(0)
+  const body = usd(Math.abs(delta))
+  return delta > 0 ? `+${body}` : `-${body}`
+}
 
 const FBA_ROW = STANDARD_ROWS.find(r => r.tier === 'Small standard' && r.weight === '6+ to 8 oz')!
 
@@ -475,6 +545,7 @@ export const ANSWER_PAGES: AnswerPage[] = [
     feeLinks: [
       { href: '/fees/amazon', label: 'Amazon referral fees by category', note: 'Current referral rates. The 2027 letter describes fulfillment, storage, and low-inventory changes and does not restate these category rates.' },
       { href: '/fees/amazon/holiday-peak-2026', label: 'Amazon holiday peak fulfillment fees', note: 'The 2026 peak schedule in force through January 14, 2027, with size-tier rates and the surcharge.' },
+      { href: '/answers/amazon-returns-processing-fee-2027', label: 'What is the Amazon returns processing fee in 2027?', note: 'Returns processing fees move onto the 2027 size tiers. Standard-size rates stay the same. Some oversize items pay more.' },
     ],
     analysisSlugs: ['amazon-2027-fba-fee-changes-storage-low-inventory', 'amazon-holiday-peak-fees-2026-fba-surcharge', 'q4-2026-parcel-surcharge-calendar'],
   },
@@ -1003,6 +1074,87 @@ export const ANSWER_PAGES: AnswerPage[] = [
       },
     ],
   },
+  {
+    slug: 'amazon-returns-processing-fee-2027',
+    question: 'What is the Amazon returns processing fee in 2027?',
+    description: 'Standard-size returns fees stay the same in 2027. New size tiers can raise some oversize fees. Apparel and shoes: January 15. Other categories: February 1.',
+    directAnswer: "Amazon's 2027 returns processing fee keeps the same standard-size and bulky rates and applies them to new size tiers. Apparel and shoes change for units shipped from January 15, 2027. Other high-return categories change for units shipped from February 1, 2027. Some items of 50 lb or less move from a $26.33 base to a $52.45 base.",
+    marketplace: 'amazon',
+    jobs: ['fees'],
+    sources: [
+      { name: "Amazon's returns processing fee page", url: AMAZON_RETURNS_FEE_HELP, checkedOn: CHECKED_ON_2026_12_16 },
+      { name: "Amazon's 2027 US referral and FBA fee summary", url: AMAZON_2027_FEE_SUMMARY, checkedOn: CHECKED_ON_2026_12_16 },
+      { name: "Amazon's product size tiers page", url: AMAZON_SIZE_TIERS, checkedOn: CHECKED_ON_2026_12_16 },
+      { name: "Amazon's Korean-language summary of the 2027 US fee changes", url: AMAZON_2027_KR_SUMMARY, checkedOn: CHECKED_ON_2026_12_16 },
+    ],
+    examples: [
+      {
+        heading: 'Long items that move to a $52.45 base',
+        caption: `Hypothetical oversize items of 50 lb or less, whole-pound shipping weights, returns charged above the category threshold, units shipped from February 1, 2027. The current card is Extra-large 0 to 50 lb: ${usd(AMAZON_RETURNS_XL_0_50_BASE)} plus ${usd(AMAZON_RETURNS_XL_0_50_PER_LB)} per pound above the first pound. Large oversize, long oversize, and special oversize light are ${usd(AMAZON_RETURNS_LONG_TIER_FLAT)} plus ${usd(AMAZON_RETURNS_XL_50_70_PER_LB)} per pound above 71 lb, so below 71 lb the fee is ${usd(AMAZON_RETURNS_LONG_TIER_FLAT)}. Our arithmetic on Amazon's two rate cards. This is not an Amazon invoice figure.`,
+        lines: [
+          line('40 lb, longest side 80 in', signedUsd(returnsAt40.change), `Current Extra-large 0 to 50 lb ${usd(returnsAt40.current)}. 2027 large oversize ${usd(returnsAt40.next)}.`),
+          line('25 lb, longest side 100 in, length plus girth 150 in', signedUsd(returnsAt25.change), `Current ${usd(returnsAt25.current)}. 2027 long oversize ${usd(returnsAt25.next)}.`),
+          line('1 lb item in a $52.45 tier', signedUsd(returnsAt1.change), `Current base ${usd(returnsAt1.current)}, with no pounds above the first. 2027 flat ${usd(returnsAt1.next)}. The top of the range in the size-tier analysis.`),
+          line('50 lb item in a $52.45 tier', signedUsd(returnsAt50.change), `Current ${usd(returnsAt50.current)}. 2027 flat ${usd(returnsAt50.next)}. The $52.45 base is ${usd(returnsAt50.change)} more than the 50 lb fee on the current card.`),
+        ],
+      },
+      {
+        heading: 'Oversize rows that rise, fall, or stay the same',
+        caption: `Same assumptions. Medium oversize is up to 70 lb and a longest side up to 78 inches. The 2027 card is ${usd(AMAZON_RETURNS_MEDIUM_OVERSIZE_FLAT)} plus ${usd(AMAZON_RETURNS_XL_50_70_PER_LB)} per pound above 51 lb, so below 51 lb the fee is ${usd(AMAZON_RETURNS_MEDIUM_OVERSIZE_FLAT)}. The 60 lb row is the current Extra-large 50+ to 70 lb formula, ${usd(AMAZON_RETURNS_XL_50_70_BASE)} plus ${usd(AMAZON_RETURNS_XL_50_70_PER_LB)} per pound above 51 lb, on both cards.`,
+        lines: [
+          line('30 lb, longest side 75 in', signedUsd(returnsAt30.change), `Current Extra-large 0 to 50 lb ${usd(returnsAt30.current)}. 2027 medium oversize ${usd(returnsAt30.next)}.`),
+          line('45 lb, longest side 75 in', signedUsd(returnsAt45.change), `Current ${usd(returnsAt45.current)}. 2027 medium oversize ${usd(returnsAt45.next)}. A heavier item in this tier can pay less.`),
+          line('60 lb, longest side 50 in', signedUsd(returnsAt60.change), `Extra-large 50+ to 70 lb and 2027 medium oversize are both ${usd(returnsAt60.current)}.`),
+          line('20 lb, longest side 65 in', signedUsd(returnsAt20.change), `Small oversize, longest side up to 72 inches, stays on ${usd(AMAZON_RETURNS_XL_0_50_BASE)} plus ${usd(AMAZON_RETURNS_XL_0_50_PER_LB)} a pound. Both cards are ${usd(returnsAt20.current)}.`),
+        ],
+      },
+      {
+        heading: 'Standard-size and bulky rates do not change',
+        caption: 'Amazon prints the current card and the 2027 card one after the other. For small standard, large standard, and bulky items, every rate is the same on both. The apparel example on that page is a large standard T-shirt at the same dollar on both date labels. The rate card, the note under it, and the fee summary use January 15 for apparel and shoes.',
+        lines: [
+          line('Small standard', 'Same rate', `Apparel and shoes ${usd(AMAZON_RETURNS_APPAREL_SMALL_MIN)} to $1.95. Other items $1.78 to $2.21, by shipping weight up to 16 oz.`),
+          line('Large standard', 'Same rate', `Apparel and shoes $2.04 to $3.69 up to 3 lb, then $3.89 plus $0.10 per half-pound. Other items $2.36 to $4.73 up to 3 lb, then $5.00 plus $0.05 per 4 oz.`),
+          line('Apparel T-shirt example', usd(AMAZON_RETURNS_APPAREL_EXAMPLE), 'Amazon labels one example January 31 and February 1, and both labels are $2.19. The rate card date for apparel and shoes is January 15.'),
+          line('Bulky', 'Same rate', `${usd(AMAZON_RETURNS_BULKY_BASE)} plus ${usd(AMAZON_RETURNS_BULKY_PER_LB)} per pound above the first pound, on small, medium, large, and extra-large bulky.`),
+        ],
+      },
+    ],
+    checks: [
+      'Seller Central → FBA Fee Preview. Filter the product-size-tier field for Extra-large. Amazon’s size-tier page names that report as the place to find a product’s tier.',
+      'For each of those SKUs, note the longest side and length plus girth and place it on Amazon’s 2027 size-tier table. Flag anything 50 lb or less with a longest side over 78 inches, or length plus girth over 130 inches. Those land in a tier with a $52.45 base.',
+      'Open FBA Returns for the flagged SKUs and compare each return rate with its category threshold. A SKU under its threshold pays nothing on either card. Apparel and shoes are charged on every customer-returned unit, with no threshold.',
+      'Keep the ship date. Apparel and shoes use the 2027 card for units shipped from January 15, 2027. Other high-return categories use it for units shipped from February 1. Units shipped through January 31 stay on the current card even if they come back later.',
+      'Confirm the exemptions before you model a fee: products that shipped fewer than 25 units in the month, and the first 200 units of each eligible new-to-FBA parent ASIN in the FBA New Selection program.',
+    ],
+    feeLinks: [
+      { href: '/fees/amazon', label: 'Amazon referral fees by category', note: 'Referral and fulfillment fees. The calculator does not include returns processing fees.' },
+      { href: '/answers/amazon-fba-fees-2027', label: 'What changes in Amazon FBA fees in 2027?', note: 'Fulfillment, storage, and the low-inventory rule. Separate from the returns processing fee.' },
+      { href: '/fees/amazon/holiday-peak-2026', label: 'Amazon holiday peak fulfillment fees', note: 'Peak fulfillment fees run through January 14, 2027. The apparel returns card changes for units shipped from January 15.' },
+    ],
+    analysisSlugs: ['amazon-returns-processing-fee-2027-size-tiers'],
+    faqs: [
+      {
+        question: 'Is Amazon raising the FBA returns processing fee in 2027?',
+        answer: 'Not for standard-size or bulky items. Amazon’s returns processing fee page, re-read December 16, 2026, shows the same standard-size and bulky rates on the current and 2027 cards. The change is the move to the 2027 size tiers, which can raise the fee for some oversize items.',
+      },
+      {
+        question: 'When does the 2027 returns processing fee start?',
+        answer: 'Apparel and shoes change for units shipped starting January 15, 2027. Other products with a high return rate change for units shipped starting February 1, 2027, per Amazon’s 2027 fee summary. The Korean-language summary of the US changes gives the same two dates.',
+      },
+      {
+        question: 'Which items pay more under the 2027 returns card?',
+        answer: `Items of 50 lb or less that move from Extra-large 0 to 50 lb into large oversize, long oversize, or special oversize light. Those tiers are ${usd(AMAZON_RETURNS_LONG_TIER_FLAT)} plus ${usd(AMAZON_RETURNS_XL_50_70_PER_LB)} a pound above 71 lb. The current 0 to 50 lb row is ${usd(AMAZON_RETURNS_XL_0_50_BASE)} plus ${usd(AMAZON_RETURNS_XL_0_50_PER_LB)} a pound above the first pound. On that arithmetic, a 1 lb item is ${signedUsd(returnsAt1.change)} and a 50 lb item is ${signedUsd(returnsAt50.change)}.`,
+      },
+      {
+        question: 'Does every return pay the fee?',
+        answer: 'Apparel and shoes pay on every customer-returned unit. Other products pay only when the return rate is above the category threshold. Amazon exempts products that shipped fewer than 25 units in a month, and the first 200 units of each eligible new-to-FBA parent ASIN in the FBA New Selection program. Threshold examples on the December 16 table: Grocery and Gourmet 2.9%, Office Products 4.4%, Toys and Games 4.7%, Everything Else 4.8%, Home and Kitchen 8.1%, Furniture 9.6%, Eyewear 12.1%, and Backpacks, Handbags, and Luggage 12.8%. Amazon says it audits thresholds quarterly.',
+      },
+      {
+        question: 'When do the first 2027 returns charges show up?',
+        answer: 'Apparel and shoes are charged as returns are made. For other items, Amazon bills between the 7th and 15th of the third month after shipment. Units shipped in February 2027 are the first on the 2027 rows, so those charges land between May 7 and May 15, 2027.',
+      },
+    ],
+  },
 ]
 
 export function wordCount(text: string): number {
@@ -1130,4 +1282,14 @@ export const EBAY_INSERTION_EXAMPLES = {
   mixed: insertionMixed,
   at400: { noStore: insertion400NoStore, starter: insertion400Starter, basic: insertion400Basic },
   stale: { renewals: INSERTION_STALE_RENEWALS, month: insertionStaleMonth, year: insertionStaleYear },
+}
+export const AMAZON_RETURNS_EXAMPLES = {
+  at1: returnsAt1,
+  at20: returnsAt20,
+  at25: returnsAt25,
+  at30: returnsAt30,
+  at40: returnsAt40,
+  at45: returnsAt45,
+  at50: returnsAt50,
+  at60: returnsAt60,
 }
