@@ -1123,7 +1123,7 @@ export const ANSWER_PAGES: AnswerPage[] = [
       'Seller Central → FBA Fee Preview. Filter the product-size-tier field for Extra-large. Amazon’s size-tier page names that report as the place to find a product’s tier.',
       'For each of those SKUs, note the longest side and length plus girth and place it on Amazon’s 2027 size-tier table. Flag anything 50 lb or less with a longest side over 78 inches, or length plus girth over 130 inches. Those land in a tier with a $52.45 base.',
       'Open FBA Returns for the flagged SKUs and compare each return rate with its category threshold. A SKU under its threshold pays nothing on either card. Apparel and shoes are charged on every customer-returned unit, with no threshold.',
-      'Keep the ship date. Apparel and shoes use the 2027 card for units shipped from January 15, 2027. Other high-return categories use it for units shipped from February 1. Units shipped through January 31 stay on the current card even if they come back later.',
+      'Keep the ship date. Apparel and shoes use the 2027 card for units shipped from January 15, 2027. Other high-return categories use it for units shipped from February 1. Apparel and shoes shipped through January 14, and other items shipped through January 31, stay on the current card even if they come back later.',
       'Confirm the exemptions before you model a fee: products that shipped fewer than 25 units in the month, and the first 200 units of each eligible new-to-FBA parent ASIN in the FBA New Selection program.',
     ],
     feeLinks: [
