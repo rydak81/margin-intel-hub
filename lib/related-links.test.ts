@@ -223,6 +223,26 @@ describe('eBay analysis related reading', () => {
   })
 })
 
+describe('Amazon analysis related reading', () => {
+  it('links the returns-processing answer from that analysis page', () => {
+    const returns = ANALYSIS_ARTICLES.find(a => a.slug === 'amazon-returns-processing-fee-2027-size-tiers')!
+    const links = visiblePeerReading(returns)!
+    const answer = links.find(link => link.href === '/answers/amazon-returns-processing-fee-2027')
+    expect(answer).toEqual({
+      href: '/answers/amazon-returns-processing-fee-2027',
+      label: 'What is the Amazon returns processing fee in 2027?',
+      note: 'Answer',
+    })
+    expect(links.filter(link => link.href === '/answers/amazon-returns-processing-fee-2027')).toHaveLength(1)
+    const cited = [...returns.sections.flatMap(section => section.paragraphs), ...returns.sources.map(source => source.href)].join('\n')
+    expect(cited).toContain('/answers/amazon-returns-processing-fee-2027')
+    const html = renderToStaticMarkup(createElement(AnalysisPeerReading, { article: returns }))
+    expect(html).toContain('href="/answers/amazon-returns-processing-fee-2027"')
+    expect(html).toContain('What is the Amazon returns processing fee in 2027?')
+    expect(html).not.toMatch(FORBIDDEN)
+  })
+})
+
 describe('Etsy analysis related reading', () => {
   const comparison = ANALYSIS_ARTICLES.find(a => a.slug === 'etsy-vs-ebay-fees-2026-20-50-100')!
   const ddp = ANALYSIS_ARTICLES.find(a => a.slug === 'etsy-ddp-us-orders-2026-duty-paid-pricing')!

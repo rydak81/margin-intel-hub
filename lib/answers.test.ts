@@ -8,6 +8,17 @@ import {
   AMAZON_2027_IMPLIED_PRICE,
   AMAZON_EXAMPLE_100,
   AMAZON_EXAMPLE_50,
+  AMAZON_RETURNS_APPAREL_EXAMPLE,
+  AMAZON_RETURNS_APPAREL_SMALL_MIN,
+  AMAZON_RETURNS_BULKY_BASE,
+  AMAZON_RETURNS_BULKY_PER_LB,
+  AMAZON_RETURNS_EXAMPLES,
+  AMAZON_RETURNS_LONG_TIER_FLAT,
+  AMAZON_RETURNS_MEDIUM_OVERSIZE_FLAT,
+  AMAZON_RETURNS_XL_0_50_BASE,
+  AMAZON_RETURNS_XL_0_50_PER_LB,
+  AMAZON_RETURNS_XL_50_70_BASE,
+  AMAZON_RETURNS_XL_50_70_PER_LB,
   AMAZON_INDIVIDUAL_PER_ITEM,
   AMAZON_PROFESSIONAL_MONTHLY,
   AMAZON_REFERRAL_MIN,
@@ -65,7 +76,7 @@ const html = (el: unknown) => renderToStaticMarkup(el as ReactElement)
 const params = (slug: string) => ({ params: Promise.resolve({ slug }) }) as never
 
 describe('answer pages', () => {
-  it('publishes the hub and thirteen question URLs', () => {
+  it('publishes the hub and fourteen question URLs', () => {
     expect(ANSWER_PAGES.map(p => p.slug)).toEqual([
       'etsy-offsite-ads-fee',
       'can-i-turn-off-etsy-offsite-ads',
@@ -80,6 +91,7 @@ describe('answer pages', () => {
       'ebay-trading-card-fees',
       'how-much-does-ebay-take-from-a-sale',
       'ebay-insertion-fee',
+      'amazon-returns-processing-fee-2027',
     ])
     expect(ANSWER_PATHS).toEqual(['/answers', ...ANSWER_PAGES.map(p => answerPath(p.slug))])
   })
@@ -197,7 +209,7 @@ describe('answer pages', () => {
 
   it('groups by marketplace and by job, and links 3 to 5 other answers', () => {
     expect(answersIn({ marketplace: 'etsy' }).map(p => p.slug)).toEqual(['etsy-offsite-ads-fee', 'can-i-turn-off-etsy-offsite-ads', 'how-much-does-etsy-take-from-a-sale'])
-    expect(answersIn({ marketplace: 'amazon' }).map(p => p.slug)).toEqual(['amazon-fba-fees-2027', 'how-much-does-amazon-take-from-a-sale'])
+    expect(answersIn({ marketplace: 'amazon' }).map(p => p.slug)).toEqual(['amazon-fba-fees-2027', 'how-much-does-amazon-take-from-a-sale', 'amazon-returns-processing-fee-2027'])
     expect(answersIn({ marketplace: 'ebay' }).map(p => p.slug)).toEqual(['ebay-fees-include-shipping-and-tax', 'ebay-per-order-fee', 'ebay-trading-card-fees', 'how-much-does-ebay-take-from-a-sale', 'ebay-insertion-fee'])
     expect(answersIn({ marketplace: 'walmart' }).map(p => p.slug)).toEqual(['how-much-does-walmart-take-from-a-sale', 'walmart-wfs-fees'])
     expect(answersIn({ marketplace: 'tiktok-shop' }).map(p => p.slug)).toEqual(['tiktok-shop-seller-fees'])
@@ -215,6 +227,7 @@ describe('answer pages', () => {
       'ebay-trading-card-fees',
       'how-much-does-ebay-take-from-a-sale',
       'ebay-insertion-fee',
+      'amazon-returns-processing-fee-2027',
     ])
     for (const page of ANSWER_PAGES) {
       const related = relatedAnswers(page.slug)
@@ -323,6 +336,8 @@ describe('answer pages', () => {
     expect(lastmod('/answers/how-much-does-ebay-take-from-a-sale')).toBe('2026-12-11')
     expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'ebay-insertion-fee')!)).toBe('2026-12-17')
     expect(lastmod('/answers/ebay-insertion-fee')).toBe('2026-12-17')
+    expect(answerUpdatedOn(ANSWER_PAGES.find(page => page.slug === 'amazon-returns-processing-fee-2027')!)).toBe('2026-12-16')
+    expect(lastmod('/answers/amazon-returns-processing-fee-2027')).toBe('2026-12-16')
     expect(answersIndexUpdatedOn()).toBe('2026-12-17')
     expect(lastmod('/answers')).toBe('2026-12-17')
   })
@@ -495,6 +510,110 @@ describe('answer pages', () => {
       name: page.question,
       item: 'https://marketplacebeta.com/answers/ebay-insertion-fee',
     })
+  })
+
+  it('answers the Amazon returns processing fee from the published analysis', async () => {
+    const page = ANSWER_PAGES.find(item => item.slug === 'amazon-returns-processing-fee-2027')!
+    expect(page.question).toBe('What is the Amazon returns processing fee in 2027?')
+    expect(page.question.length).toBeLessThanOrEqual(60)
+    expect(page.description.length).toBeLessThanOrEqual(160)
+    expect(wordCount(page.directAnswer)).toBeGreaterThanOrEqual(40)
+    expect(wordCount(page.directAnswer)).toBeLessThanOrEqual(60)
+    expect(page.directAnswer).toContain('January 15, 2027')
+    expect(page.directAnswer).toContain('February 1, 2027')
+    expect(page.directAnswer).toContain('$26.33')
+    expect(page.directAnswer).toContain('$52.45')
+    expect(page.faqs?.length).toBeGreaterThanOrEqual(3)
+    expect(page.faqs?.length).toBeLessThanOrEqual(5)
+    expect(AMAZON_RETURNS_XL_0_50_BASE).toBe(26.33)
+    expect(AMAZON_RETURNS_XL_0_50_PER_LB).toBe(0.38)
+    expect(AMAZON_RETURNS_MEDIUM_OVERSIZE_FLAT).toBe(40.12)
+    expect(AMAZON_RETURNS_LONG_TIER_FLAT).toBe(52.45)
+    expect(AMAZON_RETURNS_XL_50_70_BASE).toBe(40.12)
+    expect(AMAZON_RETURNS_XL_50_70_PER_LB).toBe(0.75)
+    expect(AMAZON_RETURNS_APPAREL_SMALL_MIN).toBe(1.65)
+    expect(AMAZON_RETURNS_APPAREL_EXAMPLE).toBe(2.19)
+    expect(AMAZON_RETURNS_BULKY_BASE).toBe(6.74)
+    expect(AMAZON_RETURNS_BULKY_PER_LB).toBe(0.32)
+    expect(AMAZON_RETURNS_EXAMPLES.at20).toEqual({ current: 33.55, next: 33.55, change: 0 })
+    expect(AMAZON_RETURNS_EXAMPLES.at30).toEqual({ current: 37.35, next: 40.12, change: 2.77 })
+    expect(AMAZON_RETURNS_EXAMPLES.at45).toEqual({ current: 43.05, next: 40.12, change: -2.93 })
+    expect(AMAZON_RETURNS_EXAMPLES.at40).toEqual({ current: 41.15, next: 52.45, change: 11.3 })
+    expect(AMAZON_RETURNS_EXAMPLES.at25).toEqual({ current: 35.45, next: 52.45, change: 17 })
+    expect(AMAZON_RETURNS_EXAMPLES.at60).toEqual({ current: 46.87, next: 46.87, change: 0 })
+    expect(AMAZON_RETURNS_EXAMPLES.at1).toEqual({ current: 26.33, next: 52.45, change: 26.12 })
+    expect(AMAZON_RETURNS_EXAMPLES.at50).toEqual({ current: 44.95, next: 52.45, change: 7.5 })
+    expect(page.analysisSlugs).toEqual(['amazon-returns-processing-fee-2027-size-tiers'])
+    expect(LIVE_ANALYSIS_SLUGS).toContain('amazon-returns-processing-fee-2027-size-tiers')
+    expect(page.feeLinks.map(link => link.href)).toEqual([
+      '/fees/amazon',
+      '/answers/amazon-fba-fees-2027',
+      '/fees/amazon/holiday-peak-2026',
+    ])
+    const fba = ANSWER_PAGES.find(item => item.slug === 'amazon-fba-fees-2027')!
+    expect(fba.feeLinks.map(link => link.href)).toContain('/answers/amazon-returns-processing-fee-2027')
+    expect(relatedAnswers(page.slug).map(item => item.slug)).toContain('amazon-fba-fees-2027')
+    expect(relatedAnswers('amazon-fba-fees-2027').map(item => item.slug)).toContain(page.slug)
+
+    const { default: Page } = await import('@/app/answers/[slug]/page')
+    const { generateMetadata } = await import('@/app/answers/[slug]/page')
+    const out = html(await Page(params(page.slug)))
+    for (const href of [
+      '/fees/amazon',
+      '/answers/amazon-fba-fees-2027',
+      '/fees/amazon/holiday-peak-2026',
+      '/intelligence/analysis/amazon-returns-processing-fee-2027-size-tiers',
+      '/newsletter?source=answers_amazon-returns-processing-fee-2027#subscribe',
+    ]) {
+      expect(out).toContain(`href="${href}"`)
+    }
+    expect(out).toContain('+$11.30')
+    expect(out).toContain('+$17.00')
+    expect(out).toContain('+$2.77')
+    expect(out).toContain('-$2.93')
+    expect(out).toContain('+$26.12')
+    expect(out).toContain('+$7.50')
+    expect(out).toContain('$33.55')
+    expect(out).toContain('$46.87')
+    expect(out).toContain('$2.19')
+    expect(out).toContain('2.9%')
+    expect(out).toContain('8.1%')
+    expect(out).toContain('12.8%')
+    const visible = out.replace(/&#x27;/g, "'").replace(/&amp;/g, '&')
+    expect(visible).toContain('>FAQ<')
+    for (const item of page.faqs!) {
+      expect(visible).toContain(item.question)
+      expect(visible).toContain(item.answer)
+    }
+    const meta = await generateMetadata(params(page.slug))
+    expect(meta.title).toBe(page.question)
+    expect(meta.description).toBe(page.description)
+    expect(meta.alternates?.canonical).toBe('https://marketplacebeta.com/answers/amazon-returns-processing-fee-2027')
+    expect(String(meta.alternates?.canonical)).not.toContain('://www.')
+
+    const blocks = [...out.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(match => {
+      const parsed = JSON.parse(match[1].replace(/\\u003c/g, '<'))
+      return Array.isArray(parsed) ? parsed : [parsed]
+    })
+    const faq = blocks.find((block: { '@type': string }) => block['@type'] === 'FAQPage')
+    expect(faq.mainEntity).toHaveLength(1 + page.faqs!.length)
+    expect(faq.mainEntity[0].name).toBe(page.question)
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe(page.directAnswer)
+    expect(faq.mainEntity.slice(1)).toEqual(page.faqs!.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })))
+    const crumb = blocks.find((block: { '@type': string }) => block['@type'] === 'BreadcrumbList')
+    expect(crumb.itemListElement[2]).toEqual({
+      '@type': 'ListItem',
+      position: 3,
+      name: page.question,
+      item: 'https://marketplacebeta.com/answers/amazon-returns-processing-fee-2027',
+    })
+    expect(out).not.toMatch(/threecolts|marginpro|marketplace pulse|cedcommerce|keepa|everbee|supabase/i)
+    expect(out).not.toMatch(/\bprobability\b|\bodds\b/i)
+    expect(out).not.toMatch(/not individually human-reviewed/i)
   })
 })
 
