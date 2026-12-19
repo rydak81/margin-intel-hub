@@ -8,7 +8,6 @@ import {
   Calendar,
   ChevronRight,
   Clock,
-  ExternalLink,
   Globe,
   Lightbulb,
   ListChecks,
@@ -336,21 +335,6 @@ export default async function ArticlePage({
                       {contentText || article.summary}
                     </p>
                 )}
-                {contentText.length < 100 && article.sourceUrl && (
-                  <div className="mt-6 rounded-2xl border border-slate-200/70 bg-slate-50/80 p-5 dark:border-white/10 dark:bg-white/[0.03]">
-                    <p className="text-base leading-7 text-slate-600 dark:text-slate-300">
-                      Full article available at the original source.{' '}
-                      <a
-                        href={article.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold text-primary hover:underline"
-                      >
-                        Read the complete story at {article.sourceName} →
-                      </a>
-                    </p>
-                  </div>
-                )}
               </div>
               </div>
             </section>
@@ -374,25 +358,13 @@ export default async function ArticlePage({
             ) : null}
 
             {article.sourceUrl ? (
-              <Card className="mt-8 border-0 shadow-sm">
-                <CardContent className="flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Original Source</p>
-                    <p className="mt-2 text-base leading-7 text-muted-foreground">
-                      This briefing is based on reporting from <span className="font-semibold text-foreground">{article.sourceName}</span>. Use the original post for full primary-source context.
-                    </p>
-                  </div>
-                  <a
-                    href={article.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
-                  >
-                    View original
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </CardContent>
-              </Card>
+              <p className="mt-8 text-xs leading-6 text-muted-foreground">
+                Source: {article.sourceName}
+                {" · "}
+                <a href={article.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="underline underline-offset-2 hover:text-foreground">
+                  original report
+                </a>
+              </p>
             ) : null}
 
             <ShareButtons className="mt-8" url={`${siteUrl}/news/${article.id}`} placement={`news-${article.id}`} text={article.title} />
