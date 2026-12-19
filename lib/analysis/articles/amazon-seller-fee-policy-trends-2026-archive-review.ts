@@ -49,9 +49,9 @@ export const article: AnalysisArticle = {
             '2026-12-19T10:00Z',
           ],
           [
-            'Aggregator URLs (news.google.com) supplied 68 of 124 full-year Amazon fee titles (54.84%) and 33 of 47 Spring cohort fee titles (70.21%).',
+            'A single syndicated aggregator supplied 68 of 124 full-year Amazon fee titles (54.84%) and 33 of 47 Spring cohort fee titles (70.21%).',
             '[Observed]',
-            'MarketplaceBeta 2026 archive domain-concentration audit; removing news.google.com leaves 10 direct domains with 14 Spring, 14 Summer, and 10 Fall fee titles.',
+            'MarketplaceBeta 2026 archive domain-concentration audit; removing that single syndicated aggregator leaves 10 direct domains with 14 Spring, 14 Summer, and 10 Fall fee titles.',
             '2026-12-19T10:00Z',
           ],
           [
@@ -94,7 +94,7 @@ export const article: AnalysisArticle = {
         '[Observed] Across the full year through 2026-12-19T10:00Z, 1,147 of 7,394 eligible headlines (15.51% raw share) across 22 of 30 unique domains referenced Amazon, FBA, AWD, or Seller Central. Within that Amazon slice, 124 titles across 13 domains covered fees, surcharges, storage, or pricing; 222 titles across 15 domains covered FBA, AWD, fulfillment, capacity, or returns; and 65 titles across 10 domains covered policy, compliance, enforcement, or account rules.',
         '[Observed] Raw monthly volume is not a clean trend line. January (77 eligible titles across 2 domains) and February (114 titles across 8 domains) reflect early-year feed ramp, September dipped to 355 titles across 14 domains, and the October 12–18 window (97 eligible titles, 17 Amazon) is excluded from trend interpretation under our editorial baseline policy. To compare seasons fairly, we isolated the 11 domains that supplied at least five eligible headlines in each complete 90-day window: Spring (March 1–May 29), Summer (June 1–August 29), and Fall (September 1–November 29).',
         '[Observed] Inside that matched 11-domain cohort, two divergences jump off the page. First, raw Amazon share dropped 5.07 percentage points from Spring (16.88%) to Summer (11.81%) before rebounding in Fall (17.45%)—solely because high-volume freight and trade feeds expanded the Summer denominator to 2,431 total headlines. When each of the 11 domains receives an equal weight, Amazon share climbed steadily across every window: 22.11% in Spring, 24.60% in Summer, and 26.89% in Fall.',
-        '[Observed] Second, the apparent April fee-news shock (47 Amazon fee titles in April alone, driving Spring raw fee share to 2.61%) was heavily concentrated in a single syndicated host: news.google.com supplied 68 of 124 full-year Amazon fee titles (54.84%), 33 of 47 Spring cohort fee titles (70.21%), and 17 of 27 Fall cohort fee titles (62.96%). Removing news.google.com leaves 10 direct-publisher domains whose Amazon fee coverage barely moved across the year: 14 titles in Spring (0.94% raw, 1.56% equal-weighted), 14 in Summer (0.66% raw, 1.98% equal-weighted), and 10 in Fall (0.71% raw, 1.90% equal-weighted). Meanwhile, Amazon policy and enforcement coverage rose in both raw and equal-weighted terms every window—from 6 titles in Spring (0.33% raw, 0.22% equal-weighted) to 13 in Summer (0.53% raw, 0.62% equal-weighted) and 21 in Fall (1.27% raw, 1.20% equal-weighted).',
+        '[Observed] Second, the apparent April fee-news shock (47 Amazon fee titles in April alone, driving Spring raw fee share to 2.61%) was heavily concentrated in a single syndicated aggregator, which supplied 68 of 124 full-year Amazon fee titles (54.84%), 33 of 47 Spring cohort fee titles (70.21%), and 17 of 27 Fall cohort fee titles (62.96%). Removing that aggregator leaves 10 direct-publisher domains whose Amazon fee coverage barely moved across the year: 14 titles in Spring (0.94% raw, 1.56% equal-weighted), 14 in Summer (0.66% raw, 1.98% equal-weighted), and 10 in Fall (0.71% raw, 1.90% equal-weighted). Meanwhile, Amazon policy and enforcement coverage rose in both raw and equal-weighted terms every window—from 6 titles in Spring (0.33% raw, 0.22% equal-weighted) to 13 in Summer (0.53% raw, 0.62% equal-weighted) and 21 in Fall (1.27% raw, 1.20% equal-weighted).',
       ],
       table: {
         caption: 'Matched 11-domain seasonal cohort (Spring Mar 1–May 29, Summer Jun 1–Aug 29, Fall Sep 1–Nov 29, 2026) and 10-domain direct-publisher sensitivity check',
@@ -111,9 +111,9 @@ export const article: AnalysisArticle = {
           ['Spring (all matched)', '11', '1,801', '16.88% / 22.11%', '2.61% / 2.40%', '4.16% / 3.32%', '0.33% / 0.22%'],
           ['Summer (all matched)', '11', '2,431', '11.81% / 24.60%', '0.70% / 1.89%', '2.84% / 3.29%', '0.53% / 0.62%'],
           ['Fall (all matched)', '11', '1,650', '17.45% / 26.89%', '1.64% / 2.37%', '2.18% / 2.65%', '1.27% / 1.20%'],
-          ['Spring (ex news.google.com)', '10', '1,496', '12.10% / 20.28%', '0.94% / 1.56%', '—', '—'],
-          ['Summer (ex news.google.com)', '10', '2,129', '8.92% / 23.84%', '0.66% / 1.98%', '—', '—'],
-          ['Fall (ex news.google.com)', '10', '1,409', '12.56% / 24.97%', '0.71% / 1.90%', '—', '—'],
+          ['Spring (ex single syndicated aggregator)', '10', '1,496', '12.10% / 20.28%', '0.94% / 1.56%', '—', '—'],
+          ['Summer (ex single syndicated aggregator)', '10', '2,129', '8.92% / 23.84%', '0.66% / 1.98%', '—', '—'],
+          ['Fall (ex single syndicated aggregator)', '10', '1,409', '12.56% / 24.97%', '0.71% / 1.90%', '—', '—'],
         ],
       },
     },
@@ -177,7 +177,7 @@ export const article: AnalysisArticle = {
       paragraphs: [],
       bullets: [
         'Did Amazon raise headline US referral fee percentages for 2027? [Observed] No. Amazon\'s November 5, 2026 US fee letter leaves headline category referral rates unchanged while raising FBA fulfillment fees by an average of $0.19 per unit on January 15, 2027 and keeping the 3.5% fuel and logistics surcharge in place.',
-        'Why did Amazon fee headlines spike in April 2026 in MarketplaceBeta\'s archive? [Observed] April\'s 47 Amazon fee titles coincided with Amazon\'s April 2026 fuel and logistics surcharge rollout, but 70.21% of Spring cohort fee titles came from a single aggregator host (news.google.com). Across the 10 direct-publisher domains in the matched cohort, Amazon fee coverage stayed nearly flat across Spring (14), Summer (14), and Fall (10).',
+        'Why did Amazon fee headlines spike in April 2026 in MarketplaceBeta\'s archive? [Observed] April\'s 47 Amazon fee titles coincided with Amazon\'s April 2026 fuel and logistics surcharge rollout, but 70.21% of Spring cohort fee titles came from a single syndicated aggregator. Across the 10 direct-publisher domains in the matched cohort, Amazon fee coverage stayed nearly flat across Spring (14), Summer (14), and Fall (10).',
         'When do Amazon\'s next storage and low-inventory-level fee rules take effect? [Observed] Effective February 1, 2027, Amazon eliminates the storage utilization surcharge, combines aged inventory with monthly storage into a single age-based rate, and evaluates the low-inventory-level fee (<28 days of supply) across actual shipments in both the four weeks before and four weeks after the assessment date.',
         'Does MarketplaceBeta\'s 2026 archive confirm Forecast F5? [Forecast] The November 5, 2026 fee letter supplies strong confirming evidence for F5 (no headline referral increase, net cost raised via surcharge and restructure layering), but formal resolution stays open until F5\'s 2027-04-30 resolve-by date on our forecast scorecard.',
       ],
